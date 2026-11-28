@@ -58,6 +58,7 @@ Die Palette `pin` ist für die ausdrücklich rot gewünschte Stecknadel (`*23`) 
 | G29 | Wiedergabe & Zeit: Play, Pause, Timer, Stoppuhr, Kreuz (Schließen) | \*1 | gruen (Palette fern) |
 | B01 | Navigation & Teilen | \*123 | gruen, farbe, schwarz, weiss |
 | B02 | Umwandeln | \*12 | gruen, schwarz, weiss |
+| B03 | Pfeile & Bedienelemente | \*2 | schwarz, weiss |
 
 Bei B01 wird für die farbige Variante eine eigene Serienpalette aus `BETA_FARBPALETTEN` verwendet; Grün bleibt `fern`.
 

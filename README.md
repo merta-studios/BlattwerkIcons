@@ -42,3 +42,6 @@ Die fünf bisherigen Beta-Motive „Wiedergabe & Zeit“ liegen nun in `Normal/G
 Die Navigation (einschließlich „Mehr“) wurde nach `Beta/B01` verschoben und um
 `*2` und `*3` ergänzt; „Teilen“ ist dort neu. `Beta/B02` enthält vier neue
 Umwandlungsicons `*12`. Die bisherigen Umwandlungsmotive in Normal bleiben bestehen.
+
+`Beta/B03` enthält Pfeile, Enter, einen Punkte-Button und einen seitlichen Greifer
+jeweils `*2` (Schwarz und Weiß).
