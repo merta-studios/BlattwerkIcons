@@ -70,6 +70,29 @@ class IconsTest(unittest.TestCase):
             color = Image.open(ROOT / 'Beta/PNG/64/B01' / f'b01-{slug}-farbe.png')
             self.assertIsNotNone(ImageChops.difference(green.convert('RGB'), color.convert('RGB')).getbbox())
 
+    def test_bedienelemente_mono(self):
+        items = generate.BETA_GROUPS[2][1]
+        self.assertEqual([item[0] for item in items],
+                         ['pfeil-links', 'pfeil-rechts', 'enter-pfeil',
+                          'mehr-punkte', 'greifer-seitlich'])
+        self.assertTrue(all(code == '2' for _, _, _, code in items))
+        self.assertEqual({p.name for p in (ROOT / 'Beta/SVG/B03').glob('*.svg')},
+                         {f'b03-{slug}-{variant}.svg' for slug, _, _, _ in items
+                          for variant in ('schwarz', 'weiss')})
+        # Drei freistehende Punkte und sechs Griffpunkte statt einer Platte.
+        for slug, points in (('mehr-punkte', [(18, 32), (32, 32), (46, 32)]),
+                             ('greifer-seitlich', [(x, y) for x in (27, 37) for y in (22, 32, 42)])):
+            alpha = Image.open(ROOT / 'Beta/PNG/256/B03' / f'b03-{slug}-schwarz.png').getchannel('A')
+            for x, y in points:
+                self.assertGreater(alpha.getpixel((x * 4, y * 4)), 240)
+        enter = Image.open(ROOT / 'Beta/PNG/256/B03/b03-enter-pfeil-schwarz.png').getchannel('A')
+        self.assertEqual(enter.getpixel((20 * 4, 15 * 4)), 0)  # keine Tastenkappe
+        left = Image.open(ROOT / 'Beta/PNG/256/B03/b03-pfeil-links-schwarz.png').getchannel('A')
+        right = Image.open(ROOT / 'Beta/PNG/256/B03/b03-pfeil-rechts-schwarz.png').getchannel('A')
+        # Rasterisierung kann beim Spiegeln um wenige Helligkeitsstufen abweichen.
+        diff = ImageChops.difference(left.transpose(Image.Transpose.FLIP_LEFT_RIGHT), right)
+        self.assertLessEqual(diff.getextrema()[1], 3)
+
     def test_mehr_punkte_in_mono_sichtbar(self):
         for variant in ('schwarz', 'weiss'):
             alpha = Image.open(ROOT / 'Beta/PNG/256/B01' / f'b01-mehr-{variant}.png').getchannel('A')

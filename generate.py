@@ -477,6 +477,20 @@ def promoted_icon(k):
 
 # ── Neue, noch nicht freigegebene Beta-Motive ──────────────────────────────
 def bicon(k):
+    # Klare, freistehende Bedienelemente: *2 ohne Hintergrundplatte.
+    if k == 'pfeil-links':
+        return line('M53 32H11M24 19L11 32l13 13', 'I', 4.5)
+    if k == 'pfeil-rechts':
+        return group(line('M53 32H11M24 19L11 32l13 13', 'I', 4.5), 'translate(64 0) scale(-1 1)')
+    if k == 'enter-pfeil':
+        return line('M52 15v13q0 5-5 5H12M23 22L12 33l11 11', 'I', 4.5)
+    if k == 'mehr-punkte':
+        return ''.join(c(x, 32, 3.5, 'I', 'none') for x in (18, 32, 46))
+    if k == 'greifer-seitlich':
+        # Griffpunkte mit nach außen weisenden Winkeln für horizontales Ziehen.
+        return (line('M16 24L8 32l8 8M48 24l8 8-8 8', 'I', 3.6)
+                + ''.join(c(x, y, 2.8, 'I', 'none')
+                          for x in (27, 37) for y in (22, 32, 42)))
     # Navigation: bestehende Formen; *3 verwendet eine eigene Serienpalette.
     if k in {'seitenleiste', 'suche', 'weltkugel', 'lesemodus', 'seite-hinzufuegen', 'mehr'}:
         return icon(k)
@@ -765,6 +779,11 @@ BETA_GROUPS = [
                 ('konvertieren-mathe','In Mathe umwandeln','fern','12'),
                 ('konvertieren-handschrift','In Handschrift umwandeln','fern','12'),
                 ('konvertieren-menue','Umwandeln · Untermenü','fern','12')]),
+ ('Bedienelemente', [('pfeil-links','Pfeil nach links','fern','2'),
+                     ('pfeil-rechts','Pfeil nach rechts','fern','2'),
+                     ('enter-pfeil','Enter · Pfeil','fern','2'),
+                     ('mehr-punkte','Mehr · Punkte','fern','2'),
+                     ('greifer-seitlich','Greifer · seitlich ziehen','fern','2')]),
 ]
 # *123 behält das ursprüngliche Grün; *3 nutzt eine eigenständige Farbpalette.
 BETA_FARBPALETTEN = {'seitenleiste': 'cobalt', 'suche': 'honey', 'weltkugel': 'cobalt',
