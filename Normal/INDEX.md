@@ -3,7 +3,7 @@
 > **Freigegeben.** Alle abgenommenen Motive. Neues kommt zuerst nach `Beta/`.
 > Regeln: [`AGENTS.md`](../AGENTS.md) · Stil: [`STILGUIDE.md`](../STILGUIDE.md)
 
-112 Motive · 196 Exporte · Gruppen G01–G28
+111 Motive · 195 Exporte · Gruppen G01–G29
 
 ## G01 · Werkzeugleiste
 
@@ -24,13 +24,7 @@
 
 | # | Slug | Anzeigename | Palette | Code | Exporte |
 |---|---|---|---|---|---|
-| 1 | `seitenleiste` | Seitenleiste | fern | `*1` | `gruen` |
-| 2 | `suche` | Suche | fern | `*1` | `gruen` |
-| 3 | `weltkugel` | Weltkugel · Internet | fern | `*1` | `gruen` |
-| 4 | `lesemodus` | Nur Lesemodus | fern | `*1` | `gruen` |
-| 5 | `seite-hinzufuegen` | Seite hinzufügen | fern | `*1` | `gruen` |
-| 6 | `seiten` | Seiten | fern | `*1` | `gruen` |
-| 7 | `mehr` | Mehr | fern | `*1` | `gruen` |
+| 1 | `seiten` | Seiten | fern | `*1` | `gruen` |
 
 ## G03 · Schreibspitzen
 
@@ -256,5 +250,15 @@
 |---|---|---|---|---|---|
 | 1 | `linienanfang` | Anfang der Linie | fern | `*12` | `gruen` `schwarz` `weiss` |
 | 2 | `linienende` | Ende der Linie | fern | `*12` | `gruen` `schwarz` `weiss` |
+
+## G29 · Wiedergabe & Zeit
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `play` | Play | fern | `*1` | `gruen` |
+| 2 | `pause` | Pause | fern | `*1` | `gruen` |
+| 3 | `timer` | Timer | fern | `*1` | `gruen` |
+| 4 | `stoppuhr` | Stoppuhr | fern | `*1` | `gruen` |
+| 5 | `schliessen` | Kreuz · Schließen | fern | `*1` | `gruen` |
 
 Dateien je Export: `SVG/GXX/Gxx-slug-variante.svg`, `PNG/{32,64,96,256}/GXX/….png` und ein Imageset in `Blattwerk.xcassets/`.
