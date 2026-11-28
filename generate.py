@@ -477,6 +477,25 @@ def promoted_icon(k):
 
 # ── Neue, noch nicht freigegebene Beta-Motive ──────────────────────────────
 def bicon(k):
+    if k == 'play':
+        return (p('M19 11Q19 8 22 10L53 29Q57 32 53 35L22 54Q19 56 19 53Z', 'B')
+                + line('M24 18l19 12', 'H', 2.2))
+    if k == 'pause':
+        return (r(13, 10, 14, 44, 3, 'B') + r(37, 10, 14, 44, 3, 'M')
+                + line('M18 16v31M42 16v31', 'H', 2.2))
+    if k == 'timer':
+        # Countdown: offenes Restzeitsegment statt Stoppuhr-Krone.
+        return (c(32, 32, 23, 'B') + c(32, 32, 17.5, 'L', 'I', 2.2)
+                + p('M32 32V17A15 15 0 1 1 17 32Z', 'M', 'none')
+                + line('M32 17v15l10 6', 'I', 2.6)
+                + line('M32 11v3M50 32h3M32 50v3M11 32h3', 'D', 2)
+                + c(32, 32, 2.5, 'B', 'I', 1.8))
+    if k == 'stoppuhr':
+        return icon(k)
+    if k == 'schliessen':
+        # Flächiges Kreuz ohne Hintergrundplatte, passend zu Play/Pause.
+        return (p('M17 10L32 25L47 10L54 17L39 32L54 47L47 54L32 39L17 54L10 47L25 32L10 17Z', 'B')
+                + line('M17 16l12 12M36 36l12 12', 'H', 2.2))
     if k == 'bild-zuschneiden':
         # Zwei ineinander verschränkte Zuschnittwinkel mit kleiner Landschaft.
         return (r(20, 20, 27, 27, 1, 'L', 'none')
@@ -697,7 +716,7 @@ GROUPS = [
  ('Freigegebene Beta-Motive', [('duplizieren','Duplizieren','fern','1'),('verschieben','Verschieben','fern','1'),('einklappen-pfeile','Einklappen (Pfeile)','fern','1'),('ausklappen-pfeile','Ausklappen (Pfeile)','fern','1'),('einklappen','Einklappen','fern','1'),('ausklappen','Ausklappen','fern','1')]),
  ('Übernommene Beta-Motive', [('bild-zuschneiden','Bild zuschneiden (neu)','fern','1'),('tabelle','Tabelle','fern','1'),('rueckgaengig','Rückgängig (dünn)','fern','2'),('vorgaengig','Vorgängig (dünn)','fern','2'),('sperren','Sperren','fern','1'),('entsperren','Entsperren','fern','1'),('schriftart','Schriftart','fern','1'),('text-links','Text linksbündig','fern','12'),('text-mittig','Text zentriert','fern','12'),('text-rechts','Text rechtsbündig','fern','12'),('textformat','Textformat','fern','1'),('textzeilenabstand','Textzeilenabstand','fern','1'),('stecknadel','Stecknadel','pin','23'),('bild','Bild','fern','1'),('datei','Datei','fern','1'),('ki-bild-playground','KI Bild Playground','fern','1'),('dokument-scannen','Dokument scannen','fern','1'),('kamera','Kamera','fern','1'),('importieren','Importieren','fern','1')]),
 ]
-BETA_GROUPS = [
+PROMOTED_GROUPS = [
  ('Tabelle', [('tabelle','Tabelle · monochrom','fern','2')]),
  ('Kurven & Linien', [('runde-kurven','Runde Kurven','fern','12'),('eckige-linien','Eckige Linien','fern','12'),('kurven-und-linien','Kurven und Linien','fern','12')]),
  ('Objekte & Verschieben', [('objekt-hinzufuegen','Objekt hinzufügen','fern','12'),('sticker-hinzufuegen','Sticker hinzufügen','fern','12'),('verschieben','Verschieben','fern','12')]),
@@ -708,6 +727,13 @@ BETA_GROUPS = [
  ('Zoom-Ansicht', [('zoom-fenster','Zoom-Fenster','fern','12')]),
  ('Zoom-Ansicht · Handschrift', [('zoom-handschrift','Zoom-Handschrift','fern','12')]),
  ('Linienanfang & Linienende', [('linienanfang','Anfang der Linie','fern','12'),('linienende','Ende der Linie','fern','12')]),
+]
+# Vollständige Beta-Freigabe: bisherige Gruppen B01–B10 werden G19–G28.
+GROUPS += PROMOTED_GROUPS
+BETA_GROUPS = [
+ ('Wiedergabe & Zeit', [('play','Play','fern','1'),('pause','Pause','fern','1'),
+                       ('timer','Timer','fern','1'),('stoppuhr','Stoppuhr','fern','1'),
+                       ('schliessen','Kreuz · Schließen','fern','1')]),
 ]
 
 AREAS = {
@@ -836,9 +862,9 @@ def main(which='beide'):
                     print(f'  Hinweis: {k} nutzt *S, Palette ist aber {palette!r}')
                 icons = {}
                 for v in vs:
-                    # G17 behält die eigens freigegebenen Geometrien; G18 übernimmt die bisherigen Beta-Geometrien.
+                    # G17 behält seine Geometrien; ab G18 die freigegebenen Beta-Geometrien.
                     mot = (promoted_icon if area == 'Normal' and t == 'G17'
-                           else bicon if area == 'Normal' and t == 'G18' else glyph)
+                           else bicon if area == 'Normal' and i >= 18 else glyph)
                     icons[v] = build(area, t, mot, k, label, palette, v)
                     keys.add(f'{t.lower()}-{k}-{v}'); n_exp += 1
                 out.append(dict(label=label, id=k, palette=palette, code=code, variants=vs, icons=icons))

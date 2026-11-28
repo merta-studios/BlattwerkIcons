@@ -3,7 +3,7 @@
 > **Freigegeben.** Alle abgenommenen Motive. Neues kommt zuerst nach `Beta/`.
 > Regeln: [`AGENTS.md`](../AGENTS.md) · Stil: [`STILGUIDE.md`](../STILGUIDE.md)
 
-96 Motive · 154 Exporte · Gruppen G01–G18
+112 Motive · 196 Exporte · Gruppen G01–G28
 
 ## G01 · Werkzeugleiste
 
@@ -190,5 +190,71 @@
 | 17 | `dokument-scannen` | Dokument scannen | fern | `*1` | `gruen` |
 | 18 | `kamera` | Kamera | fern | `*1` | `gruen` |
 | 19 | `importieren` | Importieren | fern | `*1` | `gruen` |
+
+## G19 · Tabelle
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `tabelle` | Tabelle · monochrom | fern | `*2` | `schwarz` `weiss` |
+
+## G20 · Kurven & Linien
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `runde-kurven` | Runde Kurven | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 2 | `eckige-linien` | Eckige Linien | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 3 | `kurven-und-linien` | Kurven und Linien | fern | `*12` | `gruen` `schwarz` `weiss` |
+
+## G21 · Objekte & Verschieben
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `objekt-hinzufuegen` | Objekt hinzufügen | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 2 | `sticker-hinzufuegen` | Sticker hinzufügen | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 3 | `verschieben` | Verschieben | fern | `*12` | `gruen` `schwarz` `weiss` |
+
+## G22 · Blitz
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `blitz` | Blitz | honey | `*32` | `farbe` `schwarz` `weiss` |
+
+## G23 · Textfeld-Stil
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `textfeld-stil` | Textfeld Stil | fern | `*1` | `gruen` |
+
+## G24 · Verlauf · kräftigere Variante
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `rueckgaengig-dick` | Rückgängig (dick) | fern | `*2` | `schwarz` `weiss` |
+| 2 | `vorgaengig-dick` | Vorgängig (dick) | fern | `*2` | `schwarz` `weiss` |
+
+## G25 · Stiftdicke
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `dicken` | Dicken | fern | `*2` | `schwarz` `weiss` |
+
+## G26 · Zoom-Ansicht
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `zoom-fenster` | Zoom-Fenster | fern | `*12` | `gruen` `schwarz` `weiss` |
+
+## G27 · Zoom-Ansicht · Handschrift
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `zoom-handschrift` | Zoom-Handschrift | fern | `*12` | `gruen` `schwarz` `weiss` |
+
+## G28 · Linienanfang & Linienende
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `linienanfang` | Anfang der Linie | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 2 | `linienende` | Ende der Linie | fern | `*12` | `gruen` `schwarz` `weiss` |
 
 Dateien je Export: `SVG/GXX/Gxx-slug-variante.svg`, `PNG/{32,64,96,256}/GXX/….png` und ein Imageset in `Blattwerk.xcassets/`.

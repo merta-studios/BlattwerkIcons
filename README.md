@@ -5,7 +5,7 @@ skriptbasiert erzeugt (kein generatives Bildmaterial), in zwei Bereichen organis
 
 | Ordner | Inhalt |
 |---|---|
-| [`Normal/`](Normal/) | freigegebene Motive, Gruppen G01–G18 — der Stand für die App |
+| [`Normal/`](Normal/) | freigegebene Motive, Gruppen G01–G28 — der Stand für die App |
 | [`Beta/`](Beta/) | neue Motive in Arbeit, Gruppen B01–… — **nicht freigegeben** |
 | [`STILGUIDE.md`](STILGUIDE.md) | visuelle Grammatik: Raster, Konturen, Paletten, Abnahme |
 | [`AGENTS.md`](AGENTS.md) | Arbeitsregeln: Stern-Codes (`*1 *2 *3 *S`), Beta-Policy, Freigabe-Ablauf |
@@ -37,3 +37,7 @@ Nach dem Erzeugen überprüft `python -m unittest discover -s tests` die Stern-C
 Beta-Exporte, Transparenz und Monochrom-Masken. Sechs zuvor freigegebene Beta-Motive liegen in
 `Normal/G17`; die 19 zuletzt übernommenen Beta-Motive in `Normal/G18`. Bestehende Duplikate wie
 „Duplizieren“ und „Bild zuschneiden“ bleiben erhalten.
+
+Alle 16 zuletzt in Beta geführten Motive sind mit unveränderten Stern-Codes in
+`Normal/G19–G28` freigegeben. `Beta/B01` enthält ausschließlich die fünf neuen
+Motive der Gruppe **Wiedergabe & Zeit**, jeweils `*1` (Palette `fern`).
