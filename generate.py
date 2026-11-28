@@ -190,7 +190,7 @@ def icon(k):
     if k=='lesemodus': return page()+line('M20 23h12m-12 7h14','D')+p('M22 43q16-22 36 0-18 22-36 0Z','B')+c(40,43,6,'L','I',2)+c(40,43,2.6,'I','none')
     if k=='seite-hinzufuegen': return page()+line('M20 24h12m-12 7h13','D')+c(47,46,12,'B')+line('M41 46h12m-6-6v12','H',3)
     if k=='seiten': return r(9,16,33,40,4,'M')+r(16,11,33,40,4,'B')+r(23,7,32,40,4,'L')+r(29,14,20,8,1.5,'B','I',1.7)+line('M29 29h19m-19 6h13','D')
-    if k=='mehr': return r(6,19,52,26,13,'B')+''.join(c(x,32,2.8,'I','none') for x in [19,32,45])+line('M17 23h15','H',1.7)
+    if k=='mehr': return r(6,19,52,26,13,'B')+''.join(c(x,32,2.8,'F','none') for x in [19,32,45])+line('M17 23h15','H',1.7)
     if k=='fueller': return nibpen()
     if k=='kugelschreiber': return tilt(r(29,4,6,7,1,'L','I',2)+r(27,10,10,34,3,'B')+p('M27 39h10l-1 8-4 10-4-10Z','L')+line('M32 54v4','I',2.6)+line('M36 13h5v14','I',2.7)+line('M30 18v15','H'))
     if k=='pinsel': return tilt(p('M29 31 30 9q0-5 3-5t3 5l-1 23Z','B')+p('m26 31 11 1-1 10-12-1Z','L')+p('M24 40q-6 4-4 11t-5 9q18 1 21-12 1-4-1-7Z','M')+line('M30 44q0 7-6 11','H',2)+line('m26 36 9 1','D',1.8),29)
@@ -477,6 +477,26 @@ def promoted_icon(k):
 
 # ── Neue, noch nicht freigegebene Beta-Motive ──────────────────────────────
 def bicon(k):
+    # Navigation: bestehende Formen; *3 verwendet eine eigene Serienpalette.
+    if k in {'seitenleiste', 'suche', 'weltkugel', 'lesemodus', 'seite-hinzufuegen', 'mehr'}:
+        return icon(k)
+    if k == 'teilen':
+        return (p('M15 29v21q0 4 4 4h26q4 0 4-4V29', 'none', 'I', 3.2)
+                + p('M27 37V18h-7L32 6l12 12h-7v19Z', 'B')
+                + line('M30 18v14', 'H', 2))
+    # Gemeinsame Umwandlungsgeste: von links nach rechts, Ziel jeweils groß und lesbar.
+    if k in {'konvertieren-text', 'konvertieren-mathe', 'konvertieren-handschrift', 'konvertieren-menue'}:
+        arrow = (p('M9 29h19v-6l10 9-10 9v-6H9Z', 'B')
+                 + line('M12 31h12', 'H', 1.8))
+        if k == 'konvertieren-text':
+            return arrow + line('M39 20h17M47.5 20v25M41 45h13', 'I', 3.2)
+        if k == 'konvertieren-mathe':
+            return arrow + line('M40 24h15M47.5 17v14M40 39h15M40 45h15', 'I', 3.2)
+        if k == 'konvertieren-handschrift':
+            return arrow + line('M39 42q3-17 6-17 2 0-1 12-1 5 2 5 2 0 5-8-2 8 1 8 2 0 4-4', 'I', 3.2)
+        return (p('M10 17h22v-6l11 10-11 10v-6H10Z', 'B')
+                + p('M54 47H32v6L21 43l11-10v6h22Z', 'M')
+                + line('M13 19h15M51 45H36', 'H', 1.8))
     if k == 'play':
         return (p('M19 11Q19 8 22 10L53 29Q57 32 53 35L22 54Q19 56 19 53Z', 'B')
                 + line('M24 18l19 12', 'H', 2.2))
@@ -698,7 +718,7 @@ def bicon(k):
 # ── Gruppentabellen: (Gruppe, [(slug, Anzeigename, Palette, Stern-Code)]) ───
 GROUPS = [
  ('Werkzeugleiste', [('stift','Stift','fern','23'),('freihandlasso','Freihandlasso','fern','23'),('boxlasso','Boxlasso','sea','23'),('radiergummi','Radiergummi','coral','23'),('textfeld','Textfeld','fern','23'),('formen','Formen','iris','23'),('sticker','Objekte · Sticker','honey','23'),('bilder','Bilder','cobalt','23'),('notizzettel','Notizzettel','honey','23'),('laserpointer','Laserpointer','ember','23')]),
- ('Navigation & Seiten', [('seitenleiste','Seitenleiste','fern','1'),('suche','Suche','fern','1'),('weltkugel','Weltkugel · Internet','fern','1'),('lesemodus','Nur Lesemodus','fern','1'),('seite-hinzufuegen','Seite hinzufügen','fern','1'),('seiten','Seiten','fern','1'),('mehr','Mehr','fern','1')]),
+ ('Navigation & Seiten', [('seiten','Seiten','fern','1')]),
  ('Schreibspitzen', [('fueller','Füller','fern','23'),('kugelschreiber','Kugelschreiber','cobalt','23'),('pinsel','Pinsel','ember','23')]),
  ('Zeichenwerkzeuge', [('textmarker','Textmarker','fern','23'),('bleistift','Bleistift','honey','23'),('tape','Tape','sea','23'),('formen-werkzeug','Formen','iris','23')]),
  ('Radierer', [('praezisionsradierer','Präzisionsradierer','sea','3'),('standardradierer','Standardradierer','coral','3'),('strichradierer','Strichradierer','iris','3')]),
@@ -730,11 +750,26 @@ PROMOTED_GROUPS = [
 ]
 # Vollständige Beta-Freigabe: bisherige Gruppen B01–B10 werden G19–G28.
 GROUPS += PROMOTED_GROUPS
-BETA_GROUPS = [
+GROUPS += [
  ('Wiedergabe & Zeit', [('play','Play','fern','1'),('pause','Pause','fern','1'),
                        ('timer','Timer','fern','1'),('stoppuhr','Stoppuhr','fern','1'),
                        ('schliessen','Kreuz · Schließen','fern','1')]),
 ]
+BETA_GROUPS = [
+ ('Navigation & Teilen', [('seitenleiste','Seitenleiste','fern','123'),
+                           ('suche','Suche','fern','123'),('weltkugel','Weltkugel · Internet','fern','123'),
+                           ('lesemodus','Nur Lesemodus','fern','123'),
+                           ('seite-hinzufuegen','Seite hinzufügen','fern','123'),
+                           ('teilen','Teilen','fern','123'),('mehr','Mehr','fern','123')]),
+ ('Umwandeln', [('konvertieren-text','In Text umwandeln','fern','12'),
+                ('konvertieren-mathe','In Mathe umwandeln','fern','12'),
+                ('konvertieren-handschrift','In Handschrift umwandeln','fern','12'),
+                ('konvertieren-menue','Umwandeln · Untermenü','fern','12')]),
+]
+# *123 behält das ursprüngliche Grün; *3 nutzt eine eigenständige Farbpalette.
+BETA_FARBPALETTEN = {'seitenleiste': 'cobalt', 'suche': 'honey', 'weltkugel': 'cobalt',
+                     'lesemodus': 'iris', 'seite-hinzufuegen': 'sea',
+                     'teilen': 'cobalt', 'mehr': 'iris'}
 
 AREAS = {
  'Normal': dict(tag='G', groups=GROUPS, glyph=icon, cat='Blattwerk.xcassets',
@@ -752,7 +787,8 @@ def build(area, tag, glyph, k, label, palette, v):
     root = ROOT / area
     key = f'{tag.lower()}-{k}-{v}'
     ism = v in ('schwarz', 'weiss')
-    colors = MONO.copy() if ism else dict(zip(KEYS, PAL[palette]))
+    farbpalette = BETA_FARBPALETTEN.get(k, palette) if area == 'Beta' and v == 'farbe' else palette
+    colors = MONO.copy() if ism else dict(zip(KEYS, PAL[farbpalette]))
     colors['F'] = 'black' if ism else colors['I']
     layers = paint(glyph(k))
     body = layers

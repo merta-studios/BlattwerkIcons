@@ -26,7 +26,7 @@ class IconsTest(unittest.TestCase):
             'dicken': '2', 'zoom-fenster': '12', 'zoom-handschrift': '12',
             'linienanfang': '12', 'linienende': '12',
         }
-        actual = {slug: code for _, items in generate.GROUPS[18:] for slug, _, _, code in items}
+        actual = {slug: code for _, items in generate.GROUPS[18:28] for slug, _, _, code in items}
         self.assertEqual(actual, expected)
         self.assertEqual(generate.varianten(actual['tabelle']), ['schwarz', 'weiss'])
         self.assertEqual(generate.varianten(actual['blitz']), ['farbe', 'schwarz', 'weiss'])
@@ -48,16 +48,33 @@ class IconsTest(unittest.TestCase):
         self.assertEqual(generate.bicon('dicken'), generate.icon('dicken'))
         self.assertEqual(generate.varianten(actual['dicken']), ['schwarz', 'weiss'])
 
-    def test_neue_beta_gruppe(self):
-        self.assertEqual(len(generate.BETA_GROUPS), 1)
-        self.assertEqual(generate.BETA_GROUPS[0][0], 'Wiedergabe & Zeit')
-        items = generate.BETA_GROUPS[0][1]
-        self.assertEqual([item[0] for item in items],
+    def test_verschiebung_und_neue_beta_motive(self):
+        self.assertEqual(len(generate.GROUPS), 29)
+        self.assertEqual([item[0] for item in generate.GROUPS[28][1]],
                          ['play', 'pause', 'timer', 'stoppuhr', 'schliessen'])
-        self.assertTrue(all(palette == 'fern' and code == '1' for _, _, palette, code in items))
-        expected = {f'b01-{slug}-gruen.svg' for slug, _, _, _ in items}
-        self.assertEqual({p.name for p in (ROOT / 'Beta/SVG').rglob('*.svg')}, expected)
-        self.assertEqual(len(generate.GROUPS), 28)
+        for slug, _, _, code in generate.GROUPS[28][1]:
+            self.assertEqual(code, '1')
+            self.assertTrue((ROOT / 'Normal/SVG/G29' / f'g29-{slug}-gruen.svg').exists())
+        navigation = generate.BETA_GROUPS[0][1]
+        self.assertEqual({item[0] for item in navigation},
+                         {'seitenleiste', 'suche', 'weltkugel', 'lesemodus',
+                          'seite-hinzufuegen', 'teilen', 'mehr'})
+        self.assertTrue(all(palette == 'fern' and code == '123' for _, _, palette, code in navigation))
+        self.assertEqual({item[0] for item in generate.GROUPS[1][1]}, {'seiten'})
+        self.assertEqual(len(generate.BETA_GROUPS[1][1]), 4)
+        self.assertTrue(all(palette == 'fern' and code == '12'
+                            for _, _, palette, code in generate.BETA_GROUPS[1][1]))
+        for slug, _, _, _ in navigation:
+            self.assertFalse((ROOT / 'Normal/SVG/G02' / f'g02-{slug}-gruen.svg').exists())
+            green = Image.open(ROOT / 'Beta/PNG/64/B01' / f'b01-{slug}-gruen.png')
+            color = Image.open(ROOT / 'Beta/PNG/64/B01' / f'b01-{slug}-farbe.png')
+            self.assertIsNotNone(ImageChops.difference(green.convert('RGB'), color.convert('RGB')).getbbox())
+
+    def test_mehr_punkte_in_mono_sichtbar(self):
+        for variant in ('schwarz', 'weiss'):
+            alpha = Image.open(ROOT / 'Beta/PNG/256/B01' / f'b01-mehr-{variant}.png').getchannel('A')
+            for x in (19, 32, 45):
+                self.assertLess(alpha.getpixel((x * 4, 32 * 4)), 20)
 
     def test_linie_zeigt_ihren_ausgewaehlten_endpunkt(self):
         start = (ROOT / 'Normal/SVG/G28/g28-linienanfang-gruen.svg').read_text()
@@ -92,8 +109,9 @@ class IconsTest(unittest.TestCase):
                 self.assertGreater(alpha.getpixel((px, py)), 240, f'{slug} {variant} plus missing')
 
     def test_alle_beta_exporte(self):
-        for number, (_, items) in [(i, group) for i, group in enumerate(generate.GROUPS, 1) if i >= 19] + list(enumerate(generate.BETA_GROUPS, 1)):
-            area = 'Beta' if number == 1 else 'Normal'
+        groups = ([('Normal', i, group) for i, group in enumerate(generate.GROUPS, 1) if i >= 19]
+                  + [('Beta', i, group) for i, group in enumerate(generate.BETA_GROUPS, 1)])
+        for area, number, (_, items) in groups:
             tag = f'B{number:02}' if area == 'Beta' else f'G{number:02}'
             for slug, _, palette, code in items:
                 if '1' in code:
