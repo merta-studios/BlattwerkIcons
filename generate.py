@@ -487,14 +487,18 @@ def bicon(k):
         return (line('M16 24L8 32l8 8M48 24l8 8-8 8', 'I', 3.6)
                 + ''.join(c(x, y, 2.8, 'I', 'none')
                           for x in (27, 37) for y in (22, 32, 42)))
-    # Lesezeichen: nur das Band selbst, freistehend und mittig (kein Zettel dahinter).
-    # Ausgewählt (*1) voll gefüllt mit Falzlinie, nicht angeklickt (*2) als Outline
-    # mit L-Füllung, die in der Luminanzmaske ausgespart wird (transparent, Dark Mode).
+    # Lesezeichen: nur das Band selbst, freistehend, mittig und breit (32 von 64).
+    # Ausgewählt (*1) in vier Grüntönen, nicht angeklickt (*2) zu drei Vierteln
+    # gefüllt — das untere Viertel ist L und wird in der Luminanzmaske ausgespart.
     if k in {'lesezeichen', 'lesezeichen-inaktiv'}:
-        band = 'M19 11.5q0-2.5 2.5-2.5h21q2.5 0 2.5 2.5V54.5l-13-9.25-13 9.25Z'
+        band = 'M16 12q0-2.5 2.5-2.5h27q2.5 0 2.5 2.5V55l-16-9.5-16 9.5Z'
+        viertel = 'M16 38.5h32V55l-16-9.5-16 9.5Z'
         if k == 'lesezeichen':
-            return p(band, 'B') + p(band, 'none', 'I', 2.6) + line('M26.5 15v25', 'H', 2.1)
-        return p(band, 'L') + p(band, 'none', 'I', 2.6)
+            # B trägt die Fläche, M das untere Viertel, H die Bruchkante, L das Licht.
+            return (p(band, 'B') + p(viertel, 'M')
+                    + line('M19.5 38.5h25', 'H', 1.6)
+                    + p(band, 'none', 'I', 2.6) + line('M23.5 14.5v20', 'L', 2.4))
+        return (p(band, 'B') + p(viertel, 'L') + p(band, 'none', 'I', 2.6))
     # Navigation: bestehende Formen; *3 verwendet eine eigene Serienpalette.
     if k in {'seitenleiste', 'suche', 'weltkugel', 'lesemodus', 'seite-hinzufuegen', 'mehr'}:
         return icon(k)

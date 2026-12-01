@@ -43,7 +43,7 @@ Die früheren Beta-Gruppen B01–B03 (Navigation & Teilen `*123`, Umwandeln `*12
 Bedienelemente `*2`) liegen nun als `Normal/G30–G32` in Normal.
 
 `Beta/B01` enthält das Lesezeichen in zwei Zuständen — jeweils nur das Band selbst,
-freistehend und mittig, ohne Zettel dahinter: `lesezeichen` ausgewählt (`*1` grün,
-voll gefüllt mit Falzlinie) und `lesezeichen-inaktiv` nicht angeklickt (`*2`
-schwarz + weiß, gleiche Silhouette als Outline mit transparenter Füllung für
-Light/Dark Mode).
+freistehend, mittig und breit (32 von 64 Einheiten), ohne Zettel dahinter:
+`lesezeichen` ausgewählt (`*1` grün in vier Tönen: Fläche, unteres Viertel, helle
+Kante, Saumlinie) und `lesezeichen-inaktiv` nicht angeklickt (`*2` schwarz + weiß,
+zu drei Vierteln gefüllt — das untere Viertel bleibt transparent, für Light/Dark Mode).
