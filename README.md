@@ -42,7 +42,8 @@ Die fünf bisherigen Beta-Motive „Wiedergabe & Zeit“ liegen nun in `Normal/G
 Die früheren Beta-Gruppen B01–B03 (Navigation & Teilen `*123`, Umwandeln `*12`,
 Bedienelemente `*2`) liegen nun als `Normal/G30–G32` in Normal.
 
-`Beta/B01` enthält das Lesezeichen in zwei Zuständen: `lesezeichen` ausgewählt
-(`*1` grün, exakt der freigegebene G14-Entwurf, nur ohne den damaligen Stern) und
-`lesezeichen-inaktiv` nicht angeklickt (`*2` schwarz + weiß, gleiche Silhouette als
-Outline mit transparenter Füllung für Light/Dark Mode).
+`Beta/B01` enthält das Lesezeichen in zwei Zuständen — jeweils nur das Band selbst,
+freistehend und mittig, ohne Zettel dahinter: `lesezeichen` ausgewählt (`*1` grün,
+voll gefüllt mit Falzlinie) und `lesezeichen-inaktiv` nicht angeklickt (`*2`
+schwarz + weiß, gleiche Silhouette als Outline mit transparenter Füllung für
+Light/Dark Mode).

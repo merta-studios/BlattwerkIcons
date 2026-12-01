@@ -107,35 +107,40 @@ class IconsTest(unittest.TestCase):
                 self.assertLess(alpha.getpixel((x * 4, 32 * 4)), 20)
 
     def test_lesezeichen_zustaende(self):
-        # Ausgewählt: *1 grün, voll gefüllt und auffällig (großer Stern).
-        # Nicht angeklickt: *2 schwarz/weiss, Outline mit transparenter Füllung.
+        # Nur das Band selbst: keine Seitenfläche, keine Textzeilen, kein Stern.
+        # Ausgewählt *1 grün voll gefüllt, nicht angeklickt *2 als Outline mit
+        # transparenter Füllung (in Mono ausgespart, für Light/Dark Mode).
         items = generate.BETA_GROUPS[0][1]
         self.assertEqual([(slug, code) for slug, _, _, code in items],
                          [('lesezeichen', '1'), ('lesezeichen-inaktiv', '2')])
         self.assertEqual(generate.varianten('1'), ['gruen'])
         self.assertEqual(generate.varianten('2'), ['schwarz', 'weiss'])
-        # Inaktiv: Innenflächen transparent (Sternmitte + Bandinnenraum).
+        band = 'M19 11.5q0-2.5 2.5-2.5h21q2.5 0 2.5 2.5V54.5l-13-9.25-13 9.25Z'
+        self.assertEqual(generate.bicon('lesezeichen'),
+                         generate.p(band, 'B') + generate.p(band, 'none', 'I', 2.6)
+                         + generate.line('M26.5 15v25', 'H', 2.1))
+        self.assertEqual(generate.bicon('lesezeichen-inaktiv'),
+                         generate.p(band, 'L') + generate.p(band, 'none', 'I', 2.6))
+        # Beide Zustände sitzen auf derselben Grundfläche und sind mittig.
+        boxes = {}
+        for slug, variant in (('lesezeichen', 'gruen'), ('lesezeichen-inaktiv', 'schwarz')):
+            alpha = Image.open(ROOT / 'Beta/PNG/256/B01' / f'b01-{slug}-{variant}.png').getchannel('A')
+            boxes[slug] = alpha.getbbox()
+        self.assertEqual(boxes['lesezeichen'], boxes['lesezeichen-inaktiv'])
+        left, _, right, _ = boxes['lesezeichen']
+        self.assertLessEqual(abs((left + right) / 2 - 128), 4)
+        # Inaktiv: Bandinnenraum transparent, Kontur deckend sichtbar.
         for variant in ('schwarz', 'weiss'):
             alpha = Image.open(ROOT / 'Beta/PNG/256/B01' / f'b01-lesezeichen-inaktiv-{variant}.png').getchannel('A')
-            self.assertEqual(alpha.getpixel((37 * 4, 27 * 4)), 0, variant)
-            self.assertEqual(alpha.getpixel((32 * 4, 20 * 4)), 0, variant)
-            # Kontur bleibt deckend sichtbar (Dark/Light Mode).
-            self.assertGreater(alpha.getpixel((30 * 4, 32 * 4)), 240, variant)
+            self.assertEqual(alpha.getpixel((32 * 4, 32 * 4)), 0, variant)
+            self.assertGreater(alpha.getpixel((19 * 4, 32 * 4)), 240, variant)
         # Ausgewählt ist deckend gefüllt und damit flächig stärker als inaktiv.
         selected = Image.open(ROOT / 'Beta/PNG/256/B01/b01-lesezeichen-gruen.png').convert('RGBA').getchannel('A')
         inactive = Image.open(ROOT / 'Beta/PNG/256/B01/b01-lesezeichen-inaktiv-schwarz.png').getchannel('A')
         selected_coverage = sum(level * count for level, count in enumerate(selected.histogram()))
         inactive_coverage = sum(level * count for level, count in enumerate(inactive.histogram()))
         self.assertGreater(selected_coverage, inactive_coverage)
-        self.assertGreater(selected.getpixel((37 * 4, 27 * 4)), 240)
-        # Exakt der freigegebene G14-Entwurf, nur ohne den damaligen A-Stern.
-        released = (generate.r(11, 13, 39, 41, 4.5, 'L')
-                    + generate.line('M17 24h9m-9 7h9m-9 7h8', 'D', 2.2)
-                    + generate.p('M27.5 13v-3q0-3 3-3h4v6Z', 'M')
-                    + generate.p('M30.5 10q0-3 3-3h10q2.5 0 2.5 2.5V56.5l-7.75-6-7.75 6Z', 'B')
-                    + generate.line('M34 15v23', 'H', 2.1))
-        self.assertEqual(generate.bicon('lesezeichen'), released)
-        self.assertNotIn('Q', generate.bicon('lesezeichen'))  # keine Sternkurven
+        self.assertGreater(selected.getpixel((40 * 4, 32 * 4)), 240)
 
     def test_linie_zeigt_ihren_ausgewaehlten_endpunkt(self):
         start = (ROOT / 'Normal/SVG/G28/g28-linienanfang-gruen.svg').read_text()

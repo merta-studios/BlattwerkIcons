@@ -61,7 +61,7 @@ Die Palette `pin` ist für die ausdrücklich rot gewünschte Stecknadel (`*23`) 
 | G32 | Pfeile & Bedienelemente (ehemals B03) | \*2 | schwarz, weiss |
 | B01 | Lesezeichen: ausgewählt / nicht angeklickt | \*1 / \*2 | gruen bzw. schwarz, weiss |
 
-Bei G30 wird für die farbige Variante eine eigene Serienpalette aus `BETA_FARBPALETTEN` verwendet; Grün bleibt `fern`. Das Lesezeichen in B01 nutzt für den inaktiven Zustand eine Outline mit transparenter Füllung (`L` in Mono ausgespart), damit Schwarz auf Hell und Weiß auf Dunkel lesbar bleibt; der ausgewählte Zustand ist der freigegebene G14-Entwurf ohne Stern.
+Bei G30 wird für die farbige Variante eine eigene Serienpalette aus `BETA_FARBPALETTEN` verwendet; Grün bleibt `fern`. Das Lesezeichen in B01 zeigt nur das Band selbst, freistehend und mittig — ohne Zettel, Textzeilen oder Stern. Der ausgewählte Zustand (*1) ist voll gefüllt, der inaktive (*2) eine Outline mit transparenter Füllung: `L` wird in der Luminanzmaske ausgespart, damit Schwarz auf Hell und Weiß auf Dunkel lesbar bleibt.
 
 Die Codes sind in `generate.py` je Motiv hinterlegt und erzeugen die Exportliste automatisch
 (Reihenfolge: farbe, gruen, rot, schwarz, weiss). Bedeutung der Codes: AGENTS.md §3.
