@@ -4,7 +4,7 @@
 > Übernahme nach `Normal/` **nur auf ausdrückliche Anweisung** des Owners.
 > Regeln: [`AGENTS.md`](../AGENTS.md) · Stil: [`STILGUIDE.md`](../STILGUIDE.md)
 
-5 Motive · 9 Exporte · Gruppen B01–B02
+6 Motive · 10 Exporte · Gruppen B01–B02
 
 ## B01 · Lesezeichen
 
@@ -13,6 +13,7 @@
 | 1 | `lesezeichen` | Lesezeichen | fern | `*1` | `gruen` |
 | 2 | `lesezeichen-rand` | Lesezeichen · Rand | fern | `*2` | `schwarz` `weiss` |
 | 3 | `lesezeichen-gefuellt` | Lesezeichen · gefüllt (25 % transparent) | fern | `*2` | `schwarz` `weiss` |
+| 4 | `lesezeichen-loeschen` | Lesezeichen · löschen | rot | `*S` | `rot` |
 
 ## B02 · Bedienelemente
 

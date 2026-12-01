@@ -44,5 +44,6 @@ Varianten und Geometrien bleiben erhalten; die Dateipräfixe ändern sich.
 
 Das grüne Lesezeichen liegt als freistehendes Band in `Beta/B01`. Dazu kommen
 zwei `*2`-Motive mit derselben Kontur: nur Rand und gefüllt mit 25 % Transparenz
-(75 % Deckkraft). `Beta/B02` enthält ein Plus und einen diagonalen Greifer für
+(75 % Deckkraft). Das durchgestrichene rote Lesezeichen zum Löschen ist `*S`.
+`Beta/B02` enthält ein Plus und einen diagonalen Greifer für
 Fenstergrößen, jeweils `*2` (Schwarz und Weiß).

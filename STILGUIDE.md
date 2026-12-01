@@ -59,7 +59,7 @@ Die Palette `pin` ist für die ausdrücklich rot gewünschte Stecknadel (`*23`) 
 | G30 | Navigation & Teilen | \*123 | gruen, farbe, schwarz, weiss |
 | G31 | Umwandeln | \*12 | gruen, schwarz, weiss |
 | G32 | Pfeile & Bedienelemente | \*2 | schwarz, weiss |
-| B01 | Lesezeichen und zwei Konturvarianten | \*1 bzw. \*2 | gruen bzw. schwarz, weiss |
+| B01 | Lesezeichen, zwei Konturvarianten und Löschen | \*1, \*2 bzw. \*S | gruen, schwarz, weiss bzw. rot |
 | B02 | Plus und Fenstergrößen-Greifer | \*2 | schwarz, weiss |
 
 Bei G30 wird für die farbige Variante eine eigene Serienpalette aus
