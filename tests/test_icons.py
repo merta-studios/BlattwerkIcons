@@ -108,40 +108,48 @@ class IconsTest(unittest.TestCase):
 
     def test_lesezeichen_zustaende(self):
         # Nur das Band selbst: kein Zettel, keine Textzeilen, kein Stern.
-        # Ausgewählt *1 in vier Grüntönen, nicht angeklickt *2 zu drei Vierteln gefüllt.
+        # *1 ausgewählt in drei Grüntönen, *2 nicht angeklickt zu drei Vierteln
+        # transparent (nur das untere Viertel ist deckend).
         items = generate.BETA_GROUPS[0][1]
         self.assertEqual([(slug, code) for slug, _, _, code in items],
                          [('lesezeichen', '1'), ('lesezeichen-inaktiv', '2')])
         self.assertEqual(generate.varianten('1'), ['gruen'])
         self.assertEqual(generate.varianten('2'), ['schwarz', 'weiss'])
-        band = 'M16 12q0-2.5 2.5-2.5h27q2.5 0 2.5 2.5V55l-16-9.5-16 9.5Z'
-        viertel = 'M16 38.5h32V55l-16-9.5-16 9.5Z'
+        band = 'M14 12q0-3 3-3h30q3 0 3 3V55l-18-11-18 11Z'
+        kopf = 'M14 19V12q0-3 3-3h30q3 0 3 3V19Z'
+        fuss = 'M14 45L32 34L50 45V55L32 44L14 55Z'
         self.assertEqual(generate.bicon('lesezeichen'),
-                         generate.p(band, 'B') + generate.p(viertel, 'M')
-                         + generate.line('M19.5 38.5h25', 'H', 1.6)
-                         + generate.p(band, 'none', 'I', 2.6)
-                         + generate.line('M23.5 14.5v20', 'L', 2.4))
+                         generate.p(band, 'B') + generate.p(kopf, 'L') + generate.p(fuss, 'M')
+                         + generate.line('M16.5 45L32 36.4L47.5 45', 'L', 1.9)
+                         + generate.p(band, 'none', 'I', 2.8))
         self.assertEqual(generate.bicon('lesezeichen-inaktiv'),
-                         generate.p(band, 'B') + generate.p(viertel, 'L')
-                         + generate.p(band, 'none', 'I', 2.6))
+                         generate.p(fuss, 'B', 'none') + generate.p(band, 'none', 'I', 2.8))
         # Breites, mittiges Band; beide Zustände auf derselben Grundfläche.
         alpha_sel = Image.open(ROOT / 'Beta/PNG/256/B01/b01-lesezeichen-gruen.png').getchannel('A')
         alpha_off = Image.open(ROOT / 'Beta/PNG/256/B01/b01-lesezeichen-inaktiv-schwarz.png').getchannel('A')
-        left, top, right, bottom = alpha_sel.getbbox()
+        alpha_off_weiss = Image.open(
+            ROOT / 'Beta/PNG/256/B01/b01-lesezeichen-inaktiv-weiss.png').getchannel('A')
+        left, _, right, _ = alpha_sel.getbbox()
         self.assertEqual(alpha_sel.getbbox(), alpha_off.getbbox())
-        self.assertEqual(alpha_sel.getbbox(), Image.open(
-            ROOT / 'Beta/PNG/256/B01/b01-lesezeichen-inaktiv-weiss.png').getchannel('A').getbbox())
-        self.assertGreaterEqual(right - left, 128)          # mindestens 32 von 64 breit
+        self.assertEqual(alpha_sel.getbbox(), alpha_off_weiss.getbbox())
+        self.assertGreaterEqual(right - left, 148)          # mindestens 37 von 64 breit
         self.assertLessEqual(abs((left + right) / 2 - 128), 4)
-        # Drei Viertel gefüllt: oben deckend, ab der Bruchkante transparent.
+        # Drei Viertel der Innenseite bleiben transparent, nur der Fuß ist deckend.
         for variant in ('schwarz', 'weiss'):
             alpha = Image.open(ROOT / 'Beta/PNG/256/B01' / f'b01-lesezeichen-inaktiv-{variant}.png').getchannel('A')
-            self.assertGreater(alpha.getpixel((24 * 4, 34 * 4)), 240, variant)
-            self.assertEqual(alpha.getpixel((24 * 4, 41 * 4)), 0, variant)
-            self.assertGreater(alpha.getpixel((16 * 4, 41 * 4)), 240, variant)  # Kontur bleibt
-        filled = sum(level * count for level, count in enumerate(alpha_off.histogram()))
-        silhouette = sum(level * count for level, count in enumerate(alpha_sel.histogram()))
-        self.assertTrue(0.78 <= filled / silhouette <= 0.90, filled / silhouette)
+            for x, y in ((32, 16), (32, 22), (32, 30), (22, 26), (42, 26), (32, 33)):
+                self.assertEqual(alpha.getpixel((x * 4, y * 4)), 0, f'{variant} {x}/{y}')
+            for x, y in ((20, 46), (44, 46), (32, 40)):
+                self.assertGreater(alpha.getpixel((x * 4, y * 4)), 240, f'{variant} {x}/{y}')
+            self.assertGreater(alpha.getpixel((14 * 4, 30 * 4)), 240, variant)  # Kontur
+        # Flächenverhältnis Fuß : Band entspricht einem Viertel.
+        def flaeche(pts):
+            return abs(sum(x1 * y2 - x2 * y1
+                           for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]))) / 2
+        band_flaeche = flaeche([(14, 9), (50, 9), (50, 55), (32, 44), (14, 55)])
+        fuss_flaeche = flaeche([(14, 45), (32, 34), (50, 45), (50, 55), (32, 44), (14, 55)])
+        self.assertTrue(0.22 <= fuss_flaeche / band_flaeche <= 0.33,
+                        fuss_flaeche / band_flaeche)
 
     def test_linie_zeigt_ihren_ausgewaehlten_endpunkt(self):
         start = (ROOT / 'Normal/SVG/G28/g28-linienanfang-gruen.svg').read_text()

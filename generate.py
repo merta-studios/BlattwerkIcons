@@ -487,18 +487,20 @@ def bicon(k):
         return (line('M16 24L8 32l8 8M48 24l8 8-8 8', 'I', 3.6)
                 + ''.join(c(x, y, 2.8, 'I', 'none')
                           for x in (27, 37) for y in (22, 32, 42)))
-    # Lesezeichen: nur das Band selbst, freistehend, mittig und breit (32 von 64).
-    # Ausgewählt (*1) in vier Grüntönen, nicht angeklickt (*2) zu drei Vierteln
-    # gefüllt — das untere Viertel ist L und wird in der Luminanzmaske ausgespart.
+    # Lesezeichen: nur das Band selbst. Breite 36 von 64, Kerbe als Winkel am Fuß.
+    # Die Gliederung ist bei beiden Zuständen dieselbe: ein Winkel quer über das
+    # untere Viertel (parallel zur Kerbe). *1 zeigt sie als Farbwechsel, *2 als
+    # einzige deckende Fläche vor sonst transparenter Innenseite (drei Viertel frei).
     if k in {'lesezeichen', 'lesezeichen-inaktiv'}:
-        band = 'M16 12q0-2.5 2.5-2.5h27q2.5 0 2.5 2.5V55l-16-9.5-16 9.5Z'
-        viertel = 'M16 38.5h32V55l-16-9.5-16 9.5Z'
+        band = 'M14 12q0-3 3-3h30q3 0 3 3V55l-18-11-18 11Z'
+        kopf = 'M14 19V12q0-3 3-3h30q3 0 3 3V19Z'
+        fuss = 'M14 45L32 34L50 45V55L32 44L14 55Z'
         if k == 'lesezeichen':
-            # B trägt die Fläche, M das untere Viertel, H die Bruchkante, L das Licht.
-            return (p(band, 'B') + p(viertel, 'M')
-                    + line('M19.5 38.5h25', 'H', 1.6)
-                    + p(band, 'none', 'I', 2.6) + line('M23.5 14.5v20', 'L', 2.4))
-        return (p(band, 'B') + p(viertel, 'L') + p(band, 'none', 'I', 2.6))
+            # Kopf L (hell), Bahn B (mittel), Fuß M (tief), Saum H auf dem Winkel.
+            return (p(band, 'B') + p(kopf, 'L') + p(fuss, 'M')
+                    + line('M16.5 45L32 36.4L47.5 45', 'L', 1.9)
+                    + p(band, 'none', 'I', 2.8))
+        return p(fuss, 'B', 'none') + p(band, 'none', 'I', 2.8)
     # Navigation: bestehende Formen; *3 verwendet eine eigene Serienpalette.
     if k in {'seitenleiste', 'suche', 'weltkugel', 'lesemodus', 'seite-hinzufuegen', 'mehr'}:
         return icon(k)

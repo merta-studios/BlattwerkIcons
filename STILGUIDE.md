@@ -61,7 +61,7 @@ Die Palette `pin` ist für die ausdrücklich rot gewünschte Stecknadel (`*23`) 
 | G32 | Pfeile & Bedienelemente (ehemals B03) | \*2 | schwarz, weiss |
 | B01 | Lesezeichen: ausgewählt / nicht angeklickt | \*1 / \*2 | gruen bzw. schwarz, weiss |
 
-Bei G30 wird für die farbige Variante eine eigene Serienpalette aus `BETA_FARBPALETTEN` verwendet; Grün bleibt `fern`. Das Lesezeichen in B01 zeigt nur das Band selbst — freistehend, mittig und breit (x 16–48) — ohne Zettel, Textzeilen oder Stern. Der ausgewählte Zustand (*1) ist in vier Grüntönen gezeichnet: `B` als Fläche, `M` für das untere Viertel, `H` als Saumlinie an der Bruchkante und `L` als Lichtkante. Der inaktive Zustand (*2) ist zu drei Vierteln gefüllt; das untere Viertel ist `L` und wird in der Luminanzmaske ausgespart, damit die Kontur auf Hell (Schwarz) wie auf Dunkel (Weiß) lesbar bleibt.
+Bei G30 wird für die farbige Variante eine eigene Serienpalette aus `BETA_FARBPALETTEN` verwendet; Grün bleibt `fern`. Das Lesezeichen in B01 zeigt nur das Band selbst — freistehend, mittig und breit (x 14–50) — ohne Zettel, Textzeilen oder Stern. Beide Zustände sind gleich gegliedert: ein Winkel parallel zur Fußkerbe teilt das untere Viertel ab. Ausgewählt (*1) in drei Grüntönen plus hellem Saum: `L` für Kopf und Saumlinie, `B` für die Bahn, `M` für das Fußviertel, `I` für die Kontur. Nicht angeklickt (*2) ist zu **drei Vierteln transparent**: nur das Fußviertel ist deckend, der Rest zeigt allein die Kontur — in Mono über `L`/`B` gesteuert, damit es auf Hell (Schwarz) wie auf Dunkel (Weiß) funktioniert.
 
 Die Codes sind in `generate.py` je Motiv hinterlegt und erzeugen die Exportliste automatisch
 (Reihenfolge: farbe, gruen, rot, schwarz, weiss). Bedeutung der Codes: AGENTS.md §3.
