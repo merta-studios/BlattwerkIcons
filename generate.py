@@ -173,6 +173,9 @@ def doc_page(x=13, y=8, w=36, h=48, fold=10, rr=4, f='L'):
     main = f'M{x+rr} {y}H{fx}L{rx} {fy}V{by-rr}q0 {rr}-{rr} {rr}H{x+rr}q-{rr} 0-{rr}-{rr}V{y+rr}q0-{rr} {rr}-{rr}Z'
     return p(main, f) + p(f'M{fx} {y}V{fy}H{rx}Z', 'B', 'I', 2)
 
+# Eine gemeinsame freistehende Lesezeichenkontur für alle Varianten.
+BOOKMARK_RIBBON = 'M21 8H43Q47 8 47 12V56L32 46L17 56V12Q17 8 21 8Z'
+
 def icon(k):
     if k=='stift': return tilt(r(26,7,12,36,4,'B')+p('M26 37h12v7l-6 13-6-13Z','L')+p('m29 51 3 7 3-7Z','I','I',1.5)+r(26,14,12,4,0.7,'A','I',1.6)+line('M29.5 21v12','H',2))
     if k=='freihandlasso': return p('M19 42C6 36 9 19 22 13c13-7 31-1 32 12 1 14-15 22-29 18','none','I',6)+p('M19 42C6 36 9 19 22 13c13-7 31-1 32 12 1 14-15 22-29 18','none','B',2.8)+line('M23 43c10 11 18 17 23 8 3-6-4-9-6-5','I',3.2)+c(22,42,4.8,'A')
@@ -388,10 +391,12 @@ def icon(k):
         return (p(sd, 'B') + p(shade, 'M', 'none') + p(sd, 'none', 'I', 2.6)
                 + p(star_round(32, 33.5, 8.6, 4.3), 'A', 'I', 1.8) + line('M20 26l6-1.5', 'H', 2.2))
     if k == 'lesezeichen':
-        return (r(11, 13, 39, 41, 4.5, 'L') + line('M17 24h9m-9 7h9m-9 7h8', 'D', 2.2)
-                + p('M27.5 13v-3q0-3 3-3h4v6Z', 'M')
-                + p('M30.5 10q0-3 3-3h10q2.5 0 2.5 2.5V56.5l-7.75-6-7.75 6Z', 'B')
-                + line('M34 15v23', 'H', 2.1) + p(star_round(38.5, 27, 5.8, 2.9), 'A', 'I', 1.7))
+        # Stoffband mit feiner Naht – ohne zusätzliche Seite oder Motiv.
+        return (p(BOOKMARK_RIBBON, 'B')
+                + p('M21.5 16v31M42.5 16v31', 'none', 'D', 1.2,
+                    'stroke-dasharray="1 3"')
+                + line('M23 13h18M23 48l9-6 9 6', 'M', 1.5)
+                + line('M21 12h4', 'H', 1.6))
     if k == 'vorlage-wechseln':
         pal_path = 'M33 17C19 17 10 26 10 37c0 9.5 7 17 16 17 3.8 0 5-2 4.2-4.8-.7-2.6 1.2-4.7 4.8-4.7h5c7 0 13-5 13-11.5C53 23 44 17 33 17Z'
         return (group(r(11, 9, 31, 36, 4, 'L') + line('M16 16.5h14', 'D', 2.1), 'rotate(-7 26 27)')
@@ -491,8 +496,22 @@ def bicon(k):
         return (line('M16 24L8 32l8 8M48 24l8 8-8 8', 'I', 3.6)
                 + ''.join(c(x, y, 2.8, 'I', 'none')
                           for x in (27, 37) for y in (22, 32, 42)))
+    if k == 'plus':
+        # Fett freistehendes Plus, passend zu den Pfeil-Bedienelementen.
+        return line('M32 12v40M12 32h40', 'I', 7)
+    if k == 'greifer-fenster':
+        # Drei diagonale Griffstriche unten rechts für Fenster-Größe (ziehen zum
+        # Vergrößern/Verkleinern). Bewusst anders als greifer-seitlich (Punkte).
+        return line('M22 40L40 22M30 50L50 30M38 56L56 38', 'I', 3.6)
+    # Alle Lesezeichen teilen dieselbe freistehende Bandkontur.
+    if k in {'lesezeichen-rand', 'lesezeichen-gefuellt'}:
+        fuellung = ''
+        if k == 'lesezeichen-gefuellt':
+            # 25 % Transparenz; der Rand wird separat voll deckend gezeichnet.
+            fuellung = '<g opacity="0.75">' + p(BOOKMARK_RIBBON, 'B', 'none') + '</g>'
+        return fuellung + p(BOOKMARK_RIBBON, 'none', 'I', 2.6)
     # Navigation: bestehende Formen; *3 verwendet eine eigene Serienpalette.
-    if k in {'seitenleiste', 'suche', 'weltkugel', 'lesemodus', 'seite-hinzufuegen', 'mehr'}:
+    if k in {'seitenleiste', 'suche', 'weltkugel', 'lesemodus', 'seite-hinzufuegen', 'mehr', 'lesezeichen'}:
         return icon(k)
     if k == 'teilen':
         return (p('M15 29v21q0 4 4 4h26q4 0 4-4V29', 'none', 'I', 3.2)
@@ -744,7 +763,7 @@ GROUPS = [
  ('Objekte & Aufnahme', [('objekt-erstellen','Objekt erstellen','fern','1'),('bildschirmfoto','Bildschirmfoto','fern','1')]),
  ('Ansicht & Werkzeuge', [('lineal','Lineal','honey','23'),('zoom-ansicht','Zoom Ansicht','cobalt','23'),('stoppuhr','Stoppuhr','ember','23'),('scrollrichtung-vertikal','Scrollrichtung vertikal','fern','1'),('scrollrichtung-horizontal','Scrollrichtung horizontal','fern','1'),('seitenleiste-links','Seitenleiste links','fern','1'),('seitenleiste-rechts','Seitenleiste rechts','fern','1')]),
  ('Seiten', [('seite-drehen','Seite drehen','fern','1'),('seite-nach-rechts-drehen','Seite nach rechts drehen','fern','1'),('seite-nach-links-drehen','Seite nach links drehen','fern','1'),('seite-180-drehen','180 Grad drehen','fern','1'),('gehe-zu-seite','Gehe zu Seite','fern','1'),('seite-leeren','Seite leeren','rot','S'),('gliederung','Gliederung','fern','1')]),
- ('Organisation', [('favorit','Favorit','fern','1'),('lesezeichen','Lesezeichen','fern','1'),('vorlage-wechseln','Vorlage wechseln (Farbpalette)','fern','1'),('bestimmte-objekte-loeschen','Bestimmte Objekte löschen','fern','1')]),
+ ('Organisation', [('favorit','Favorit','fern','1'),('vorlage-wechseln','Vorlage wechseln (Farbpalette)','fern','1'),('bestimmte-objekte-loeschen','Bestimmte Objekte löschen','fern','1')]),
  ('Einstellungen & Export', [('einstellungen','Einstellungen (Zahnrad)','fern','12'),('alles-exportieren','Alles exportieren','fern','1'),('seite-exportieren','Seite exportieren','fern','1'),('pdf','PDF','fern','12')]),
  ('Zeichnen', [('bezier-kurve-anpassen','Bezier Kurve anpassen','fern','1'),('bezier-punkte-verschieben','Bezier Punkte verschieben','fern','1'),('dicken','Dicken','fern','1')]),
  ('Freigegebene Beta-Motive', [('duplizieren','Duplizieren','fern','1'),('verschieben','Verschieben','fern','1'),('einklappen-pfeile','Einklappen (Pfeile)','fern','1'),('ausklappen-pfeile','Ausklappen (Pfeile)','fern','1'),('einklappen','Einklappen','fern','1'),('ausklappen','Ausklappen','fern','1')]),
@@ -769,7 +788,7 @@ GROUPS += [
                        ('timer','Timer','fern','1'),('stoppuhr','Stoppuhr','fern','1'),
                        ('schliessen','Kreuz · Schließen','fern','1')]),
 ]
-BETA_GROUPS = [
+GROUPS += [
  ('Navigation & Teilen', [('seitenleiste','Seitenleiste','fern','123'),
                            ('suche','Suche','fern','123'),('weltkugel','Weltkugel · Internet','fern','123'),
                            ('lesemodus','Nur Lesemodus','fern','123'),
@@ -785,8 +804,15 @@ BETA_GROUPS = [
                      ('mehr-punkte','Mehr · Punkte','fern','2'),
                      ('greifer-seitlich','Greifer · seitlich ziehen','fern','2')]),
 ]
+BETA_GROUPS = [
+ ('Lesezeichen', [('lesezeichen','Lesezeichen','fern','1'),
+                  ('lesezeichen-rand','Lesezeichen · Rand','fern','2'),
+                  ('lesezeichen-gefuellt','Lesezeichen · gefüllt (25 % transparent)','fern','2')]),
+ ('Bedienelemente', [('plus','Plus','fern','2'),
+                     ('greifer-fenster','Fenstergröße · Greifer unten rechts','fern','2')]),
+]
 # *123 behält das ursprüngliche Grün; *3 nutzt eine eigenständige Farbpalette.
-BETA_FARBPALETTEN = {'seitenleiste': 'cobalt', 'suche': 'honey', 'weltkugel': 'cobalt',
+NAVIGATION_FARBPALETTEN = {'seitenleiste': 'cobalt', 'suche': 'honey', 'weltkugel': 'cobalt',
                      'lesemodus': 'iris', 'seite-hinzufuegen': 'sea',
                      'teilen': 'cobalt', 'mehr': 'iris'}
 
@@ -806,7 +832,7 @@ def build(area, tag, glyph, k, label, palette, v):
     root = ROOT / area
     key = f'{tag.lower()}-{k}-{v}'
     ism = v in ('schwarz', 'weiss')
-    farbpalette = BETA_FARBPALETTEN.get(k, palette) if area == 'Beta' and v == 'farbe' else palette
+    farbpalette = NAVIGATION_FARBPALETTEN.get(k, palette) if tag == 'G30' and area == 'Normal' and v == 'farbe' else palette
     colors = MONO.copy() if ism else dict(zip(KEYS, PAL[farbpalette]))
     colors['F'] = 'black' if ism else colors['I']
     layers = paint(glyph(k))

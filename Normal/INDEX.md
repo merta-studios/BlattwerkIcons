@@ -3,7 +3,7 @@
 > **Freigegeben.** Alle abgenommenen Motive. Neues kommt zuerst nach `Beta/`.
 > Regeln: [`AGENTS.md`](../AGENTS.md) · Stil: [`STILGUIDE.md`](../STILGUIDE.md)
 
-111 Motive · 195 Exporte · Gruppen G01–G29
+126 Motive · 244 Exporte · Gruppen G01–G32
 
 ## G01 · Werkzeugleiste
 
@@ -129,9 +129,8 @@
 | # | Slug | Anzeigename | Palette | Code | Exporte |
 |---|---|---|---|---|---|
 | 1 | `favorit` | Favorit | fern | `*1` | `gruen` |
-| 2 | `lesezeichen` | Lesezeichen | fern | `*1` | `gruen` |
-| 3 | `vorlage-wechseln` | Vorlage wechseln (Farbpalette) | fern | `*1` | `gruen` |
-| 4 | `bestimmte-objekte-loeschen` | Bestimmte Objekte löschen | fern | `*1` | `gruen` |
+| 2 | `vorlage-wechseln` | Vorlage wechseln (Farbpalette) | fern | `*1` | `gruen` |
+| 3 | `bestimmte-objekte-loeschen` | Bestimmte Objekte löschen | fern | `*1` | `gruen` |
 
 ## G15 · Einstellungen & Export
 
@@ -260,5 +259,36 @@
 | 3 | `timer` | Timer | fern | `*1` | `gruen` |
 | 4 | `stoppuhr` | Stoppuhr | fern | `*1` | `gruen` |
 | 5 | `schliessen` | Kreuz · Schließen | fern | `*1` | `gruen` |
+
+## G30 · Navigation & Teilen
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `seitenleiste` | Seitenleiste | fern | `*123` | `farbe` `gruen` `schwarz` `weiss` |
+| 2 | `suche` | Suche | fern | `*123` | `farbe` `gruen` `schwarz` `weiss` |
+| 3 | `weltkugel` | Weltkugel · Internet | fern | `*123` | `farbe` `gruen` `schwarz` `weiss` |
+| 4 | `lesemodus` | Nur Lesemodus | fern | `*123` | `farbe` `gruen` `schwarz` `weiss` |
+| 5 | `seite-hinzufuegen` | Seite hinzufügen | fern | `*123` | `farbe` `gruen` `schwarz` `weiss` |
+| 6 | `teilen` | Teilen | fern | `*123` | `farbe` `gruen` `schwarz` `weiss` |
+| 7 | `mehr` | Mehr | fern | `*123` | `farbe` `gruen` `schwarz` `weiss` |
+
+## G31 · Umwandeln
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `konvertieren-text` | In Text umwandeln | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 2 | `konvertieren-mathe` | In Mathe umwandeln | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 3 | `konvertieren-handschrift` | In Handschrift umwandeln | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 4 | `konvertieren-menue` | Umwandeln · Untermenü | fern | `*12` | `gruen` `schwarz` `weiss` |
+
+## G32 · Bedienelemente
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `pfeil-links` | Pfeil nach links | fern | `*2` | `schwarz` `weiss` |
+| 2 | `pfeil-rechts` | Pfeil nach rechts | fern | `*2` | `schwarz` `weiss` |
+| 3 | `enter-pfeil` | Enter · Pfeil | fern | `*2` | `schwarz` `weiss` |
+| 4 | `mehr-punkte` | Mehr · Punkte | fern | `*2` | `schwarz` `weiss` |
+| 5 | `greifer-seitlich` | Greifer · seitlich ziehen | fern | `*2` | `schwarz` `weiss` |
 
 Dateien je Export: `SVG/GXX/Gxx-slug-variante.svg`, `PNG/{32,64,96,256}/GXX/….png` und ein Imageset in `Blattwerk.xcassets/`.
