@@ -487,20 +487,19 @@ def bicon(k):
         return (line('M16 24L8 32l8 8M48 24l8 8-8 8', 'I', 3.6)
                 + ''.join(c(x, y, 2.8, 'I', 'none')
                           for x in (27, 37) for y in (22, 32, 42)))
-    # Lesezeichen: ausgewählt (*1, voll gefüllt und auffällig) vs. nicht angeklickt
-    # (*2, Outline mit transparenter Füllung L — in Mono ausgespart, für Dark Mode).
-    # Gleiche Silhouette und Fußfläche, damit der Toggle nicht springt.
+    # Lesezeichen: ausgewählt (*1, exakt der freigegebene Entwurf aus G14, ohne Stern)
+    # vs. nicht angeklickt (*2, gleiche Silhouette als Outline mit L-Füllung, die in
+    # der Luminanzmaske ausgespart wird — dadurch transparent auf Hell und Dunkel).
     if k == 'lesezeichen':
         return (r(11, 13, 39, 41, 4.5, 'L') + line('M17 24h9m-9 7h9m-9 7h8', 'D', 2.2)
                 + p('M27.5 13v-3q0-3 3-3h4v6Z', 'M')
-                + p('M29 9q0-3.5 3.5-3.5h10q3 0 3 3V56l-8.25-6.25L29 56Z', 'B', 'I', 3.0)
-                + line('M32.5 14v24', 'H', 2.4) + line('M42.5 15v22', 'M', 1.8)
-                + p(star_round(37.5, 27, 8.8, 4.4), 'A', 'I', 2.0))
+                + p('M30.5 10q0-3 3-3h10q2.5 0 2.5 2.5V56.5l-7.75-6-7.75 6Z', 'B')
+                + line('M34 15v23', 'H', 2.1))
     if k == 'lesezeichen-inaktiv':
         return (r(11, 13, 39, 41, 4.5, 'L')
-                + p('M27.5 13v-3q0-3 3-3h4v6Z', 'L', 'I', 2.2)
-                + p('M29 9q0-3.5 3.5-3.5h10q3 0 3 3V56l-8.25-6.25L29 56Z', 'L', 'I', 2.6)
-                + p(star_round(37.5, 27, 8.8, 4.4), 'L', 'I', 2.0))
+                + line('M17 24h9m-9 7h9m-9 7h8', 'I', 2.2)
+                + p('M27.5 13v-3q0-3 3-3h4v6Z', 'L')
+                + p('M30.5 10q0-3 3-3h10q2.5 0 2.5 2.5V56.5l-7.75-6-7.75 6Z', 'L'))
     # Navigation: bestehende Formen; *3 verwendet eine eigene Serienpalette.
     if k in {'seitenleiste', 'suche', 'weltkugel', 'lesemodus', 'seite-hinzufuegen', 'mehr'}:
         return icon(k)

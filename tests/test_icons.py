@@ -120,7 +120,7 @@ class IconsTest(unittest.TestCase):
             self.assertEqual(alpha.getpixel((37 * 4, 27 * 4)), 0, variant)
             self.assertEqual(alpha.getpixel((32 * 4, 20 * 4)), 0, variant)
             # Kontur bleibt deckend sichtbar (Dark/Light Mode).
-            self.assertGreater(alpha.getpixel((29 * 4, 32 * 4)), 240, variant)
+            self.assertGreater(alpha.getpixel((30 * 4, 32 * 4)), 240, variant)
         # Ausgewählt ist deckend gefüllt und damit flächig stärker als inaktiv.
         selected = Image.open(ROOT / 'Beta/PNG/256/B01/b01-lesezeichen-gruen.png').convert('RGBA').getchannel('A')
         inactive = Image.open(ROOT / 'Beta/PNG/256/B01/b01-lesezeichen-inaktiv-schwarz.png').getchannel('A')
@@ -128,6 +128,14 @@ class IconsTest(unittest.TestCase):
         inactive_coverage = sum(level * count for level, count in enumerate(inactive.histogram()))
         self.assertGreater(selected_coverage, inactive_coverage)
         self.assertGreater(selected.getpixel((37 * 4, 27 * 4)), 240)
+        # Exakt der freigegebene G14-Entwurf, nur ohne den damaligen A-Stern.
+        released = (generate.r(11, 13, 39, 41, 4.5, 'L')
+                    + generate.line('M17 24h9m-9 7h9m-9 7h8', 'D', 2.2)
+                    + generate.p('M27.5 13v-3q0-3 3-3h4v6Z', 'M')
+                    + generate.p('M30.5 10q0-3 3-3h10q2.5 0 2.5 2.5V56.5l-7.75-6-7.75 6Z', 'B')
+                    + generate.line('M34 15v23', 'H', 2.1))
+        self.assertEqual(generate.bicon('lesezeichen'), released)
+        self.assertNotIn('Q', generate.bicon('lesezeichen'))  # keine Sternkurven
 
     def test_linie_zeigt_ihren_ausgewaehlten_endpunkt(self):
         start = (ROOT / 'Normal/SVG/G28/g28-linienanfang-gruen.svg').read_text()

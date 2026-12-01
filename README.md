@@ -43,5 +43,6 @@ Die früheren Beta-Gruppen B01–B03 (Navigation & Teilen `*123`, Umwandeln `*12
 Bedienelemente `*2`) liegen nun als `Normal/G30–G32` in Normal.
 
 `Beta/B01` enthält das Lesezeichen in zwei Zuständen: `lesezeichen` ausgewählt
-(`*1` grün, voll gefüllt und auffällig) und `lesezeichen-inaktiv` nicht angeklickt
-(`*2` schwarz + weiß, Outline mit transparenter Füllung für Light/Dark Mode).
+(`*1` grün, exakt der freigegebene G14-Entwurf, nur ohne den damaligen Stern) und
+`lesezeichen-inaktiv` nicht angeklickt (`*2` schwarz + weiß, gleiche Silhouette als
+Outline mit transparenter Füllung für Light/Dark Mode).
