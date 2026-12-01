@@ -387,11 +387,7 @@ def icon(k):
                  f'L{po[2][0]:.2f} {po[2][1]:.2f}L{pi[2][0]:.2f} {pi[2][1]:.2f}Z')
         return (p(sd, 'B') + p(shade, 'M', 'none') + p(sd, 'none', 'I', 2.6)
                 + p(star_round(32, 33.5, 8.6, 4.3), 'A', 'I', 1.8) + line('M20 26l6-1.5', 'H', 2.2))
-    if k == 'lesezeichen':
-        return (r(11, 13, 39, 41, 4.5, 'L') + line('M17 24h9m-9 7h9m-9 7h8', 'D', 2.2)
-                + p('M27.5 13v-3q0-3 3-3h4v6Z', 'M')
-                + p('M30.5 10q0-3 3-3h10q2.5 0 2.5 2.5V56.5l-7.75-6-7.75 6Z', 'B')
-                + line('M34 15v23', 'H', 2.1) + p(star_round(38.5, 27, 5.8, 2.9), 'A', 'I', 1.7))
+    # 'lesezeichen' liegt seit der Rückkehr nach Beta in bicon() (ausgewählt + inaktiv).
     if k == 'vorlage-wechseln':
         pal_path = 'M33 17C19 17 10 26 10 37c0 9.5 7 17 16 17 3.8 0 5-2 4.2-4.8-.7-2.6 1.2-4.7 4.8-4.7h5c7 0 13-5 13-11.5C53 23 44 17 33 17Z'
         return (group(r(11, 9, 31, 36, 4, 'L') + line('M16 16.5h14', 'D', 2.1), 'rotate(-7 26 27)')
@@ -491,6 +487,20 @@ def bicon(k):
         return (line('M16 24L8 32l8 8M48 24l8 8-8 8', 'I', 3.6)
                 + ''.join(c(x, y, 2.8, 'I', 'none')
                           for x in (27, 37) for y in (22, 32, 42)))
+    # Lesezeichen: ausgewählt (*1, voll gefüllt und auffällig) vs. nicht angeklickt
+    # (*2, Outline mit transparenter Füllung L — in Mono ausgespart, für Dark Mode).
+    # Gleiche Silhouette und Fußfläche, damit der Toggle nicht springt.
+    if k == 'lesezeichen':
+        return (r(11, 13, 39, 41, 4.5, 'L') + line('M17 24h9m-9 7h9m-9 7h8', 'D', 2.2)
+                + p('M27.5 13v-3q0-3 3-3h4v6Z', 'M')
+                + p('M29 9q0-3.5 3.5-3.5h10q3 0 3 3V56l-8.25-6.25L29 56Z', 'B', 'I', 3.0)
+                + line('M32.5 14v24', 'H', 2.4) + line('M42.5 15v22', 'M', 1.8)
+                + p(star_round(37.5, 27, 8.8, 4.4), 'A', 'I', 2.0))
+    if k == 'lesezeichen-inaktiv':
+        return (r(11, 13, 39, 41, 4.5, 'L')
+                + p('M27.5 13v-3q0-3 3-3h4v6Z', 'L', 'I', 2.2)
+                + p('M29 9q0-3.5 3.5-3.5h10q3 0 3 3V56l-8.25-6.25L29 56Z', 'L', 'I', 2.6)
+                + p(star_round(37.5, 27, 8.8, 4.4), 'L', 'I', 2.0))
     # Navigation: bestehende Formen; *3 verwendet eine eigene Serienpalette.
     if k in {'seitenleiste', 'suche', 'weltkugel', 'lesemodus', 'seite-hinzufuegen', 'mehr'}:
         return icon(k)
@@ -744,7 +754,7 @@ GROUPS = [
  ('Objekte & Aufnahme', [('objekt-erstellen','Objekt erstellen','fern','1'),('bildschirmfoto','Bildschirmfoto','fern','1')]),
  ('Ansicht & Werkzeuge', [('lineal','Lineal','honey','23'),('zoom-ansicht','Zoom Ansicht','cobalt','23'),('stoppuhr','Stoppuhr','ember','23'),('scrollrichtung-vertikal','Scrollrichtung vertikal','fern','1'),('scrollrichtung-horizontal','Scrollrichtung horizontal','fern','1'),('seitenleiste-links','Seitenleiste links','fern','1'),('seitenleiste-rechts','Seitenleiste rechts','fern','1')]),
  ('Seiten', [('seite-drehen','Seite drehen','fern','1'),('seite-nach-rechts-drehen','Seite nach rechts drehen','fern','1'),('seite-nach-links-drehen','Seite nach links drehen','fern','1'),('seite-180-drehen','180 Grad drehen','fern','1'),('gehe-zu-seite','Gehe zu Seite','fern','1'),('seite-leeren','Seite leeren','rot','S'),('gliederung','Gliederung','fern','1')]),
- ('Organisation', [('favorit','Favorit','fern','1'),('lesezeichen','Lesezeichen','fern','1'),('vorlage-wechseln','Vorlage wechseln (Farbpalette)','fern','1'),('bestimmte-objekte-loeschen','Bestimmte Objekte löschen','fern','1')]),
+ ('Organisation', [('favorit','Favorit','fern','1'),('vorlage-wechseln','Vorlage wechseln (Farbpalette)','fern','1'),('bestimmte-objekte-loeschen','Bestimmte Objekte löschen','fern','1')]),
  ('Einstellungen & Export', [('einstellungen','Einstellungen (Zahnrad)','fern','12'),('alles-exportieren','Alles exportieren','fern','1'),('seite-exportieren','Seite exportieren','fern','1'),('pdf','PDF','fern','12')]),
  ('Zeichnen', [('bezier-kurve-anpassen','Bezier Kurve anpassen','fern','1'),('bezier-punkte-verschieben','Bezier Punkte verschieben','fern','1'),('dicken','Dicken','fern','1')]),
  ('Freigegebene Beta-Motive', [('duplizieren','Duplizieren','fern','1'),('verschieben','Verschieben','fern','1'),('einklappen-pfeile','Einklappen (Pfeile)','fern','1'),('ausklappen-pfeile','Ausklappen (Pfeile)','fern','1'),('einklappen','Einklappen','fern','1'),('ausklappen','Ausklappen','fern','1')]),
@@ -769,7 +779,9 @@ GROUPS += [
                        ('timer','Timer','fern','1'),('stoppuhr','Stoppuhr','fern','1'),
                        ('schliessen','Kreuz · Schließen','fern','1')]),
 ]
-BETA_GROUPS = [
+# Ehemalige Beta-Gruppen B01–B03, auf Owner-Anweisung nach Normal übernommen (G30–G32).
+# Slugs, Paletten und Stern-Codes unverändert; Geometrie bleibt in bicon().
+GROUPS += [
  ('Navigation & Teilen', [('seitenleiste','Seitenleiste','fern','123'),
                            ('suche','Suche','fern','123'),('weltkugel','Weltkugel · Internet','fern','123'),
                            ('lesemodus','Nur Lesemodus','fern','123'),
@@ -785,7 +797,14 @@ BETA_GROUPS = [
                      ('mehr-punkte','Mehr · Punkte','fern','2'),
                      ('greifer-seitlich','Greifer · seitlich ziehen','fern','2')]),
 ]
+# Lesezeichen zurück nach Beta (Owner-Anweisung): ausgewählt *1 grün und auffällig,
+# nicht angeklickt *2 schwarz/weiss als Outline mit transparenter Füllung (Dark Mode).
+BETA_GROUPS = [
+ ('Lesezeichen', [('lesezeichen','Lesezeichen · ausgewählt','fern','1'),
+                  ('lesezeichen-inaktiv','Lesezeichen · nicht angeklickt','fern','2')]),
+]
 # *123 behält das ursprüngliche Grün; *3 nutzt eine eigenständige Farbpalette.
+# Gilt für Beta und für die übernommenen G30-Motive, damit farbe nicht zu fern wird.
 BETA_FARBPALETTEN = {'seitenleiste': 'cobalt', 'suche': 'honey', 'weltkugel': 'cobalt',
                      'lesemodus': 'iris', 'seite-hinzufuegen': 'sea',
                      'teilen': 'cobalt', 'mehr': 'iris'}
@@ -806,7 +825,7 @@ def build(area, tag, glyph, k, label, palette, v):
     root = ROOT / area
     key = f'{tag.lower()}-{k}-{v}'
     ism = v in ('schwarz', 'weiss')
-    farbpalette = BETA_FARBPALETTEN.get(k, palette) if area == 'Beta' and v == 'farbe' else palette
+    farbpalette = BETA_FARBPALETTEN.get(k, palette) if v == 'farbe' else palette
     colors = MONO.copy() if ism else dict(zip(KEYS, PAL[farbpalette]))
     colors['F'] = 'black' if ism else colors['I']
     layers = paint(glyph(k))

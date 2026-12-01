@@ -2,7 +2,7 @@
 
 **Auftrag an den nächsten Agenten:** Erweitere diese iPad-Notizwerkzeuge durch geskriptete Vektorgeometrie, nicht durch generative Bilder, Emoji, Icon-Fonts oder nachgezeichnete Screenshots. Alle Icons sind freigestellte Piktogramme. Sie sind keine quadratischen App-Logos mit Hintergrundplatte. Die quadratische Fläche ist nur das Koordinatensystem.
 
-**Zwei Bereiche:** `Normal/` führt die freigegebenen Motive (Gruppen G01–G29), `Beta/` alles Neue
+**Zwei Bereiche:** `Normal/` führt die freigegebenen Motive (Gruppen G01–G32), `Beta/` alles Neue
 (Gruppen B01–…). Neue Motive werden **immer** in `Beta/` angelegt und nur auf ausdrückliche
 Anweisung des Owners nach `Normal/` übernommen. Welche Varianten ein Motiv bekommt, sagt sein
 **Stern-Code**: `*1` grün in mehreren Grüntönen, `*2` schwarz + weiß, `*3` farbenfroh, `*S`
@@ -56,11 +56,12 @@ Die Palette `pin` ist für die ausdrücklich rot gewünschte Stecknadel (`*23`) 
 | G18 | Übernommene Beta-Motive: Bearbeiten, Tabelle, Text, Einfügen und Aufnahme | \*1, \*2, \*12 oder \*23 | laut Stern-Code |
 | G19–G28 | Übernommene Beta-Motive: Tabellen-Mono, Kurven/Linien, Hinzufügen/Verschieben, Blitz, Textfeld-Stil, kräftigere Verlaufspfeile, Stiftdicke-Mono, Zoom-Fenster, ausblendende Zoom-Handschrift und Linienanfang/-ende | \*1, \*2, \*12 oder \*32 | laut Stern-Code |
 | G29 | Wiedergabe & Zeit: Play, Pause, Timer, Stoppuhr, Kreuz (Schließen) | \*1 | gruen (Palette fern) |
-| B01 | Navigation & Teilen | \*123 | gruen, farbe, schwarz, weiss |
-| B02 | Umwandeln | \*12 | gruen, schwarz, weiss |
-| B03 | Pfeile & Bedienelemente | \*2 | schwarz, weiss |
+| G30 | Navigation & Teilen (ehemals B01) | \*123 | gruen, farbe, schwarz, weiss |
+| G31 | Umwandeln (ehemals B02) | \*12 | gruen, schwarz, weiss |
+| G32 | Pfeile & Bedienelemente (ehemals B03) | \*2 | schwarz, weiss |
+| B01 | Lesezeichen: ausgewählt / nicht angeklickt | \*1 / \*2 | gruen bzw. schwarz, weiss |
 
-Bei B01 wird für die farbige Variante eine eigene Serienpalette aus `BETA_FARBPALETTEN` verwendet; Grün bleibt `fern`.
+Bei G30 wird für die farbige Variante eine eigene Serienpalette aus `BETA_FARBPALETTEN` verwendet; Grün bleibt `fern`. Das Lesezeichen in B01 nutzt für den inaktiven Zustand eine Outline mit transparenter Füllung (`L` in Mono ausgespart), damit Schwarz auf Hell und Weiß auf Dunkel lesbar bleibt; der ausgewählte Zustand ist voll gefüllt und auffällig.
 
 Die Codes sind in `generate.py` je Motiv hinterlegt und erzeugen die Exportliste automatisch
 (Reihenfolge: farbe, gruen, rot, schwarz, weiss). Bedeutung der Codes: AGENTS.md §3.

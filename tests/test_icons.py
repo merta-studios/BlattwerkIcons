@@ -49,55 +49,85 @@ class IconsTest(unittest.TestCase):
         self.assertEqual(generate.varianten(actual['dicken']), ['schwarz', 'weiss'])
 
     def test_verschiebung_und_neue_beta_motive(self):
-        self.assertEqual(len(generate.GROUPS), 29)
+        self.assertEqual(len(generate.GROUPS), 32)
         self.assertEqual([item[0] for item in generate.GROUPS[28][1]],
                          ['play', 'pause', 'timer', 'stoppuhr', 'schliessen'])
         for slug, _, _, code in generate.GROUPS[28][1]:
             self.assertEqual(code, '1')
             self.assertTrue((ROOT / 'Normal/SVG/G29' / f'g29-{slug}-gruen.svg').exists())
-        navigation = generate.BETA_GROUPS[0][1]
+        # Ehemalige Beta-Gruppen B01–B03 liegen nun als G30–G32 in Normal.
+        navigation = generate.GROUPS[29][1]
         self.assertEqual({item[0] for item in navigation},
                          {'seitenleiste', 'suche', 'weltkugel', 'lesemodus',
                           'seite-hinzufuegen', 'teilen', 'mehr'})
         self.assertTrue(all(palette == 'fern' and code == '123' for _, _, palette, code in navigation))
         self.assertEqual({item[0] for item in generate.GROUPS[1][1]}, {'seiten'})
-        self.assertEqual(len(generate.BETA_GROUPS[1][1]), 4)
+        self.assertEqual(len(generate.GROUPS[30][1]), 4)
         self.assertTrue(all(palette == 'fern' and code == '12'
-                            for _, _, palette, code in generate.BETA_GROUPS[1][1]))
+                            for _, _, palette, code in generate.GROUPS[30][1]))
         for slug, _, _, _ in navigation:
             self.assertFalse((ROOT / 'Normal/SVG/G02' / f'g02-{slug}-gruen.svg').exists())
-            green = Image.open(ROOT / 'Beta/PNG/64/B01' / f'b01-{slug}-gruen.png')
-            color = Image.open(ROOT / 'Beta/PNG/64/B01' / f'b01-{slug}-farbe.png')
+            green = Image.open(ROOT / 'Normal/PNG/64/G30' / f'g30-{slug}-gruen.png')
+            color = Image.open(ROOT / 'Normal/PNG/64/G30' / f'g30-{slug}-farbe.png')
             self.assertIsNotNone(ImageChops.difference(green.convert('RGB'), color.convert('RGB')).getbbox())
+        # Beta enthält nun nur noch das Lesezeichen (ausgewählt + inaktiv).
+        self.assertEqual(len(generate.BETA_GROUPS), 1)
+        self.assertEqual([item[0] for item in generate.BETA_GROUPS[0][1]],
+                         ['lesezeichen', 'lesezeichen-inaktiv'])
+        self.assertNotIn('lesezeichen', {item[0] for item in generate.GROUPS[13][1]})
+        self.assertFalse((ROOT / 'Normal/SVG/G14' / 'g14-lesezeichen-gruen.svg').exists())
 
     def test_bedienelemente_mono(self):
-        items = generate.BETA_GROUPS[2][1]
+        items = generate.GROUPS[31][1]
         self.assertEqual([item[0] for item in items],
                          ['pfeil-links', 'pfeil-rechts', 'enter-pfeil',
                           'mehr-punkte', 'greifer-seitlich'])
         self.assertTrue(all(code == '2' for _, _, _, code in items))
-        self.assertEqual({p.name for p in (ROOT / 'Beta/SVG/B03').glob('*.svg')},
-                         {f'b03-{slug}-{variant}.svg' for slug, _, _, _ in items
+        self.assertEqual({p.name for p in (ROOT / 'Normal/SVG/G32').glob('*.svg')},
+                         {f'g32-{slug}-{variant}.svg' for slug, _, _, _ in items
                           for variant in ('schwarz', 'weiss')})
         # Drei freistehende Punkte und sechs Griffpunkte statt einer Platte.
         for slug, points in (('mehr-punkte', [(18, 32), (32, 32), (46, 32)]),
                              ('greifer-seitlich', [(x, y) for x in (27, 37) for y in (22, 32, 42)])):
-            alpha = Image.open(ROOT / 'Beta/PNG/256/B03' / f'b03-{slug}-schwarz.png').getchannel('A')
+            alpha = Image.open(ROOT / 'Normal/PNG/256/G32' / f'g32-{slug}-schwarz.png').getchannel('A')
             for x, y in points:
                 self.assertGreater(alpha.getpixel((x * 4, y * 4)), 240)
-        enter = Image.open(ROOT / 'Beta/PNG/256/B03/b03-enter-pfeil-schwarz.png').getchannel('A')
+        enter = Image.open(ROOT / 'Normal/PNG/256/G32/g32-enter-pfeil-schwarz.png').getchannel('A')
         self.assertEqual(enter.getpixel((20 * 4, 15 * 4)), 0)  # keine Tastenkappe
-        left = Image.open(ROOT / 'Beta/PNG/256/B03/b03-pfeil-links-schwarz.png').getchannel('A')
-        right = Image.open(ROOT / 'Beta/PNG/256/B03/b03-pfeil-rechts-schwarz.png').getchannel('A')
+        left = Image.open(ROOT / 'Normal/PNG/256/G32/g32-pfeil-links-schwarz.png').getchannel('A')
+        right = Image.open(ROOT / 'Normal/PNG/256/G32/g32-pfeil-rechts-schwarz.png').getchannel('A')
         # Rasterisierung kann beim Spiegeln um wenige Helligkeitsstufen abweichen.
         diff = ImageChops.difference(left.transpose(Image.Transpose.FLIP_LEFT_RIGHT), right)
         self.assertLessEqual(diff.getextrema()[1], 3)
 
     def test_mehr_punkte_in_mono_sichtbar(self):
         for variant in ('schwarz', 'weiss'):
-            alpha = Image.open(ROOT / 'Beta/PNG/256/B01' / f'b01-mehr-{variant}.png').getchannel('A')
+            alpha = Image.open(ROOT / 'Normal/PNG/256/G30' / f'g30-mehr-{variant}.png').getchannel('A')
             for x in (19, 32, 45):
                 self.assertLess(alpha.getpixel((x * 4, 32 * 4)), 20)
+
+    def test_lesezeichen_zustaende(self):
+        # Ausgewählt: *1 grün, voll gefüllt und auffällig (großer Stern).
+        # Nicht angeklickt: *2 schwarz/weiss, Outline mit transparenter Füllung.
+        items = generate.BETA_GROUPS[0][1]
+        self.assertEqual([(slug, code) for slug, _, _, code in items],
+                         [('lesezeichen', '1'), ('lesezeichen-inaktiv', '2')])
+        self.assertEqual(generate.varianten('1'), ['gruen'])
+        self.assertEqual(generate.varianten('2'), ['schwarz', 'weiss'])
+        # Inaktiv: Innenflächen transparent (Sternmitte + Bandinnenraum).
+        for variant in ('schwarz', 'weiss'):
+            alpha = Image.open(ROOT / 'Beta/PNG/256/B01' / f'b01-lesezeichen-inaktiv-{variant}.png').getchannel('A')
+            self.assertEqual(alpha.getpixel((37 * 4, 27 * 4)), 0, variant)
+            self.assertEqual(alpha.getpixel((32 * 4, 20 * 4)), 0, variant)
+            # Kontur bleibt deckend sichtbar (Dark/Light Mode).
+            self.assertGreater(alpha.getpixel((29 * 4, 32 * 4)), 240, variant)
+        # Ausgewählt ist deckend gefüllt und damit flächig stärker als inaktiv.
+        selected = Image.open(ROOT / 'Beta/PNG/256/B01/b01-lesezeichen-gruen.png').convert('RGBA').getchannel('A')
+        inactive = Image.open(ROOT / 'Beta/PNG/256/B01/b01-lesezeichen-inaktiv-schwarz.png').getchannel('A')
+        selected_coverage = sum(level * count for level, count in enumerate(selected.histogram()))
+        inactive_coverage = sum(level * count for level, count in enumerate(inactive.histogram()))
+        self.assertGreater(selected_coverage, inactive_coverage)
+        self.assertGreater(selected.getpixel((37 * 4, 27 * 4)), 240)
 
     def test_linie_zeigt_ihren_ausgewaehlten_endpunkt(self):
         start = (ROOT / 'Normal/SVG/G28/g28-linienanfang-gruen.svg').read_text()

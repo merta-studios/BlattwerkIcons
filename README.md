@@ -5,7 +5,7 @@ skriptbasiert erzeugt (kein generatives Bildmaterial), in zwei Bereichen organis
 
 | Ordner | Inhalt |
 |---|---|
-| [`Normal/`](Normal/) | freigegebene Motive, Gruppen G01–G29 — der Stand für die App |
+| [`Normal/`](Normal/) | freigegebene Motive, Gruppen G01–G32 — der Stand für die App |
 | [`Beta/`](Beta/) | neue Motive in Arbeit, Gruppen B01–… — **nicht freigegeben** |
 | [`STILGUIDE.md`](STILGUIDE.md) | visuelle Grammatik: Raster, Konturen, Paletten, Abnahme |
 | [`AGENTS.md`](AGENTS.md) | Arbeitsregeln: Stern-Codes (`*1 *2 *3 *S`), Beta-Policy, Freigabe-Ablauf |
@@ -39,9 +39,9 @@ Beta-Exporte, Transparenz und Monochrom-Masken. Sechs zuvor freigegebene Beta-Mo
 „Duplizieren“ und „Bild zuschneiden“ bleiben erhalten.
 
 Die fünf bisherigen Beta-Motive „Wiedergabe & Zeit“ liegen nun in `Normal/G29`.
-Die Navigation (einschließlich „Mehr“) wurde nach `Beta/B01` verschoben und um
-`*2` und `*3` ergänzt; „Teilen“ ist dort neu. `Beta/B02` enthält vier neue
-Umwandlungsicons `*12`. Die bisherigen Umwandlungsmotive in Normal bleiben bestehen.
+Die früheren Beta-Gruppen B01–B03 (Navigation & Teilen `*123`, Umwandeln `*12`,
+Bedienelemente `*2`) liegen nun als `Normal/G30–G32` in Normal.
 
-`Beta/B03` enthält Pfeile, Enter, einen Punkte-Button und einen seitlichen Greifer
-jeweils `*2` (Schwarz und Weiß).
+`Beta/B01` enthält das Lesezeichen in zwei Zuständen: `lesezeichen` ausgewählt
+(`*1` grün, voll gefüllt und auffällig) und `lesezeichen-inaktiv` nicht angeklickt
+(`*2` schwarz + weiß, Outline mit transparenter Füllung für Light/Dark Mode).
