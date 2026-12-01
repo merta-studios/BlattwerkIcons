@@ -503,6 +503,10 @@ def bicon(k):
         # Drei diagonale Griffstriche unten rechts für Fenster-Größe (ziehen zum
         # Vergrößern/Verkleinern). Bewusst anders als greifer-seitlich (Punkte).
         return line('M22 40L40 22M30 50L50 30M38 56L56 38', 'I', 3.6)
+    if k == 'lesezeichen-loeschen':
+        # Dasselbe Band wie beim grünen Lesezeichen, in Rot mit Löschstrich.
+        return (icon('lesezeichen') + line('M12 52L52 12', 'H', 7)
+                + line('M12 52L52 12', 'I', 3.4))
     # Alle Lesezeichen teilen dieselbe freistehende Bandkontur.
     if k in {'lesezeichen-rand', 'lesezeichen-gefuellt'}:
         fuellung = ''
@@ -807,7 +811,8 @@ GROUPS += [
 BETA_GROUPS = [
  ('Lesezeichen', [('lesezeichen','Lesezeichen','fern','1'),
                   ('lesezeichen-rand','Lesezeichen · Rand','fern','2'),
-                  ('lesezeichen-gefuellt','Lesezeichen · gefüllt (25 % transparent)','fern','2')]),
+                  ('lesezeichen-gefuellt','Lesezeichen · gefüllt (25 % transparent)','fern','2'),
+                  ('lesezeichen-loeschen','Lesezeichen · löschen','rot','S')]),
  ('Bedienelemente', [('plus','Plus','fern','2'),
                      ('greifer-fenster','Fenstergröße · Greifer unten rechts','fern','2')]),
 ]

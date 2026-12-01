@@ -65,7 +65,8 @@ class IconsTest(unittest.TestCase):
         self.assertTrue(all(code == '12' for _, _, _, code in generate.GROUPS[30][1]))
         self.assertNotIn('lesezeichen', {item[0] for _, items in generate.GROUPS for item in items})
         self.assertEqual([item[0] for item in generate.BETA_GROUPS[0][1]],
-                         ['lesezeichen', 'lesezeichen-rand', 'lesezeichen-gefuellt'])
+                         ['lesezeichen', 'lesezeichen-rand', 'lesezeichen-gefuellt',
+                          'lesezeichen-loeschen'])
         self.assertFalse((ROOT / 'Normal/SVG/G14/g14-lesezeichen-gruen.svg').exists())
         self.assertTrue((ROOT / 'Beta/SVG/B01/b01-lesezeichen-gruen.svg').exists())
         # Verschobene Dateien und Imagesets dürfen nicht im alten Bereich bleiben.
@@ -142,6 +143,22 @@ class IconsTest(unittest.TestCase):
                 svg_alpha = Image.open(io.BytesIO(generate.raster(svg, 256, 256))).convert('RGBA').getchannel('A')
                 for x, y in [(25, 20), (32, 35), (17, 30), (5, 5), (32, 54)]:
                     self.assertLessEqual(abs(svg_alpha.getpixel((x*4, y*4)) - png_alpha.getpixel((x*4, y*4))), 2)
+
+    def test_lesezeichen_loeschen(self):
+        import xml.etree.ElementTree as ET
+        green_path = ROOT / 'Beta/SVG/B01/b01-lesezeichen-gruen.svg'
+        red_path = ROOT / 'Beta/SVG/B01/b01-lesezeichen-loeschen-rot.svg'
+        ns = {'svg': 'http://www.w3.org/2000/svg'}
+        green = ET.parse(green_path).getroot().findall('.//svg:path', ns)
+        red = ET.parse(red_path).getroot().findall('.//svg:path', ns)
+        # Identische Geometrie und Details, dann der zusätzliche Löschstrich.
+        self.assertEqual([p.get('d') for p in red[:-2]], [p.get('d') for p in green])
+        self.assertEqual([p.get('d') for p in red[-2:]], ['M12 52L52 12'] * 2)
+        self.assertEqual(red[0].get('fill'), generate.PAL['rot'][1])
+        self.assertEqual(generate.varianten('S'), ['rot'])
+        alpha = Image.open(ROOT / 'Beta/PNG/256/B01/b01-lesezeichen-loeschen-rot.png').getchannel('A')
+        self.assertGreater(alpha.getpixel((32 * 4, 32 * 4)), 240)
+        self.assertEqual(alpha.getpixel((0, 0)), 0)
 
     def test_mehr_punkte_in_mono_sichtbar(self):
         for variant in ('schwarz', 'weiss'):
