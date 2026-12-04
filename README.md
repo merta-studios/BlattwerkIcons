@@ -5,7 +5,7 @@ skriptbasiert erzeugt (kein generatives Bildmaterial), in zwei Bereichen organis
 
 | Ordner | Inhalt |
 |---|---|
-| [`Normal/`](Normal/) | freigegebene Motive, Gruppen G01–G32 — der Stand für die App |
+| [`Normal/`](Normal/) | freigegebene Motive, Gruppen G01–G33 — der Stand für die App |
 | [`Beta/`](Beta/) | neue Motive in Arbeit, Gruppen B01–… — **nicht freigegeben** |
 | [`STILGUIDE.md`](STILGUIDE.md) | visuelle Grammatik: Raster, Konturen, Paletten, Abnahme |
 | [`AGENTS.md`](AGENTS.md) | Arbeitsregeln: Stern-Codes (`*1 *2 *3 *S`), Beta-Policy, Freigabe-Ablauf |
@@ -41,9 +41,12 @@ Beta-Exporte, Transparenz und Monochrom-Masken. Sechs zuvor freigegebene Beta-Mo
 Die bisherigen Beta-Motive liegen jetzt in `Normal/G30` (Navigation & Teilen),
 `Normal/G31` (Umwandeln) und `Normal/G32` (Bedienelemente). Ihre bisherigen
 Varianten und Geometrien bleiben erhalten; die Dateipräfixe ändern sich.
+Auf ausdrückliche Anweisung wurden zuletzt die Lesezeichen nach `Normal/G33`
+übernommen (freistehendes Band `*1`, Rand und 25 % transparent gefüllt `*2`,
+durchgestrichenes rotes Lesezeichen `*S`); Plus und Fenster-Greifer (`*2`)
+sind in `Normal/G32` gewandert.
 
-Das grüne Lesezeichen liegt als freistehendes Band in `Beta/B01`. Dazu kommen
-zwei `*2`-Motive mit derselben Kontur: nur Rand und gefüllt mit 25 % Transparenz
-(75 % Deckkraft). Das durchgestrichene rote Lesezeichen zum Löschen ist `*S`.
-`Beta/B02` enthält ein Plus und einen diagonalen Greifer für
-Fenstergrößen, jeweils `*2` (Schwarz und Weiß).
+Aktuell in Arbeit (`Beta/`, alle `*1`, Palette `fern`): `B01` Seiten verschieben
+& einfügen (Bewegen in …, Seite oberhalb/unterhalb einfügen), `B02` Gliederung
+& Export (Seite zur Gliederung hinzufügen, Exportieren – beide neu gezeichnet)
+und `B03` Fenster (In neuem Fenster öffnen).

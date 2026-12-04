@@ -49,7 +49,7 @@ class IconsTest(unittest.TestCase):
         self.assertEqual(generate.varianten(actual['dicken']), ['schwarz', 'weiss'])
 
     def test_verschiebung_und_neue_beta_motive(self):
-        self.assertEqual(len(generate.GROUPS), 32)
+        self.assertEqual(len(generate.GROUPS), 33)
         self.assertEqual([item[0] for item in generate.GROUPS[28][1]],
                          ['play', 'pause', 'timer', 'stoppuhr', 'schliessen'])
         for slug, _, _, code in generate.GROUPS[28][1]:
@@ -63,12 +63,24 @@ class IconsTest(unittest.TestCase):
         self.assertTrue(all(palette == 'fern' and code == '123' for _, _, palette, code in navigation))
         self.assertEqual(len(generate.GROUPS[30][1]), 4)
         self.assertTrue(all(code == '12' for _, _, _, code in generate.GROUPS[30][1]))
-        self.assertNotIn('lesezeichen', {item[0] for _, items in generate.GROUPS for item in items})
-        self.assertEqual([item[0] for item in generate.BETA_GROUPS[0][1]],
+        # Lesezeichen und die beiden Bedienelemente sind ausdrücklich nach Normal übernommen.
+        self.assertIn('lesezeichen', {item[0] for _, items in generate.GROUPS for item in items})
+        self.assertEqual([item[0] for item in generate.GROUPS[32][1]],
                          ['lesezeichen', 'lesezeichen-rand', 'lesezeichen-gefuellt',
                           'lesezeichen-loeschen'])
         self.assertFalse((ROOT / 'Normal/SVG/G14/g14-lesezeichen-gruen.svg').exists())
-        self.assertTrue((ROOT / 'Beta/SVG/B01/b01-lesezeichen-gruen.svg').exists())
+        self.assertTrue((ROOT / 'Normal/SVG/G33/g33-lesezeichen-gruen.svg').exists())
+        self.assertFalse((ROOT / 'Beta/SVG/B01/b01-lesezeichen-gruen.svg').exists())
+        # Neue Beta-Motive (alle *1 / fern) füllen die übernommenen Gruppen wieder.
+        self.assertEqual([item[0] for item in generate.BETA_GROUPS[0][1]],
+                         ['bewegen-in', 'seite-oberhalb-einfuegen', 'seite-unterhalb-einfuegen'])
+        self.assertEqual([item[0] for item in generate.BETA_GROUPS[1][1]],
+                         ['seite-zur-gliederung-hinzufuegen', 'exportieren'])
+        self.assertEqual([item[0] for item in generate.BETA_GROUPS[2][1]],
+                         ['in-neuem-fenster-oeffnen'])
+        for _, items in generate.BETA_GROUPS:
+            for slug, _, palette, code in items:
+                self.assertEqual((palette, code), ('fern', '1'), slug)
         # Verschobene Dateien und Imagesets dürfen nicht im alten Bereich bleiben.
         for old, new, group in [('B01', 'G30', generate.GROUPS[29]),
                                 ('B02', 'G31', generate.GROUPS[30]),
@@ -88,7 +100,7 @@ class IconsTest(unittest.TestCase):
         items = generate.GROUPS[31][1]
         self.assertEqual([item[0] for item in items],
                          ['pfeil-links', 'pfeil-rechts', 'enter-pfeil',
-                          'mehr-punkte', 'greifer-seitlich'])
+                          'mehr-punkte', 'greifer-seitlich', 'plus', 'greifer-fenster'])
         self.assertTrue(all(code == '2' for _, _, _, code in items))
         for slug, points in (('mehr-punkte', [(18, 32), (32, 32), (46, 32)]),
                              ('greifer-seitlich', [(x, y) for x in (27, 37) for y in (22, 32, 42)])):
@@ -101,11 +113,11 @@ class IconsTest(unittest.TestCase):
         right = Image.open(ROOT / 'Normal/PNG/256/G32/g32-pfeil-rechts-schwarz.png').getchannel('A')
         diff = ImageChops.difference(left.transpose(Image.Transpose.FLIP_LEFT_RIGHT), right)
         self.assertLessEqual(diff.getextrema()[1], 3)
-        self.assertEqual([item[0] for item in generate.BETA_GROUPS[1][1]], ['plus', 'greifer-fenster'])
-        self.assertTrue(all(item[3] == '2' for item in generate.BETA_GROUPS[1][1]))
-        plus = Image.open(ROOT / 'Beta/PNG/256/B02/b02-plus-schwarz.png').getchannel('A')
+        # Plus und Fenster-Greifer liegen jetzt ebenfalls in G32 (aus Beta übernommen).
+        self.assertNotIn('plus', {item[0] for _, its in generate.BETA_GROUPS for item in its})
+        plus = Image.open(ROOT / 'Normal/PNG/256/G32/g32-plus-schwarz.png').getchannel('A')
         self.assertGreater(plus.getpixel((128, 128)), 250)
-        grip = Image.open(ROOT / 'Beta/PNG/256/B02/b02-greifer-fenster-schwarz.png').getchannel('A')
+        grip = Image.open(ROOT / 'Normal/PNG/256/G32/g32-greifer-fenster-schwarz.png').getchannel('A')
         self.assertEqual(grip.getpixel((8 * 4, 8 * 4)), 0)
         for x, y in [(31, 31), (40, 40), (47, 47)]:
             self.assertGreater(grip.getpixel((x * 4, y * 4)), 240)
@@ -113,22 +125,22 @@ class IconsTest(unittest.TestCase):
     def test_lesezeichen_kontur_und_transparenz(self):
         import io
         # Alle Varianten verwenden dieselbe Kontur, keine Seite oder Buchfläche.
-        keys = ['b01-lesezeichen-gruen'] + [f'b01-lesezeichen-{kind}-{variant}'
+        keys = ['g33-lesezeichen-gruen'] + [f'g33-lesezeichen-{kind}-{variant}'
                  for kind in ('rand', 'gefuellt') for variant in ('schwarz', 'weiss')]
-        green = (ROOT / 'Beta/SVG/B01/b01-lesezeichen-gruen.svg').read_text()
+        green = (ROOT / 'Normal/SVG/G33/g33-lesezeichen-gruen.svg').read_text()
         self.assertNotIn(generate.star_round(32, 27, 6, 3), green)
         self.assertIn('stroke-dasharray="1 3"', green)
         self.assertNotIn('M26 32C25 24 31 20 39 20', green)
         for key in keys:
-            svg = (ROOT / f'Beta/SVG/B01/{key}.svg').read_text()
+            svg = (ROOT / f'Normal/SVG/G33/{key}.svg').read_text()
             self.assertIn(generate.BOOKMARK_RIBBON, svg)
-            alpha = Image.open(ROOT / f'Beta/PNG/256/B01/{key}.png').getchannel('A')
+            alpha = Image.open(ROOT / f'Normal/PNG/256/G33/{key}.png').getchannel('A')
             for x, y in [(8, 30), (55, 30), (32, 54), (5, 5)]:
                 self.assertEqual(alpha.getpixel((x * 4, y * 4)), 0, key)
             for x, y in [(17, 30), (47, 35), (32, 8)]:
                 self.assertGreater(alpha.getpixel((x * 4, y * 4)), 240, key)
         for variant in ('schwarz', 'weiss'):
-            paths = [ROOT / f'Beta/PNG/256/B01/b01-lesezeichen-{kind}-{variant}.png'
+            paths = [ROOT / f'Normal/PNG/256/G33/g33-lesezeichen-{kind}-{variant}.png'
                      for kind in ('rand', 'gefuellt')]
             outline, filled = [Image.open(path).getchannel('A') for path in paths]
             for x, y in [(17, 30), (47, 35), (32, 8)]:
@@ -139,15 +151,15 @@ class IconsTest(unittest.TestCase):
                 self.assertEqual(outline.getpixel((x * 4, y * 4)), 0)
                 self.assertIn(filled.getpixel((x * 4, y * 4)), range(189, 194))
             for kind, png_alpha in zip(('rand', 'gefuellt'), (outline, filled)):
-                svg = (ROOT / f'Beta/SVG/B01/b01-lesezeichen-{kind}-{variant}.svg').read_bytes()
+                svg = (ROOT / f'Normal/SVG/G33/g33-lesezeichen-{kind}-{variant}.svg').read_bytes()
                 svg_alpha = Image.open(io.BytesIO(generate.raster(svg, 256, 256))).convert('RGBA').getchannel('A')
                 for x, y in [(25, 20), (32, 35), (17, 30), (5, 5), (32, 54)]:
                     self.assertLessEqual(abs(svg_alpha.getpixel((x*4, y*4)) - png_alpha.getpixel((x*4, y*4))), 2)
 
     def test_lesezeichen_loeschen(self):
         import xml.etree.ElementTree as ET
-        green_path = ROOT / 'Beta/SVG/B01/b01-lesezeichen-gruen.svg'
-        red_path = ROOT / 'Beta/SVG/B01/b01-lesezeichen-loeschen-rot.svg'
+        green_path = ROOT / 'Normal/SVG/G33/g33-lesezeichen-gruen.svg'
+        red_path = ROOT / 'Normal/SVG/G33/g33-lesezeichen-loeschen-rot.svg'
         ns = {'svg': 'http://www.w3.org/2000/svg'}
         green = ET.parse(green_path).getroot().findall('.//svg:path', ns)
         red = ET.parse(red_path).getroot().findall('.//svg:path', ns)
@@ -156,7 +168,7 @@ class IconsTest(unittest.TestCase):
         self.assertEqual([p.get('d') for p in red[-2:]], ['M12 52L52 12'] * 2)
         self.assertEqual(red[0].get('fill'), generate.PAL['rot'][1])
         self.assertEqual(generate.varianten('S'), ['rot'])
-        alpha = Image.open(ROOT / 'Beta/PNG/256/B01/b01-lesezeichen-loeschen-rot.png').getchannel('A')
+        alpha = Image.open(ROOT / 'Normal/PNG/256/G33/g33-lesezeichen-loeschen-rot.png').getchannel('A')
         self.assertGreater(alpha.getpixel((32 * 4, 32 * 4)), 240)
         self.assertEqual(alpha.getpixel((0, 0)), 0)
 
