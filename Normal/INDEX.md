@@ -3,7 +3,7 @@
 > **Freigegeben.** Alle abgenommenen Motive. Neues kommt zuerst nach `Beta/`.
 > Regeln: [`AGENTS.md`](../AGENTS.md) · Stil: [`STILGUIDE.md`](../STILGUIDE.md)
 
-126 Motive · 244 Exporte · Gruppen G01–G32
+132 Motive · 254 Exporte · Gruppen G01–G33
 
 ## G01 · Werkzeugleiste
 
@@ -290,5 +290,16 @@
 | 3 | `enter-pfeil` | Enter · Pfeil | fern | `*2` | `schwarz` `weiss` |
 | 4 | `mehr-punkte` | Mehr · Punkte | fern | `*2` | `schwarz` `weiss` |
 | 5 | `greifer-seitlich` | Greifer · seitlich ziehen | fern | `*2` | `schwarz` `weiss` |
+| 6 | `plus` | Plus | fern | `*2` | `schwarz` `weiss` |
+| 7 | `greifer-fenster` | Fenstergröße · Greifer unten rechts | fern | `*2` | `schwarz` `weiss` |
+
+## G33 · Lesezeichen
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `lesezeichen` | Lesezeichen | fern | `*1` | `gruen` |
+| 2 | `lesezeichen-rand` | Lesezeichen · Rand | fern | `*2` | `schwarz` `weiss` |
+| 3 | `lesezeichen-gefuellt` | Lesezeichen · gefüllt (25 % transparent) | fern | `*2` | `schwarz` `weiss` |
+| 4 | `lesezeichen-loeschen` | Lesezeichen · löschen | rot | `*S` | `rot` |
 
 Dateien je Export: `SVG/GXX/Gxx-slug-variante.svg`, `PNG/{32,64,96,256}/GXX/….png` und ein Imageset in `Blattwerk.xcassets/`.

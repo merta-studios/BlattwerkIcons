@@ -482,6 +482,50 @@ def promoted_icon(k):
 
 # ── Neue, noch nicht freigegebene Beta-Motive ──────────────────────────────
 def bicon(k):
+    # ── Neue Beta-Motive (Owner-Auftrag, alle *1 / fern) ─────────────────────
+    if k == 'bewegen-in':
+        # Schlicht und klar: Quellseite links, Pfeil, anderes Dokument rechts (Falz + Textzeilen).
+        quelle = doc_page(6, 19, 19, 28, 6, 3, 'L') + line('M11 28h9m-9 6h6', 'D', 1.8)
+        ziel = doc_page(31, 9, 26, 47, 9, 4, 'L') + line('M37 24h14m-14 8h16m-16 8h11', 'D', 2.1)
+        pfeil = p('M16 28h12v-6L41 32.5 28 43v-6H16Z', 'B', 'I', 2.4) + line('M19 31h7', 'H', 1.8)
+        return quelle + ziel + pfeil
+    if k in ('seite-oberhalb-einfuegen', 'seite-unterhalb-einfuegen'):
+        # Einfügenaht (gestrichelt) mit Plus-Badge über bzw. unter der bestehenden Seite.
+        seam = 'stroke-dasharray="4 4"'
+        if k == 'seite-oberhalb-einfuegen':
+            seite = doc_page(14, 24, 36, 34, 9, 4, 'L') + line('M21 36h16m-16 7h12', 'D', 2.1)
+            naht = p('M7 15h13M44 15h13', 'none', 'M', 2.2, seam)
+            badge = c(32, 15, 9.5, 'B') + line('M26.5 15h11M32 9.5v11', 'H', 3)
+        else:
+            seite = doc_page(14, 6, 36, 34, 9, 4, 'L') + line('M21 18h16m-16 7h12', 'D', 2.1)
+            naht = p('M7 49h13M44 49h13', 'none', 'M', 2.2, seam)
+            badge = c(32, 49, 9.5, 'B') + line('M26.5 49h11M32 43.5v11', 'H', 3)
+        return seite + naht + badge
+    if k == 'seite-zur-gliederung-hinzufuegen':
+        # Liste mit mehreren untereinander stehenden Einträgen: Hauptkategorien (Quadrat)
+        # und eingerückte Unterkategorien (Punkt), dazu ein Plus zum Hinzufügen.
+        h1 = r(8, 6, 6, 6, 1.8, 'B', 'I', 1.7) + line('M19 9h29', 'I', 2.5)
+        u1 = c(16, 17, 2, 'A', 'I', 1.4) + line('M22 17h24', 'D', 2.1)
+        u2 = c(16, 25, 2, 'A', 'I', 1.4) + line('M22 25h20', 'D', 2.1)
+        h2 = r(8, 30, 6, 6, 1.8, 'B', 'I', 1.7) + line('M19 33h25', 'I', 2.5)
+        u3 = c(16, 41, 2, 'A', 'I', 1.4) + line('M22 41h18', 'D', 2.1)
+        u4 = c(16, 49, 2, 'A', 'I', 1.4) + line('M22 49h14', 'D', 2.1)
+        badge = c(51, 51, 8, 'B') + line('M45.5 51h11M51 45.5v11', 'H', 2.7)
+        return h1 + u1 + u2 + h2 + u3 + u4 + badge
+    if k == 'exportieren':
+        # Schlicht: Dokument mit Falz und Textzeilen, ein kräftiger Diagonalpfeil führt nach
+        # rechts oben heraus. Ohne Rahmen, Stapel oder Kopfzeile.
+        blatt = doc_page(10, 13, 30, 43, 9, 4, 'L') + line('M16 27h16m-16 8h18m-18 8h12', 'D', 2.1)
+        pfeil = p('M31.5 38.2 45.6 24 48.5 26.9 52 12 37.2 15.5 40 18.4 25.8 32.5Z', 'B', 'I', 2.4)
+        return blatt + pfeil + line('M30 35l9-9', 'H', 1.8)
+    if k == 'in-neuem-fenster-oeffnen':
+        # Bestehendes Fenster hinten links, neues Fenster vorne rechts; Pfeil öffnet nach rechts oben.
+        hinten = (r(6, 26, 30, 26, 4, 'M') + p('M6 31q0-5 5-5h20q5 0 5 5v3H6Z', 'B', 'I', 2)
+                  + line('M11 39h16m-16 6h11', 'H', 1.8))
+        vorne = (r(26, 12, 32, 28, 4, 'L') + p('M26 17q0-5 5-5h22q5 0 5 5v4H26Z', 'B')
+                 + c(31, 16.5, 1.6, 'A', 'none') + line('M31 27h18m-18 6h13', 'D', 2.0))
+        pfeil = p('M21 47 33.5 34.5 30 31 44 28 41 42 37.5 38.5 25 51Z', 'B', 'I', 2.3)
+        return hinten + vorne + pfeil + line('M26 42l7-7', 'H', 1.7)
     # Klare, freistehende Bedienelemente: *2 ohne Hintergrundplatte.
     if k == 'pfeil-links':
         return line('M53 32H11M24 19L11 32l13 13', 'I', 4.5)
@@ -806,15 +850,21 @@ GROUPS += [
                      ('pfeil-rechts','Pfeil nach rechts','fern','2'),
                      ('enter-pfeil','Enter · Pfeil','fern','2'),
                      ('mehr-punkte','Mehr · Punkte','fern','2'),
-                     ('greifer-seitlich','Greifer · seitlich ziehen','fern','2')]),
-]
-BETA_GROUPS = [
+                     ('greifer-seitlich','Greifer · seitlich ziehen','fern','2'),
+                     ('plus','Plus','fern','2'),
+                     ('greifer-fenster','Fenstergröße · Greifer unten rechts','fern','2')]),
  ('Lesezeichen', [('lesezeichen','Lesezeichen','fern','1'),
                   ('lesezeichen-rand','Lesezeichen · Rand','fern','2'),
                   ('lesezeichen-gefuellt','Lesezeichen · gefüllt (25 % transparent)','fern','2'),
                   ('lesezeichen-loeschen','Lesezeichen · löschen','rot','S')]),
- ('Bedienelemente', [('plus','Plus','fern','2'),
-                     ('greifer-fenster','Fenstergröße · Greifer unten rechts','fern','2')]),
+]
+BETA_GROUPS = [
+ ('Seiten verschieben & einfügen', [('bewegen-in','Bewegen in …','fern','1'),
+                                    ('seite-oberhalb-einfuegen','Seite oberhalb einfügen','fern','1'),
+                                    ('seite-unterhalb-einfuegen','Seite unterhalb einfügen','fern','1')]),
+ ('Gliederung & Export', [('seite-zur-gliederung-hinzufuegen','Seite zur Gliederung hinzufügen','fern','1'),
+                          ('exportieren','Exportieren','fern','1')]),
+ ('Fenster', [('in-neuem-fenster-oeffnen','In neuem Fenster öffnen','fern','1')]),
 ]
 # *123 behält das ursprüngliche Grün; *3 nutzt eine eigenständige Farbpalette.
 NAVIGATION_FARBPALETTEN = {'seitenleiste': 'cobalt', 'suche': 'honey', 'weltkugel': 'cobalt',

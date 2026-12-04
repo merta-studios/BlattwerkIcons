@@ -2,7 +2,7 @@
 
 **Auftrag an den nächsten Agenten:** Erweitere diese iPad-Notizwerkzeuge durch geskriptete Vektorgeometrie, nicht durch generative Bilder, Emoji, Icon-Fonts oder nachgezeichnete Screenshots. Alle Icons sind freigestellte Piktogramme. Sie sind keine quadratischen App-Logos mit Hintergrundplatte. Die quadratische Fläche ist nur das Koordinatensystem.
 
-**Zwei Bereiche:** `Normal/` führt die freigegebenen Motive (Gruppen G01–G32), `Beta/` alles Neue
+**Zwei Bereiche:** `Normal/` führt die freigegebenen Motive (Gruppen G01–G33), `Beta/` alles Neue
 (Gruppen B01–…). Neue Motive werden **immer** in `Beta/` angelegt und nur auf ausdrückliche
 Anweisung des Owners nach `Normal/` übernommen. Welche Varianten ein Motiv bekommt, sagt sein
 **Stern-Code**: `*1` grün in mehreren Grüntönen, `*2` schwarz + weiß, `*3` farbenfroh, `*S`
@@ -58,12 +58,14 @@ Die Palette `pin` ist für die ausdrücklich rot gewünschte Stecknadel (`*23`) 
 | G29 | Wiedergabe & Zeit: Play, Pause, Timer, Stoppuhr, Kreuz (Schließen) | \*1 | gruen (Palette fern) |
 | G30 | Navigation & Teilen | \*123 | gruen, farbe, schwarz, weiss |
 | G31 | Umwandeln | \*12 | gruen, schwarz, weiss |
-| G32 | Pfeile & Bedienelemente | \*2 | schwarz, weiss |
-| B01 | Lesezeichen, zwei Konturvarianten und Löschen | \*1, \*2 bzw. \*S | gruen, schwarz, weiss bzw. rot |
-| B02 | Plus und Fenstergrößen-Greifer | \*2 | schwarz, weiss |
+| G32 | Pfeile & Bedienelemente, jetzt mit Plus und Fenster-Greifer | \*2 | schwarz, weiss |
+| G33 | Lesezeichen: Band, zwei Konturvarianten und Löschen | \*1, \*2 bzw. \*S | gruen, schwarz, weiss bzw. rot |
+| B01 | Seiten verschieben & einfügen: Bewegen in …, oberhalb/unterhalb einfügen | \*1 | gruen |
+| B02 | Gliederung & Export: Seite zur Gliederung hinzufügen, Exportieren (redesign) | \*1 | gruen |
+| B03 | Fenster: In neuem Fenster öffnen | \*1 | gruen |
 
 Bei G30 wird für die farbige Variante eine eigene Serienpalette aus
-`NAVIGATION_FARBPALETTEN` verwendet; Grün bleibt `fern`. Das gefüllte Beta-Lesezeichen
+`NAVIGATION_FARBPALETTEN` verwendet; Grün bleibt `fern`. Das gefüllte Lesezeichen (G33)
 besitzt auf ausdrücklichen Wunsch eine zu 25 % transparente Füllung (75 % Deckkraft)
 und dieselbe deckende Kontur wie die Randvariante.
 
