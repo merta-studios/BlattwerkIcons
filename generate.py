@@ -526,6 +526,60 @@ def bicon(k):
                  + c(31, 16.5, 1.6, 'A', 'none') + line('M31 27h18m-18 6h13', 'D', 2.0))
         pfeil = p('M21 47 33.5 34.5 30 31 44 28 41 42 37.5 38.5 25 51Z', 'B', 'I', 2.3)
         return hinten + vorne + pfeil + line('M26 42l7-7', 'H', 1.7)
+    if k == 'notizbuch':
+        # Fester Einband, sichtbarer Papierblock und klare Ringbindung.
+        cover = r(13, 8, 39, 48, 5, 'B') + r(18, 11, 31, 42, 3, 'L')
+        binding = r(12, 12, 8, 40, 3, 'M') + ''.join(
+            c(16, y, 1.5, 'A', 'I', 1.2) for y in (18, 27, 36, 45))
+        return cover + binding + line('M25 22h17m-17 8h17m-17 8h13', 'D', 2.1) + line('M25 44h9', 'H', 1.8)
+    if k == 'ordner':
+        # Aufklappbarer Ordner mit sichtbaren Papierkanten hinter der Front.
+        rueckseite = p('M8 17q0-4 4-4h14l5 6h21q4 0 4 4v25H8Z', 'M')
+        papier = p('M16 20h30q3 0 3 3v17H16Z', 'L') + line('M21 27h17m-17 6h13', 'D', 1.8)
+        front = p('M7 27q0-4 4-4h44q4 0 3 4l-4 25q-.5 3-4 3H11q-4 0-4-4Z', 'B')
+        return rueckseite + papier + front + line('M13 32h34m-33 6h24', 'H', 1.8)
+    if k == 'quicknote':
+        # Schnellnotiz als kleines Blatt mit Eselsohr, Linien und angesetztem Stift.
+        blatt = doc_page(11, 7, 37, 49, 10, 4, 'L')
+        stift = tilt(r(48, 24, 7, 23, 2, 'A', 'I', 1.8)
+                     + p('M48 46h7l-3.5 9Z', 'M', 'I', 1.6)
+                     + line('M50 29v12', 'H', 1.5), 38)
+        return blatt + line('M18 23h19m-19 7h18m-18 7h12', 'D', 2.1) + stift
+    if k == 'import':
+        # Pfeil zeigt Material von oben in einen offenen Ablagekorb.
+        box = p('M10 38v12q0 4 4 4h36q4 0 4-4V38', 'none', 'I', 3.2)
+        lip = line('M8 38h13l4 7h14l4-7h13', 'I', 3.2)
+        arrow = p('M27 8h10v17h9L32 40 18 25h9Z', 'B')
+        return box + lip + arrow + line('M17 49h30', 'H', 2)
+    if k == 'plus-icon':
+        # Eine einzige, exakt symmetrische Plusform mit schlanken Armen und
+        # halbrunden Endkappen; Höhe, Breite und vier Armenden sind gleichmäßig.
+        silhouette = p('M32 8A5 5 0 0 1 37 13V25Q37 27 39 27H51A5 5 0 0 1 51 37H39Q37 37 37 39V51A5 5 0 0 1 27 51V39Q27 37 25 37H13A5 5 0 0 1 13 27H25Q27 27 27 25V13A5 5 0 0 1 32 8Z', 'B')
+        bevel = (line('M29 14v9', 'H', 2.0) + line('M14 29h9', 'H', 2.0)
+                 + line('M35 41v9', 'M', 2.0) + line('M41 35h9', 'M', 2.0))
+        return silhouette + bevel
+    if k == 'whiteboard':
+        # Tafel mit umlaufendem Rahmen, zwei Füßen und einem Marker.
+        board = r(7, 8, 50, 37, 4, 'L') + r(10, 11, 44, 31, 2, 'B')
+        stand = line('M22 46l-5 10m25-10 5 10M18 56h28', 'I', 2.8)
+        writing = line('M17 20h16m-16 7h24', 'H', 2.0)
+        marker = group(r(39, 16, 5, 19, 2, 'A', 'I', 1.5) + p('M39 35h5l-2.5 5Z', 'M', 'I', 1.3), 'rotate(28 41.5 26)')
+        return board + writing + marker
+    if k == 'filter':
+        # Trichterform mit geschlossenem Hals, klare erkennbare Filtersilhouette.
+        return p('M8 12h48L38 34v15l-12 7V34Z', 'B') + line('M14 17h36', 'H', 2.0)
+    if k == 'stundenplan':
+        # Wochenraster mit Kopfzeile, Tages-Spalten und Stunden-Zeilen.
+        kalender = r(8, 10, 48, 45, 5, 'L') + p('M8 20q0-10 10-10h28q10 0 10 10v5H8Z', 'B')
+        ringe = line('M20 7v8m24-8v8', 'I', 2.8)
+        raster = line('M13 31h38M13 40h38M13 49h38M22 27v24m10-24v24m10-24v24', 'D', 1.7)
+        aktiv = r(34, 32, 6, 6, 1.2, 'A', 'I', 1.2)
+        return kalender + ringe + raster + aktiv
+    if k == 'chat':
+        # Zwei überlappende Sprechblasen mit getrennten Schwänzen und kurzen Textzügen.
+        hinten = p('M9 12q0-4 4-4h23q4 0 4 4v17q0 4-4 4H22l-8 7v-7q-5 0-5-5Z', 'M')
+        vorne = p('M25 29q0-4 4-4h22q5 0 5 5v13q0 5-5 5h-3v7l-8-7H29q-4 0-4-5Z', 'L')
+        return hinten + line('M15 17h18m-18 6h13', 'H', 1.8) + vorne + line('M32 36h16m-16 6h10', 'D', 1.8)
     # Klare, freistehende Bedienelemente: *2 ohne Hintergrundplatte.
     if k == 'pfeil-links':
         return line('M53 32H11M24 19L11 32l13 13', 'I', 4.5)
@@ -857,14 +911,23 @@ GROUPS += [
                   ('lesezeichen-rand','Lesezeichen · Rand','fern','2'),
                   ('lesezeichen-gefuellt','Lesezeichen · gefüllt (25 % transparent)','fern','2'),
                   ('lesezeichen-loeschen','Lesezeichen · löschen','rot','S')]),
+ ('Seiten & Fenster', [('bewegen-in','Bewegen in …','fern','1'),
+                       ('seite-oberhalb-einfuegen','Seite oberhalb einfügen','fern','1'),
+                       ('seite-unterhalb-einfuegen','Seite unterhalb einfügen','fern','1'),
+                       ('seite-zur-gliederung-hinzufuegen','Seite zur Gliederung hinzufügen','fern','1'),
+                       ('exportieren','Exportieren','fern','1'),
+                       ('in-neuem-fenster-oeffnen','In neuem Fenster öffnen','fern','1')]),
 ]
 BETA_GROUPS = [
- ('Seiten verschieben & einfügen', [('bewegen-in','Bewegen in …','fern','1'),
-                                    ('seite-oberhalb-einfuegen','Seite oberhalb einfügen','fern','1'),
-                                    ('seite-unterhalb-einfuegen','Seite unterhalb einfügen','fern','1')]),
- ('Gliederung & Export', [('seite-zur-gliederung-hinzufuegen','Seite zur Gliederung hinzufügen','fern','1'),
-                          ('exportieren','Exportieren','fern','1')]),
- ('Fenster', [('in-neuem-fenster-oeffnen','In neuem Fenster öffnen','fern','1')]),
+ ('Notizen & Organisation', [('notizbuch','Notizbuch','cobalt','23'),
+                             ('quicknote','Quicknote','honey','23')]),
+ ('Dateien', [('ordner','Ordner','honey','23'),
+              ('import','Import','sea','23')]),
+ ('Werkzeuge & Übersicht', [('plus-icon','Plus Icon','fern','12'),
+                            ('whiteboard','Whiteboard','sea','23'),
+                            ('filter','Filter','fern','12')]),
+ ('Stundenplan & Kommunikation', [('stundenplan','Stundenplan','cobalt','23'),
+                                  ('chat','Chat','iris','23')]),
 ]
 # *123 behält das ursprüngliche Grün; *3 nutzt eine eigenständige Farbpalette.
 NAVIGATION_FARBPALETTEN = {'seitenleiste': 'cobalt', 'suche': 'honey', 'weltkugel': 'cobalt',

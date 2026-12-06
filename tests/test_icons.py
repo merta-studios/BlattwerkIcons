@@ -49,7 +49,7 @@ class IconsTest(unittest.TestCase):
         self.assertEqual(generate.varianten(actual['dicken']), ['schwarz', 'weiss'])
 
     def test_verschiebung_und_neue_beta_motive(self):
-        self.assertEqual(len(generate.GROUPS), 33)
+        self.assertEqual(len(generate.GROUPS), 34)
         self.assertEqual([item[0] for item in generate.GROUPS[28][1]],
                          ['play', 'pause', 'timer', 'stoppuhr', 'schliessen'])
         for slug, _, _, code in generate.GROUPS[28][1]:
@@ -71,16 +71,43 @@ class IconsTest(unittest.TestCase):
         self.assertFalse((ROOT / 'Normal/SVG/G14/g14-lesezeichen-gruen.svg').exists())
         self.assertTrue((ROOT / 'Normal/SVG/G33/g33-lesezeichen-gruen.svg').exists())
         self.assertFalse((ROOT / 'Beta/SVG/B01/b01-lesezeichen-gruen.svg').exists())
-        # Neue Beta-Motive (alle *1 / fern) füllen die übernommenen Gruppen wieder.
-        self.assertEqual([item[0] for item in generate.BETA_GROUPS[0][1]],
-                         ['bewegen-in', 'seite-oberhalb-einfuegen', 'seite-unterhalb-einfuegen'])
-        self.assertEqual([item[0] for item in generate.BETA_GROUPS[1][1]],
-                         ['seite-zur-gliederung-hinzufuegen', 'exportieren'])
-        self.assertEqual([item[0] for item in generate.BETA_GROUPS[2][1]],
-                         ['in-neuem-fenster-oeffnen'])
-        for _, items in generate.BETA_GROUPS:
-            for slug, _, palette, code in items:
-                self.assertEqual((palette, code), ('fern', '1'), slug)
+        # Die sechs bisherigen Beta-Motive sind aus Beta entfernt und freigegeben in G34.
+        promoted = {item[0] for _, items in generate.GROUPS[33:] for item in items}
+        self.assertEqual(promoted, {'bewegen-in', 'seite-oberhalb-einfuegen',
+                                    'seite-unterhalb-einfuegen', 'seite-zur-gliederung-hinzufuegen',
+                                    'exportieren', 'in-neuem-fenster-oeffnen'})
+        beta_slugs = {item[0] for _, items in generate.BETA_GROUPS for item in items}
+        self.assertTrue(promoted.isdisjoint(beta_slugs))
+        for group_number, (name, items) in enumerate(generate.BETA_GROUPS, 1):
+            for slug, _, _, code in items:
+                for variant in generate.varianten(code):
+                    key = f'b{group_number:02}-{slug}-{variant}'
+                    self.assertTrue((ROOT / 'Beta/SVG' / f'B{group_number:02}' / f'{key}.svg').exists())
+        for slug in promoted:
+            for n in range(1, 4):
+                self.assertFalse((ROOT / 'Beta/SVG' / f'B{n:02}'
+                                  / f'b{n:02}-{slug}-gruen.svg').exists())
+        self.assertEqual([item[0] for item in generate.GROUPS[33][1]],
+                         ['bewegen-in', 'seite-oberhalb-einfuegen', 'seite-unterhalb-einfuegen',
+                          'seite-zur-gliederung-hinzufuegen', 'exportieren', 'in-neuem-fenster-oeffnen'])
+        self.assertTrue(all(palette == 'fern' and code == '1'
+                            for _, _, palette, code in generate.GROUPS[33][1]))
+        requested = {
+            'notizbuch': ('cobalt', '23'), 'ordner': ('honey', '23'),
+            'quicknote': ('honey', '23'), 'import': ('sea', '23'),
+            'plus-icon': ('fern', '12'), 'whiteboard': ('sea', '23'),
+            'filter': ('fern', '12'), 'stundenplan': ('cobalt', '23'), 'chat': ('iris', '23'),
+        }
+        prepared = {slug: (palette, code) for _, items in generate.BETA_GROUPS
+                    for slug, _, palette, code in items}
+        self.assertEqual(prepared, requested)
+        # *23 exports color + monochrome; *12 exports green + monochrome.
+        for slug, (palette, code) in requested.items():
+            self.assertEqual(generate.varianten(code),
+                             ['farbe', 'schwarz', 'weiss'] if code == '23'
+                             else ['gruen', 'schwarz', 'weiss'])
+            if '1' in code:
+                self.assertEqual(palette, 'fern')
         # Verschobene Dateien und Imagesets dürfen nicht im alten Bereich bleiben.
         for old, new, group in [('B01', 'G30', generate.GROUPS[29]),
                                 ('B02', 'G31', generate.GROUPS[30]),
