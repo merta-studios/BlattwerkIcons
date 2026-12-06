@@ -5,7 +5,7 @@ skriptbasiert erzeugt (kein generatives Bildmaterial), in zwei Bereichen organis
 
 | Ordner | Inhalt |
 |---|---|
-| [`Normal/`](Normal/) | freigegebene Motive, Gruppen G01–G33 — der Stand für die App |
+| [`Normal/`](Normal/) | freigegebene Motive, Gruppen G01–G34 — der Stand für die App |
 | [`Beta/`](Beta/) | neue Motive in Arbeit, Gruppen B01–… — **nicht freigegeben** |
 | [`STILGUIDE.md`](STILGUIDE.md) | visuelle Grammatik: Raster, Konturen, Paletten, Abnahme |
 | [`AGENTS.md`](AGENTS.md) | Arbeitsregeln: Stern-Codes (`*1 *2 *3 *S`), Beta-Policy, Freigabe-Ablauf |
@@ -46,7 +46,12 @@ Auf ausdrückliche Anweisung wurden zuletzt die Lesezeichen nach `Normal/G33`
 durchgestrichenes rotes Lesezeichen `*S`); Plus und Fenster-Greifer (`*2`)
 sind in `Normal/G32` gewandert.
 
-Aktuell in Arbeit (`Beta/`, alle `*1`, Palette `fern`): `B01` Seiten verschieben
-& einfügen (Bewegen in …, Seite oberhalb/unterhalb einfügen), `B02` Gliederung
-& Export (Seite zur Gliederung hinzufügen, Exportieren – beide neu gezeichnet)
-und `B03` Fenster (In neuem Fenster öffnen).
+Die sechs vorherigen Beta-Motive aus `B01`–`B03` wurden auf ausdrückliche Anweisung
+nach `Normal/G34` übernommen: Bewegen in …, Seite oberhalb/unterhalb einfügen,
+Seite zur Gliederung hinzufügen, Exportieren und In neuem Fenster öffnen.
+
+Aktuelle Beta-Arbeiten sind in `B01`–`B04` vorbereitet: Notizbuch, Ordner,
+Quicknote, Import, Plus Icon, Whiteboard, Filter, Stundenplan und Chat. Notizbuch,
+Ordner, Quicknote, Import, Whiteboard, Stundenplan und Chat nutzen `*23`
+(farbe + schwarz + weiss); Plus Icon und Filter nutzen `*12`
+(gruen + schwarz + weiss). Alle Icons bleiben bis zur Freigabe in `Beta/`.

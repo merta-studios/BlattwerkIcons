@@ -3,7 +3,7 @@
 > **Freigegeben.** Alle abgenommenen Motive. Neues kommt zuerst nach `Beta/`.
 > Regeln: [`AGENTS.md`](../AGENTS.md) · Stil: [`STILGUIDE.md`](../STILGUIDE.md)
 
-132 Motive · 254 Exporte · Gruppen G01–G33
+138 Motive · 260 Exporte · Gruppen G01–G34
 
 ## G01 · Werkzeugleiste
 
@@ -301,5 +301,16 @@
 | 2 | `lesezeichen-rand` | Lesezeichen · Rand | fern | `*2` | `schwarz` `weiss` |
 | 3 | `lesezeichen-gefuellt` | Lesezeichen · gefüllt (25 % transparent) | fern | `*2` | `schwarz` `weiss` |
 | 4 | `lesezeichen-loeschen` | Lesezeichen · löschen | rot | `*S` | `rot` |
+
+## G34 · Seiten & Fenster
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `bewegen-in` | Bewegen in … | fern | `*1` | `gruen` |
+| 2 | `seite-oberhalb-einfuegen` | Seite oberhalb einfügen | fern | `*1` | `gruen` |
+| 3 | `seite-unterhalb-einfuegen` | Seite unterhalb einfügen | fern | `*1` | `gruen` |
+| 4 | `seite-zur-gliederung-hinzufuegen` | Seite zur Gliederung hinzufügen | fern | `*1` | `gruen` |
+| 5 | `exportieren` | Exportieren | fern | `*1` | `gruen` |
+| 6 | `in-neuem-fenster-oeffnen` | In neuem Fenster öffnen | fern | `*1` | `gruen` |
 
 Dateien je Export: `SVG/GXX/Gxx-slug-variante.svg`, `PNG/{32,64,96,256}/GXX/….png` und ein Imageset in `Blattwerk.xcassets/`.

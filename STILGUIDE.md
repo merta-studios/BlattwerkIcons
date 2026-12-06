@@ -2,7 +2,7 @@
 
 **Auftrag an den nächsten Agenten:** Erweitere diese iPad-Notizwerkzeuge durch geskriptete Vektorgeometrie, nicht durch generative Bilder, Emoji, Icon-Fonts oder nachgezeichnete Screenshots. Alle Icons sind freigestellte Piktogramme. Sie sind keine quadratischen App-Logos mit Hintergrundplatte. Die quadratische Fläche ist nur das Koordinatensystem.
 
-**Zwei Bereiche:** `Normal/` führt die freigegebenen Motive (Gruppen G01–G33), `Beta/` alles Neue
+**Zwei Bereiche:** `Normal/` führt die freigegebenen Motive (Gruppen G01–G34), `Beta/` alles Neue
 (Gruppen B01–…). Neue Motive werden **immer** in `Beta/` angelegt und nur auf ausdrückliche
 Anweisung des Owners nach `Normal/` übernommen. Welche Varianten ein Motiv bekommt, sagt sein
 **Stern-Code**: `*1` grün in mehreren Grüntönen, `*2` schwarz + weiß, `*3` farbenfroh, `*S`
@@ -60,9 +60,9 @@ Die Palette `pin` ist für die ausdrücklich rot gewünschte Stecknadel (`*23`) 
 | G31 | Umwandeln | \*12 | gruen, schwarz, weiss |
 | G32 | Pfeile & Bedienelemente, jetzt mit Plus und Fenster-Greifer | \*2 | schwarz, weiss |
 | G33 | Lesezeichen: Band, zwei Konturvarianten und Löschen | \*1, \*2 bzw. \*S | gruen, schwarz, weiss bzw. rot |
-| B01 | Seiten verschieben & einfügen: Bewegen in …, oberhalb/unterhalb einfügen | \*1 | gruen |
-| B02 | Gliederung & Export: Seite zur Gliederung hinzufügen, Exportieren (redesign) | \*1 | gruen |
-| B03 | Fenster: In neuem Fenster öffnen | \*1 | gruen |
+| G34 | Übernommene Beta-Motive: Seiten verschieben/einfügen, Gliederung, Export und Fenster | \*1 | gruen |
+| Ehemals B01–B03 | Seiten verschieben/einfügen, Gliederung/Export und Fenster (übernommen nach G34) | — | — |
+| B01–B04 | Notizen/Organisation, Dateien, Werkzeuge/Übersicht und Stundenplan/Kommunikation | \*12 oder \*23 | gruen + schwarz + weiss bzw. farbe + schwarz + weiss |
 
 Bei G30 wird für die farbige Variante eine eigene Serienpalette aus
 `NAVIGATION_FARBPALETTEN` verwendet; Grün bleibt `fern`. Das gefüllte Lesezeichen (G33)
