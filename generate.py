@@ -177,6 +177,8 @@ def doc_page(x=13, y=8, w=36, h=48, fold=10, rr=4, f='L'):
 BOOKMARK_RIBBON = 'M21 8H43Q47 8 47 12V56L32 46L17 56V12Q17 8 21 8Z'
 
 def icon(k):
+    if k in {'notizbuch','quicknote','ordner','import','plus-icon','whiteboard','filter','stundenplan','chat'}:
+        return bicon(k)
     if k=='stift': return tilt(r(26,7,12,36,4,'B')+p('M26 37h12v7l-6 13-6-13Z','L')+p('m29 51 3 7 3-7Z','I','I',1.5)+r(26,14,12,4,0.7,'A','I',1.6)+line('M29.5 21v12','H',2))
     if k=='freihandlasso': return p('M19 42C6 36 9 19 22 13c13-7 31-1 32 12 1 14-15 22-29 18','none','I',6)+p('M19 42C6 36 9 19 22 13c13-7 31-1 32 12 1 14-15 22-29 18','none','B',2.8)+line('M23 43c10 11 18 17 23 8 3-6-4-9-6-5','I',3.2)+c(22,42,4.8,'A')
     if k=='boxlasso': return r(12,14,40,34,3,'L','none')+p('M14 14h36q2 0 2 2v30q0 2-2 2H14q-2 0-2-2V16q0-2 2-2Z','none','I',2.8,'stroke-dasharray="4 5"')+''.join(r(x-3.3,y-3.3,6.6,6.6,1.5,'B') for x,y in [(12,14),(52,14),(12,48),(52,48)])
@@ -483,6 +485,32 @@ def promoted_icon(k):
 # ── Neue, noch nicht freigegebene Beta-Motive ──────────────────────────────
 def bicon(k):
     # ── Neue Beta-Motive (Owner-Auftrag, alle *1 / fern) ─────────────────────
+    if k == 'split-screen':
+        # Zwei gleich große, getrennte Ansichtsflächen in einem Fensterrahmen.
+        return (r(7, 11, 50, 42, 5, 'L') + p('M12 11h40q5 0 5 5v5H7v-5q0-5 5-5Z', 'B')
+                + line('M32 21v32', 'I', 2.6)
+                + r(12, 26, 16, 20, 2, 'B') + line('M15 32h10m-10 6h8', 'H', 1.8)
+                + r(36, 26, 16, 20, 2, 'B') + line('M39 32h10m-10 6h8', 'H', 1.8))
+    if k == 'ordner-gruen':
+        return bicon('ordner')
+    if k == 'ordner-inhalte-entnehmen':
+        folder = bicon('ordner')
+        # Pfeil aus dem Ordner heraus, unterscheidbar vom Import-Pfeil hinein.
+        return folder + p('M25 18h14v-6l12 11-12 11v-6H25Z', 'A', 'I', 2)
+    if k == 'verschieben-horizontal':
+        return (line('M12 32h40M23 21 12 32l11 11M41 21l11 11-11 11', 'B', 4.2)
+                + line('M20 32h24', 'H', 1.8))
+    if k in {'lesezeichen-favorit-offen', 'lesezeichen-favorit-gelb'}:
+        # Favoritenstern. Monochrom gefüllt mit 50 % Deckkraft, Kontur bleibt voll deckend.
+        star = 'M32 7 39.4 23.2 57 25.1 43.8 36.8 47.6 54 32 45 16.4 54 20.2 36.8 7 25.1 24.6 23.2Z'
+        if k == 'lesezeichen-favorit-gelb':
+            return p(star, 'B', 'I', 2.6) + line('M27 13l3-2','H',1.5)
+        return '<g opacity="0.5">' + p(star, 'B', 'none') + '</g>' + p(star, 'none', 'I', 2.6)
+    if k in {'verschieben-links', 'verschieben-rechts'}:
+        # Einzelpfeile im kräftigen, geometrischen Stil des bestehenden Verschieben-Motivs.
+        d = ('M8 25h28V15l20 17-20 17V39H8Z' if k == 'verschieben-rechts'
+             else 'M56 25H28V15L8 32l20 17V39h28Z')
+        return p(d, 'B', 'I', 2.6) + c(32, 32, 4.2, 'A', 'I', 2.0)
     if k == 'bewegen-in':
         # Schlicht und klar: Quellseite links, Pfeil, anderes Dokument rechts (Falz + Textzeilen).
         quelle = doc_page(6, 19, 19, 28, 6, 3, 'L') + line('M11 28h9m-9 6h6', 'D', 1.8)
@@ -526,6 +554,8 @@ def bicon(k):
                  + c(31, 16.5, 1.6, 'A', 'none') + line('M31 27h18m-18 6h13', 'D', 2.0))
         pfeil = p('M21 47 33.5 34.5 30 31 44 28 41 42 37.5 38.5 25 51Z', 'B', 'I', 2.3)
         return hinten + vorne + pfeil + line('M26 42l7-7', 'H', 1.7)
+    if k == 'notizbuch-gruen':
+        return bicon('notizbuch')
     if k == 'notizbuch':
         # Fester Einband, sichtbarer Papierblock und klare Ringbindung.
         cover = r(13, 8, 39, 48, 5, 'B') + r(18, 11, 31, 42, 3, 'L')
@@ -918,16 +948,17 @@ GROUPS += [
                        ('exportieren','Exportieren','fern','1'),
                        ('in-neuem-fenster-oeffnen','In neuem Fenster öffnen','fern','1')]),
 ]
+# Bisherige Beta-Motive werden auf Owner-Anweisung vollständig freigegeben.
+GROUPS += [
+ ('Notizen & Organisation', [('notizbuch','Notizbuch','cobalt','23'),('quicknote','Quicknote','honey','23')]),
+ ('Dateien', [('ordner','Ordner','honey','23'),('import','Import','sea','23')]),
+ ('Werkzeuge & Übersicht', [('plus-icon','Plus Icon','fern','12'),('whiteboard','Whiteboard','sea','23'),('filter','Filter','fern','12')]),
+ ('Stundenplan & Kommunikation', [('stundenplan','Stundenplan','cobalt','23'),('chat','Chat','iris','23')]),
+]
 BETA_GROUPS = [
- ('Notizen & Organisation', [('notizbuch','Notizbuch','cobalt','23'),
-                             ('quicknote','Quicknote','honey','23')]),
- ('Dateien', [('ordner','Ordner','honey','23'),
-              ('import','Import','sea','23')]),
- ('Werkzeuge & Übersicht', [('plus-icon','Plus Icon','fern','12'),
-                            ('whiteboard','Whiteboard','sea','23'),
-                            ('filter','Filter','fern','12')]),
- ('Stundenplan & Kommunikation', [('stundenplan','Stundenplan','cobalt','23'),
-                                  ('chat','Chat','iris','23')]),
+ ('Ansicht & Fenster', [('split-screen','Split Screen','fern','12'),('in-neuem-fenster-oeffnen','In neuem Fenster öffnen','fern','1')]),
+ ('Dateien & Favoriten', [('ordner-gruen','Ordner · grün','fern','1'),('ordner-inhalte-entnehmen','Inhalte aus Ordner herausnehmen','fern','1'),('lesezeichen-favorit-offen','Favoritenstern · offen','fern','2'),('lesezeichen-favorit-gelb','Favoritenstern · Gelb','honey','3')]),
+ ('Verschieben & Notizen', [('verschieben-links','Verschieben nach links','fern','1'),('verschieben-rechts','Verschieben nach rechts','fern','1'),('notizbuch-gruen','Notizbuch · grün','fern','1')]),
 ]
 # *123 behält das ursprüngliche Grün; *3 nutzt eine eigenständige Farbpalette.
 NAVIGATION_FARBPALETTEN = {'seitenleiste': 'cobalt', 'suche': 'honey', 'weltkugel': 'cobalt',

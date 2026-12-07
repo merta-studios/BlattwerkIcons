@@ -4,35 +4,30 @@
 > Übernahme nach `Normal/` **nur auf ausdrückliche Anweisung** des Owners.
 > Regeln: [`AGENTS.md`](../AGENTS.md) · Stil: [`STILGUIDE.md`](../STILGUIDE.md)
 
-9 Motive · 27 Exporte · Gruppen B01–B04
+9 Motive · 12 Exporte · Gruppen B01–B03
 
-## B01 · Notizen & Organisation
-
-| # | Slug | Anzeigename | Palette | Code | Exporte |
-|---|---|---|---|---|---|
-| 1 | `notizbuch` | Notizbuch | cobalt | `*23` | `farbe` `schwarz` `weiss` |
-| 2 | `quicknote` | Quicknote | honey | `*23` | `farbe` `schwarz` `weiss` |
-
-## B02 · Dateien
+## B01 · Ansicht & Fenster
 
 | # | Slug | Anzeigename | Palette | Code | Exporte |
 |---|---|---|---|---|---|
-| 1 | `ordner` | Ordner | honey | `*23` | `farbe` `schwarz` `weiss` |
-| 2 | `import` | Import | sea | `*23` | `farbe` `schwarz` `weiss` |
+| 1 | `split-screen` | Split Screen | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 2 | `in-neuem-fenster-oeffnen` | In neuem Fenster öffnen | fern | `*1` | `gruen` |
 
-## B03 · Werkzeuge & Übersicht
-
-| # | Slug | Anzeigename | Palette | Code | Exporte |
-|---|---|---|---|---|---|
-| 1 | `plus-icon` | Plus Icon | fern | `*12` | `gruen` `schwarz` `weiss` |
-| 2 | `whiteboard` | Whiteboard | sea | `*23` | `farbe` `schwarz` `weiss` |
-| 3 | `filter` | Filter | fern | `*12` | `gruen` `schwarz` `weiss` |
-
-## B04 · Stundenplan & Kommunikation
+## B02 · Dateien & Favoriten
 
 | # | Slug | Anzeigename | Palette | Code | Exporte |
 |---|---|---|---|---|---|
-| 1 | `stundenplan` | Stundenplan | cobalt | `*23` | `farbe` `schwarz` `weiss` |
-| 2 | `chat` | Chat | iris | `*23` | `farbe` `schwarz` `weiss` |
+| 1 | `ordner-gruen` | Ordner · grün | fern | `*1` | `gruen` |
+| 2 | `ordner-inhalte-entnehmen` | Inhalte aus Ordner herausnehmen | fern | `*1` | `gruen` |
+| 3 | `lesezeichen-favorit-offen` | Favoritenstern · offen | fern | `*2` | `schwarz` `weiss` |
+| 4 | `lesezeichen-favorit-gelb` | Favoritenstern · Gelb | honey | `*3` | `farbe` |
+
+## B03 · Verschieben & Notizen
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `verschieben-links` | Verschieben nach links | fern | `*1` | `gruen` |
+| 2 | `verschieben-rechts` | Verschieben nach rechts | fern | `*1` | `gruen` |
+| 3 | `notizbuch-gruen` | Notizbuch · grün | fern | `*1` | `gruen` |
 
 Dateien je Export: `SVG/BXX/Bxx-slug-variante.svg`, `PNG/{32,64,96,256}/BXX/….png` und ein Imageset in `Blattwerk-Beta.xcassets/`.
