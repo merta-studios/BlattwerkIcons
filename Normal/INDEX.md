@@ -3,7 +3,7 @@
 > **Freigegeben.** Alle abgenommenen Motive. Neues kommt zuerst nach `Beta/`.
 > Regeln: [`AGENTS.md`](../AGENTS.md) · Stil: [`STILGUIDE.md`](../STILGUIDE.md)
 
-138 Motive · 260 Exporte · Gruppen G01–G34
+147 Motive · 287 Exporte · Gruppen G01–G38
 
 ## G01 · Werkzeugleiste
 
@@ -312,5 +312,34 @@
 | 4 | `seite-zur-gliederung-hinzufuegen` | Seite zur Gliederung hinzufügen | fern | `*1` | `gruen` |
 | 5 | `exportieren` | Exportieren | fern | `*1` | `gruen` |
 | 6 | `in-neuem-fenster-oeffnen` | In neuem Fenster öffnen | fern | `*1` | `gruen` |
+
+## G35 · Notizen & Organisation
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `notizbuch` | Notizbuch | cobalt | `*23` | `farbe` `schwarz` `weiss` |
+| 2 | `quicknote` | Quicknote | honey | `*23` | `farbe` `schwarz` `weiss` |
+
+## G36 · Dateien
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `ordner` | Ordner | honey | `*23` | `farbe` `schwarz` `weiss` |
+| 2 | `import` | Import | sea | `*23` | `farbe` `schwarz` `weiss` |
+
+## G37 · Werkzeuge & Übersicht
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `plus-icon` | Plus Icon | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 2 | `whiteboard` | Whiteboard | sea | `*23` | `farbe` `schwarz` `weiss` |
+| 3 | `filter` | Filter | fern | `*12` | `gruen` `schwarz` `weiss` |
+
+## G38 · Stundenplan & Kommunikation
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `stundenplan` | Stundenplan | cobalt | `*23` | `farbe` `schwarz` `weiss` |
+| 2 | `chat` | Chat | iris | `*23` | `farbe` `schwarz` `weiss` |
 
 Dateien je Export: `SVG/GXX/Gxx-slug-variante.svg`, `PNG/{32,64,96,256}/GXX/….png` und ein Imageset in `Blattwerk.xcassets/`.
