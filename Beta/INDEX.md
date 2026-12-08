@@ -4,7 +4,7 @@
 > Übernahme nach `Normal/` **nur auf ausdrückliche Anweisung** des Owners.
 > Regeln: [`AGENTS.md`](../AGENTS.md) · Stil: [`STILGUIDE.md`](../STILGUIDE.md)
 
-9 Motive · 12 Exporte · Gruppen B01–B03
+12 Motive · 21 Exporte · Gruppen B01–B04
 
 ## B01 · Ansicht & Fenster
 
@@ -29,5 +29,13 @@
 | 1 | `verschieben-links` | Verschieben nach links | fern | `*1` | `gruen` |
 | 2 | `verschieben-rechts` | Verschieben nach rechts | fern | `*1` | `gruen` |
 | 3 | `notizbuch-gruen` | Notizbuch · grün | fern | `*1` | `gruen` |
+
+## B04 · Weitere Aktionen
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `bewegen-anderes-buch` | Seite in anderes Buch bewegen | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 2 | `auswaehlen` | Auswählen | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 3 | `lupe-suche` | Lupe · Suche | fern | `*12` | `gruen` `schwarz` `weiss` |
 
 Dateien je Export: `SVG/BXX/Bxx-slug-variante.svg`, `PNG/{32,64,96,256}/BXX/….png` und ein Imageset in `Blattwerk-Beta.xcassets/`.
