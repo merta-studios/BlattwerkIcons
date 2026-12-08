@@ -484,7 +484,91 @@ def promoted_icon(k):
 
 # ── Neue, noch nicht freigegebene Beta-Motive ──────────────────────────────
 def bicon(k):
-    # ── Neue Beta-Motive (Owner-Auftrag, alle *1 / fern) ─────────────────────
+    # ── Neue Beta-Motive (Owner-Auftrag) ─────────────────────────────────────
+    # Freistehende, einheitliche Kontur-Piktogramme aus der Referenztafel.
+    # Die Gruppe B05 ist durchgehend *2; alle Details bleiben echte Aussparungen.
+    if k == 'apfel':
+        return group(p('M32 21c-6-7-16-5-19 2-5 10 1 27 10 30 5 2 8-2 12-2s7 4 12 2c8-3 14-20 9-30-4-8-14-8-24-2Z', 'none', 'I', 2.2)
+                     + p('M32 21C31 18 30 15 31 13', 'none', 'I', 2.2)
+                     + p('M31 13C32 7 36 4 41 5 40 10 37 14 31 13Z', 'none', 'I', 2.2),
+                     'translate(-2 0)')
+    if k == 'atom':
+        orbit = p('M14 32C14 21 50 21 50 32S14 43 14 32Z', 'none', 'I', 2.0)
+        return (c(32, 32, 2.2, 'none', 'I', 2.0) + orbit
+                + group(orbit, 'rotate(60 32 32)')
+                + group(orbit, 'rotate(-60 32 32)'))
+    if k == 'buch-offen':
+        return p('M32 53c-5-5-12-6-22-6V14c10-1 17 1 22 7 5-6 12-8 22-7v33c-10 0-17 1-22 6Z', 'none', 'I', 2.2) + line('M32 21v32', 'I', 2.0)
+    if k == 'aktentasche':
+        return group(r(11, 25, 42, 29, 4, 'none', 'I', 2.2)
+                     + p('M24 25v-5q0-5 5-5h6q5 0 5 5v5', 'none', 'I', 2.2)
+                     + line('M11 36h42M27 36v5h10v-5', 'I', 2.0),
+                     'translate(0 -2)')
+    if k == 'taschenrechner':
+        return (r(12, 12, 40, 40, 5, 'none', 'I', 2.2)
+                + line('M24 19v8m-4-4h8', 'I', 1.9)
+                + line('M20 42l23-20', 'I', 2.0)
+                + line('M37 43h8', 'I', 2.0))
+    if k == 'balkendiagramm':
+        return group(r(13, 34, 10, 20, 1.2, 'none', 'I', 2.1)
+                     + r(27, 25, 10, 29, 1.2, 'none', 'I', 2.1)
+                     + r(41, 16, 10, 38, 1.2, 'none', 'I', 2.1),
+                     'translate(0 -2)')
+    if k == 'code':
+        return line('M22 19 10 32l12 13M42 19l12 13-12 13M38 16 26 48', 'I', 2.2)
+    if k == 'zahnrad':
+        return (p(gear_round(32, 32, 22, 16, 8), 'none', 'I', 2.0)
+                + c(32, 32, 7, 'none', 'I', 2.0))
+    if k == 'gebaeude':
+        return group(p('M10 24 32 11l22 13Z', 'none', 'I', 2.2)
+                     + line('M8 27h48M10 52h44M7 57h50', 'I', 2.2)
+                     + line('M17 30v19m10-19v19m10-19v19m10-19v19', 'I', 2.0),
+                     'translate(0 -2)')
+    if k == 'banknote':
+        return (p('M12 19q5 0 7-4h26q2 4 7 4v26q-5 0-7 4H19q-2-4-7-4Z', 'none', 'I', 2.2)
+                + c(32, 32, 8, 'none', 'I', 2.0)
+                + c(20, 32, 1.6, 'I', 'none') + c(44, 32, 1.6, 'I', 'none'))
+    if k == 'reagenzglas':
+        return (p('M26 9h12M29 9v17c-8 3-12 9-12 17 0 9 6 14 15 14s15-5 15-14c0-8-4-14-12-17V9', 'none', 'I', 2.2)
+                + line('M23 39h18', 'I', 1.8))
+    if k == 'doktorhut':
+        return (p('M8 24 32 12l24 12-24 13Z', 'none', 'I', 2.2)
+                + p('M17 30v13l15 8 15-8V30', 'none', 'I', 2.2)
+                + line('M54 24v15', 'I', 2.0) + c(54, 41, 1.8, 'I', 'none'))
+    if k == 'waage':
+        return (line('M32 12v39M23 56h18M20 19h24M26 8h12', 'I', 2.2)
+                + c(32, 12, 1.8, 'none', 'I', 1.8)
+                + line('M18 19 8 40m10-21 10 21M46 19 36 40m10-21 10 21', 'I', 1.8)
+                + p('M6 40q2 9 12 9t12-9ZM34 40q2 9 12 9t12-9Z', 'none', 'I', 2.0))
+    if k == 'noten':
+        notes = p('M39 17v27c0 5-4 8-9 8-4 0-7-2-7-6s3-7 8-7c3 0 5 1 8 3V17l17-3v24c0 5-4 8-9 8-4 0-7-2-7-6s3-7 8-7c3 0 5 1 8 3', 'none', 'I', 2.2)
+        return group(notes, 'translate(-7 0)')
+    if k == 'mond':
+        return group(p('M42 13a21 21 0 1 0 9 36A22 22 0 0 1 42 13Z', 'none', 'I', 2.2)
+                     + p('M47 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z', 'none', 'I', 1.9),
+                     'translate(-3 0)')
+    if k == 'dokument':
+        return (p('M19 9h17l13 13v30q0 4-4 4H19q-5 0-5-5V14q0-5 5-5Z', 'none', 'I', 2.2)
+                + p('M36 9v14h13', 'none', 'I', 2.0)
+                + line('M23 33h17m-17 7h17m-17 7h12', 'I', 1.9))
+    if k == 'palette':
+        return (p('M31 8C18 8 9 17 9 30c0 13 9 24 22 24 4 0 7-3 7-7 0-3-2-5-2-7 0-3 3-5 7-5h5c6 0 9-4 8-10C54 16 44 8 31 8Z', 'none', 'I', 2.2)
+                + c(20, 24, 2, 'none', 'I', 1.8) + c(30, 17, 2, 'none', 'I', 1.8)
+                + c(41, 20, 2, 'none', 'I', 1.8) + c(47, 29, 2, 'none', 'I', 1.8)
+                + c(18, 34, 2, 'none', 'I', 1.8))
+    if k == 'smiley':
+        return (c(32, 32, 21, 'none', 'I', 2.2)
+                + c(25, 27, 1.5, 'I', 'none') + c(39, 27, 1.5, 'I', 'none')
+                + p('M23 37q9 12 18 0', 'none', 'I', 2.0))
+    if k == 'zirkel':
+        return (c(32, 12, 3.5, 'none', 'I', 2.0)
+                + p('M32 16 15 52M32 16l19 36', 'none', 'I', 2.2)
+                + p('M15 52q17 10 36 0', 'none', 'I', 2.0)
+                + line('M23 34l-7-3M41 34l7-3', 'I', 1.7))
+    if k == 'globus':
+        return (c(32, 32, 22, 'none', 'I', 2.2)
+                + p('M32 10c-9 7-13 14-13 22s4 15 13 22M32 10c9 7 13 14 13 22s-4 15-13 22', 'none', 'I', 1.9)
+                + line('M11 25h42M10 32h44M11 39h42', 'I', 1.8))
     if k == 'split-screen':
         # Zwei gleich große, getrennte Ansichtsflächen in einem Fensterrahmen.
         return (r(7, 11, 50, 42, 5, 'L') + p('M12 11h40q5 0 5 5v5H7v-5q0-5 5-5Z', 'B')
@@ -973,6 +1057,16 @@ BETA_GROUPS = [
  ('Dateien & Favoriten', [('ordner-gruen','Ordner · grün','fern','1'),('ordner-inhalte-entnehmen','Inhalte aus Ordner herausnehmen','fern','1'),('lesezeichen-favorit-offen','Favoritenstern · offen','fern','2'),('lesezeichen-favorit-gelb','Favoritenstern · Gelb','honey','3')]),
  ('Verschieben & Notizen', [('verschieben-links','Verschieben nach links','fern','1'),('verschieben-rechts','Verschieben nach rechts','fern','1'),('notizbuch-gruen','Notizbuch · grün','fern','1')]),
  ('Weitere Aktionen', [('bewegen-anderes-buch','Seite in anderes Buch bewegen','fern','12'),('auswaehlen','Auswählen','fern','12'),('lupe-suche','Lupe · Suche','fern','12')]),
+ ('Wissen & Alltag', [('apfel','Apfel','fern','2'),('atom','Atom','fern','2'),
+                      ('buch-offen','Offenes Buch','fern','2'),('aktentasche','Aktentasche','fern','2'),
+                      ('taschenrechner','Taschenrechner','fern','2'),('balkendiagramm','Balkendiagramm','fern','2'),
+                      ('code','Code','fern','2'),('zahnrad','Zahnrad','fern','2'),
+                      ('gebaeude','Gebäude','fern','2'),('banknote','Geldschein','fern','2'),
+                      ('reagenzglas','Reagenzglas','fern','2'),('doktorhut','Doktorhut','fern','2'),
+                      ('waage','Waage','fern','2'),('noten','Musiknoten','fern','2'),
+                      ('mond','Mond & Stern','fern','2'),('dokument','Dokument','fern','2'),
+                      ('palette','Palette','fern','2'),('smiley','Smiley','fern','2'),
+                      ('zirkel','Zirkel','fern','2'),('globus','Globus','fern','2')]),
 ]
 # *123 behält das ursprüngliche Grün; *3 nutzt eine eigenständige Farbpalette.
 NAVIGATION_FARBPALETTEN = {'seitenleiste': 'cobalt', 'suche': 'honey', 'weltkugel': 'cobalt',
