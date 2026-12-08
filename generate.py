@@ -511,6 +511,19 @@ def bicon(k):
         d = ('M8 25h28V15l20 17-20 17V39H8Z' if k == 'verschieben-rechts'
              else 'M56 25H28V15L8 32l20 17V39h28Z')
         return p(d, 'B', 'I', 2.6) + c(32, 32, 4.2, 'A', 'I', 2.0)
+    if k == 'bewegen-anderes-buch':
+        # Eine Seite wird über einen gerichteten Pfeil in ein geöffnetes Zielbuch verschoben.
+        quelle = doc_page(5, 20, 18, 27, 5, 3, 'L') + line('M9 29h9m-9 6h6', 'D', 1.6)
+        buch = (r(36, 12, 22, 42, 3, 'B') + r(39, 15, 16, 36, 1, 'L')
+                + line('M40 20v30', 'I', 2) + line('M44 24h8m-8 6h8m-8 6h6', 'D', 1.8))
+        pfeil = p('M16 30h17v-7l12 10-12 10v-7H16Z', 'A', 'I', 2.2)
+        return quelle + buch + pfeil
+    if k == 'auswaehlen':
+        # Checkbox mit markantem Haken.
+        return (r(9, 9, 46, 46, 7, 'L') + r(14, 14, 36, 36, 4, 'B')
+                + p('M21 32l7 7 16-17', 'none', 'I', 4.2))
+    if k == 'lupe-suche':
+        return p('M38 40 43 35 57 49q3 3 0 6t-6 0Z', 'B', 'I', 2.2) + c(27, 27, 19, 'B') + c(27, 27, 12.5, 'L', 'I', 2.4) + line('M19 27q0-7 7-8', 'H', 2.2)
     if k == 'bewegen-in':
         # Schlicht und klar: Quellseite links, Pfeil, anderes Dokument rechts (Falz + Textzeilen).
         quelle = doc_page(6, 19, 19, 28, 6, 3, 'L') + line('M11 28h9m-9 6h6', 'D', 1.8)
@@ -959,6 +972,7 @@ BETA_GROUPS = [
  ('Ansicht & Fenster', [('split-screen','Split Screen','fern','12'),('in-neuem-fenster-oeffnen','In neuem Fenster öffnen','fern','1')]),
  ('Dateien & Favoriten', [('ordner-gruen','Ordner · grün','fern','1'),('ordner-inhalte-entnehmen','Inhalte aus Ordner herausnehmen','fern','1'),('lesezeichen-favorit-offen','Favoritenstern · offen','fern','2'),('lesezeichen-favorit-gelb','Favoritenstern · Gelb','honey','3')]),
  ('Verschieben & Notizen', [('verschieben-links','Verschieben nach links','fern','1'),('verschieben-rechts','Verschieben nach rechts','fern','1'),('notizbuch-gruen','Notizbuch · grün','fern','1')]),
+ ('Weitere Aktionen', [('bewegen-anderes-buch','Seite in anderes Buch bewegen','fern','12'),('auswaehlen','Auswählen','fern','12'),('lupe-suche','Lupe · Suche','fern','12')]),
 ]
 # *123 behält das ursprüngliche Grün; *3 nutzt eine eigenständige Farbpalette.
 NAVIGATION_FARBPALETTEN = {'seitenleiste': 'cobalt', 'suche': 'honey', 'weltkugel': 'cobalt',
