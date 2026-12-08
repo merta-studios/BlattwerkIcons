@@ -123,6 +123,41 @@ class IconsTest(unittest.TestCase):
             color = Image.open(ROOT / 'Normal/PNG/64/G30' / f'g30-{slug}-farbe.png')
             self.assertIsNotNone(ImageChops.difference(green.convert('RGB'), color.convert('RGB')).getbbox())
 
+    def test_wissen_alltag_beta_icons(self):
+        self.assertEqual(len(generate.BETA_GROUPS), 5)
+        name, items = generate.BETA_GROUPS[4]
+        self.assertEqual(name, 'Wissen & Alltag')
+        expected = ['apfel', 'atom', 'buch-offen', 'aktentasche', 'taschenrechner',
+                    'balkendiagramm', 'code', 'zahnrad', 'gebaeude', 'banknote',
+                    'reagenzglas', 'doktorhut', 'waage', 'noten', 'mond', 'dokument',
+                    'palette', 'smiley', 'zirkel', 'globus']
+        self.assertEqual([slug for slug, _, _, _ in items], expected)
+        self.assertTrue(all(code == '2' for _, _, _, code in items))
+        self.assertEqual(sum(len(generate.varianten(code)) for _, _, _, code in items), 40)
+        # Catch accidental geometry drift: all new glyph silhouettes stay centered
+        # on the shared 64×64 canvas, allowing slight optical offsets for asymmetry.
+        for slug, _, _, _ in items:
+            alpha = Image.open(ROOT / 'Beta/PNG/256/B05'
+                               / f'b05-{slug}-weiss.png').getchannel('A')
+            left, top, right, bottom = alpha.getbbox()
+            cx, cy = (left + right) / 8, (top + bottom) / 8
+            self.assertLess(abs(cx - 32), 4.5, slug)
+            self.assertLess(abs(cy - 32), 4.5, slug)
+
+    def test_feedback_geometrie_korrekturen(self):
+        # Die vier vom Owner markierten Details sollen nicht wieder verrutschen.
+        calculator = generate.bicon('taschenrechner')
+        self.assertNotIn('M38 26h8', calculator)  # Entfernt das zusätzliche Minus oben rechts.
+        self.assertIn('M37 43h8', calculator)
+        compass = generate.bicon('zirkel')
+        self.assertIn('M23 34l-7-3M41 34l7-3', compass)  # Symmetrische Querstriche.
+        apple = generate.bicon('apfel')
+        self.assertIn('M32 21C31 18 30 15 31 13', apple)
+        self.assertIn('M31 13C32 7 36 4 41 5 40 10 37 14 31 13Z', apple)
+        notes = generate.bicon('noten')
+        self.assertIn('M39 17v27', notes)
+        self.assertIn('V17l17-3', notes)  # Gemeinsamer Balken setzt direkt am linken Hals an.
+
     def test_bedienelemente_mono(self):
         items = generate.GROUPS[31][1]
         self.assertEqual([item[0] for item in items],

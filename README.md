@@ -55,3 +55,10 @@ Quicknote, Import, Plus Icon, Whiteboard, Filter, Stundenplan und Chat. Notizbuc
 Ordner, Quicknote, Import, Whiteboard, Stundenplan und Chat nutzen `*23`
 (farbe + schwarz + weiss); Plus Icon und Filter nutzen `*12`
 (gruen + schwarz + weiss). Alle Icons bleiben bis zur Freigabe in `Beta/`.
+
+Neu in `Beta/B05 · Wissen & Alltag`: 20 von Grund auf gezeichnete Kontur-Icons aus der
+Referenz (Apfel, Atom, offenes Buch, Aktentasche, Taschenrechner, Balkendiagramm, Code,
+Zahnrad, Gebäude, Geldschein, Reagenzglas, Doktorhut, Waage, Musiknoten, Mond & Stern,
+Dokument, Palette, Smiley, Zirkel und Globus). Alle haben `*2` (je eine schwarze und weiße
+Monoversion). Das rot gezeichnete, blau umrandete Schrägstrich-Symbol aus der Vorlage wurde
+wie gewünscht ausgelassen.

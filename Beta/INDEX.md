@@ -4,7 +4,7 @@
 > Übernahme nach `Normal/` **nur auf ausdrückliche Anweisung** des Owners.
 > Regeln: [`AGENTS.md`](../AGENTS.md) · Stil: [`STILGUIDE.md`](../STILGUIDE.md)
 
-12 Motive · 21 Exporte · Gruppen B01–B04
+32 Motive · 61 Exporte · Gruppen B01–B05
 
 ## B01 · Ansicht & Fenster
 
@@ -37,5 +37,30 @@
 | 1 | `bewegen-anderes-buch` | Seite in anderes Buch bewegen | fern | `*12` | `gruen` `schwarz` `weiss` |
 | 2 | `auswaehlen` | Auswählen | fern | `*12` | `gruen` `schwarz` `weiss` |
 | 3 | `lupe-suche` | Lupe · Suche | fern | `*12` | `gruen` `schwarz` `weiss` |
+
+## B05 · Wissen & Alltag
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `apfel` | Apfel | fern | `*2` | `schwarz` `weiss` |
+| 2 | `atom` | Atom | fern | `*2` | `schwarz` `weiss` |
+| 3 | `buch-offen` | Offenes Buch | fern | `*2` | `schwarz` `weiss` |
+| 4 | `aktentasche` | Aktentasche | fern | `*2` | `schwarz` `weiss` |
+| 5 | `taschenrechner` | Taschenrechner | fern | `*2` | `schwarz` `weiss` |
+| 6 | `balkendiagramm` | Balkendiagramm | fern | `*2` | `schwarz` `weiss` |
+| 7 | `code` | Code | fern | `*2` | `schwarz` `weiss` |
+| 8 | `zahnrad` | Zahnrad | fern | `*2` | `schwarz` `weiss` |
+| 9 | `gebaeude` | Gebäude | fern | `*2` | `schwarz` `weiss` |
+| 10 | `banknote` | Geldschein | fern | `*2` | `schwarz` `weiss` |
+| 11 | `reagenzglas` | Reagenzglas | fern | `*2` | `schwarz` `weiss` |
+| 12 | `doktorhut` | Doktorhut | fern | `*2` | `schwarz` `weiss` |
+| 13 | `waage` | Waage | fern | `*2` | `schwarz` `weiss` |
+| 14 | `noten` | Musiknoten | fern | `*2` | `schwarz` `weiss` |
+| 15 | `mond` | Mond & Stern | fern | `*2` | `schwarz` `weiss` |
+| 16 | `dokument` | Dokument | fern | `*2` | `schwarz` `weiss` |
+| 17 | `palette` | Palette | fern | `*2` | `schwarz` `weiss` |
+| 18 | `smiley` | Smiley | fern | `*2` | `schwarz` `weiss` |
+| 19 | `zirkel` | Zirkel | fern | `*2` | `schwarz` `weiss` |
+| 20 | `globus` | Globus | fern | `*2` | `schwarz` `weiss` |
 
 Dateien je Export: `SVG/BXX/Bxx-slug-variante.svg`, `PNG/{32,64,96,256}/BXX/….png` und ein Imageset in `Blattwerk-Beta.xcassets/`.
