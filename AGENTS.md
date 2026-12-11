@@ -48,6 +48,7 @@ Jedes Motiv trägt in `generate.py` einen Code. Mehrere Ziffern = mehrere Wünsc
 | `*2` | **schwarzer und weißer Stil**, beide je einmal; nur Schwarz und Weiß, **keine Farbunterschiede pro Icon** | `schwarz`, `weiss` |
 | `*3` | **farbenfroh**, mehrere zum Motiv passende Farben (nicht zwingend grün) | `farbe` |
 | `*S` | **Special**: Sonderfarbe außerhalb der Serie, aktuell `rot` (destruktive Aktionen wie Löschen) | `rot` |
+| `*G` | **Special Glas**: freigestelltes KI-Bild im Glas-Cyberpunk-Stil, echte Transparenz (nur B07, siehe STILGUIDE) | `glas` |
 
 Kombinationen — die Exportreihenfolge ist fest (`farbe, gruen, rot, schwarz, weiss`):
 
@@ -69,6 +70,9 @@ Die Stern-Codes in Owner-Worten (verbindlich):
 Regeln dazu:
 
 - `*1` erzwingt die Palette `fern`. Eine andere Palette bei `*1` ist falsch (das Skript warnt).
+- `*G` erzwingt die Palette `glas` und ist ausschließlich für B07 vorgesehen; die Vorlagen
+  liegen unter `glas-raw/` (nicht versioniert) und werden mit `tools/glas_verarbeitung.py`
+  nach `Beta/Glas-Quellen/` freigestellt.
 - `*2`-Exporte sind echte Monochrome: genau **eine** sichtbare Farbe (`#000000` bzw. `#FFFFFF`),
   Aussparungen transparent, beide Varianten mit derselben Alphamaske.
 - `*3` wählt eine Palette aus der verbindlichen Tabelle passend zum Motiv (STILGUIDE).

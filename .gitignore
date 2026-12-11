@@ -4,3 +4,6 @@ __pycache__/
 .DS_Store
 
 .cache/
+
+# Special *G: Green-Screen-Vorlagen der Glas-Serie (nur lokal, s. tools/glas_verarbeitung.py)
+glas-raw/

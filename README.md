@@ -56,6 +56,18 @@ Ordner, Quicknote, Import, Whiteboard, Stundenplan und Chat nutzen `*23`
 (farbe + schwarz + weiss); Plus Icon und Filter nutzen `*12`
 (gruen + schwarz + weiss). Alle Icons bleiben bis zur Freigabe in `Beta/`.
 
+Neu in `Beta/B06 · Dokumente & KI` (alle `*1`, Palette fern): Import in dieses Dokument,
+Import in ein anderes Dokument (mit Auswahlrahmen), Als Bild auf die Seite, Als Vorlage für
+den Seitenhintergrund und KI-Assistent.
+
+Neu in `Beta/B07 · Special · Glas` (Stern-Code `*G`, Variante `glas`): 13 freigestellte
+KI-Bilder im Glas-Cyberpunk-Stil — Agent, Anhang, Nutzungslimit, Absenden, Kopieren, Haken,
+Menü, Pfeil nach unten, KI-Assistent, Einstellungen, API Key, Zurück und Nach unten. Das ist
+die einzige, ausdrücklich freigegebene Ausnahme von der Vektorregel (siehe `STILGUIDE.md`
+„Special: Glas“). Die Vorlagen liegen nicht im Repo (`glas-raw/` ist ignoriert); die
+freigestellten 256-px-Quellen unter `Beta/Glas-Quellen/` erzeugt
+`python tools/glas_verarbeitung.py`.
+
 Neu in `Beta/B05 · Wissen & Alltag`: 20 von Grund auf gezeichnete Kontur-Icons aus der
 Referenz (Apfel, Atom, offenes Buch, Aktentasche, Taschenrechner, Balkendiagramm, Code,
 Zahnrad, Gebäude, Geldschein, Reagenzglas, Doktorhut, Waage, Musiknoten, Mond & Stern,

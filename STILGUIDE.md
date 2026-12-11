@@ -35,6 +35,23 @@ Sonderfarbe (rot), Kombinationen wie `*12`. Regeln, Codes und Freigabe-Ablauf st
 \* `rot` ist eine Sonderpalette außerhalb der Serienfarben, reserviert für den Stern-Code `*S`
 (destruktive Aktionen wie Löschen). Nie für reguläre Motive verwenden.
 
+### Special: Glas (`*G`) — freigegebene Ausnahme
+
+Auf ausdrückliche Owner-Anweisung ist die Gruppe **B07 · Special · Glas** die einzige Ausnahme
+von der Vektorregel: Die Motive sind KI-Bilder im Glas-Cyberpunk-Stil (dunkle Rauchglasplatte,
+Neonkante von Cyan nach Magenta, leuchtendes Glas-Symbol). Sie werden über einen Green-Screen
+freigestellt und mit **echter Transparenz** ausgeliefert — keine eingebackene Platte, kein
+Schachbrett, PNG mit Alphakanal in 32/64/96/256 px plus Imageset.
+
+- Erzeugung: `tools/glas_verarbeitung.py` (Vorlagen in `glas-raw/`, nicht versioniert)
+  schreibt normierte 256-px-Quellen nach `Beta/Glas-Quellen/`; `generate.py` exportiert daraus
+  die Variante `glas` (`*G`).
+- Motivanteil 216/256 px (≈ 54/64 Einheiten), damit die Kachel neben den Vektor-Icons sitzt.
+- Kontrast: Die Platte ist dunkel und funktioniert auf hellem wie dunklem Grund; in der
+  Vorschau liegt sie auf einem dunklen Feld (`.well .glas`).
+- Diese Ausnahme gilt **nur** für B07. Alle anderen Bereiche bleiben bei den Regeln oben
+  (keine Platte, keine Verläufe, kein Glow).
+
 Die Palette `pin` ist für die ausdrücklich rot gewünschte Stecknadel (`*23`) vorgesehen; sie ist eine reguläre Farbvariante und nicht die destruktive Sondervariante `*S`.
 
 `F` bezeichnet ein Detail **auf gefülltem Körper**: im Farbsatz Konturtinte, in Mono ausgespart (z. B. Stickeraugen). In der Luminanzmaske sind I/B/M/D deckend, L/H/A/F ausgespart. Neue Motive immer in Mono prüfen: Benachbarte Flächen dürfen nicht zu einem unlesbaren Block verschmelzen.
@@ -63,6 +80,9 @@ Die Palette `pin` ist für die ausdrücklich rot gewünschte Stecknadel (`*23`) 
 | G34 | Übernommene Beta-Motive: Seiten verschieben/einfügen, Gliederung, Export und Fenster | \*1 | gruen |
 | Ehemals B01–B03 | Seiten verschieben/einfügen, Gliederung/Export und Fenster (übernommen nach G34) | — | — |
 | B01–B04 | Notizen/Organisation, Dateien, Werkzeuge/Übersicht und Stundenplan/Kommunikation | \*12 oder \*23 | gruen + schwarz + weiss bzw. farbe + schwarz + weiss |
+| B05 | Wissen & Alltag | \*2 | schwarz, weiss |
+| B06 | Dokumente & KI: Import in dieses/anderes Dokument, als Bild, als Vorlage, KI-Assistent | \*1 | gruen |
+| B07 | Special · Glas: Agent, Anhang, Nutzungslimit, Absenden, Kopieren, Haken, Menü, Pfeile, KI-Assistent, Einstellungen, API Key, Zurück, Nach unten | \*G | glas |
 
 Bei G30 wird für die farbige Variante eine eigene Serienpalette aus
 `NAVIGATION_FARBPALETTEN` verwendet; Grün bleibt `fern`. Das gefüllte Lesezeichen (G33)
