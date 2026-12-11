@@ -4,7 +4,7 @@
 > Übernahme nach `Normal/` **nur auf ausdrückliche Anweisung** des Owners.
 > Regeln: [`AGENTS.md`](../AGENTS.md) · Stil: [`STILGUIDE.md`](../STILGUIDE.md)
 
-32 Motive · 61 Exporte · Gruppen B01–B05
+50 Motive · 79 Exporte · Gruppen B01–B07
 
 ## B01 · Ansicht & Fenster
 
@@ -62,5 +62,33 @@
 | 18 | `smiley` | Smiley | fern | `*2` | `schwarz` `weiss` |
 | 19 | `zirkel` | Zirkel | fern | `*2` | `schwarz` `weiss` |
 | 20 | `globus` | Globus | fern | `*2` | `schwarz` `weiss` |
+
+## B06 · Dokumente & KI
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `dokument-importieren` | In diesem Dokument importieren | fern | `*1` | `gruen` |
+| 2 | `in-anderem-dokument-importieren` | In anderem Dokument importieren | fern | `*1` | `gruen` |
+| 3 | `als-bild-einfuegen` | Als Bild auf die Seite | fern | `*1` | `gruen` |
+| 4 | `als-hintergrund-vorlage` | Als Vorlage für Seitenhintergrund | fern | `*1` | `gruen` |
+| 5 | `ki-assistent` | KI Assistent | fern | `*1` | `gruen` |
+
+## B07 · Special · Glas
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `agent--glas` | Agent · direkte KI | glas | `*G` | `glas` |
+| 2 | `anhang--glas` | Anhang | glas | `*G` | `glas` |
+| 3 | `nutzungslimit--glas` | Nutzungslimit | glas | `*G` | `glas` |
+| 4 | `absenden--glas` | Absenden | glas | `*G` | `glas` |
+| 5 | `kopieren--glas` | Kopieren | glas | `*G` | `glas` |
+| 6 | `haken--glas` | Haken | glas | `*G` | `glas` |
+| 7 | `menue--glas` | Menü · alle Chats öffnen | glas | `*G` | `glas` |
+| 8 | `pfeil-nach-unten--glas` | Pfeil nach unten | glas | `*G` | `glas` |
+| 9 | `ki-assistent--glas` | KI Assistent | glas | `*G` | `glas` |
+| 10 | `einstellungen--glas` | Einstellungen | glas | `*G` | `glas` |
+| 11 | `api-key--glas` | API Key | glas | `*G` | `glas` |
+| 12 | `zurueck--glas` | Zurück | glas | `*G` | `glas` |
+| 13 | `nach-unten--glas` | Nach unten | glas | `*G` | `glas` |
 
 Dateien je Export: `SVG/BXX/Bxx-slug-variante.svg`, `PNG/{32,64,96,256}/BXX/….png` und ein Imageset in `Blattwerk-Beta.xcassets/`.

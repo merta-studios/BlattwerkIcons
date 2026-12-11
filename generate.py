@@ -58,13 +58,16 @@ MONO = dict(zip(KEYS, ['white', 'white', 'black', 'white', 'black', 'black', 'wh
 # ── Stern-Codes (siehe AGENTS.md) ───────────────────────────────────────────
 # *1 = nur Grün in mehreren Grüntönen   *2 = Schwarz + Weiß   *3 = farbig
 # *S = Sonderfarbe (aktuell Rot)        Kombinationen: *12, *23, *123 …
-STERN = {'1': ['gruen'], '2': ['schwarz', 'weiss'], '3': ['farbe'], 'S': ['rot']}
-REIHE = ['farbe', 'gruen', 'rot', 'schwarz', 'weiss']
+STERN = {'1': ['gruen'], '2': ['schwarz', 'weiss'], '3': ['farbe'], 'S': ['rot'],
+         # *G = Special „Glas“: freigestelltes KI-Bild mit echter Transparenz
+         # (einzige Ausnahme von der Vektorregel, siehe STILGUIDE „Special: Glas“).
+         'G': ['glas']}
+REIHE = ['farbe', 'gruen', 'rot', 'schwarz', 'weiss', 'glas']
 def varianten(code):
     out = []
     for z in str(code).upper():
         if z not in STERN:
-            sys.exit(f'Unbekannter Stern-Code {z!r} in {code!r} — erlaubt: 1 2 3 S')
+            sys.exit(f'Unbekannter Stern-Code {z!r} in {code!r} — erlaubt: 1 2 3 S G')
         out += [v for v in STERN[z] if v not in out]
     return sorted(out, key=REIHE.index)
 
@@ -975,6 +978,50 @@ def bicon(k):
     if k == 'verschieben':
         body = 'M32 6.5l10 10.5H36v11h11v-6L57.5 32 47 42v-6H36v11h6L32 57.5 22 47h6V36H17v6L6.5 32 17 22v6h11V17h-6Z'
         return p(body, 'B', 'I', 2.6) + c(32, 32, 5.8, 'A', 'I', 2.3)
+    if k == 'glaskachel':
+        # Platzhalter für die Vorschau: Glas-Motive (*G) liefern echte Bilder.
+        return r(6, 6, 52, 52, 12, 'M', 'B', 2.6) + line('M16 20h32', 'H', 2)
+
+    # ── Dokument-Handlungen (Owner-Auftrag, *1) ─────────────────────────────
+    if k == 'dokument-importieren':
+        # Aktives Blatt mit Falz und Textzeilen; ein kräftiger Pfeil führt oben hinein,
+        # ein zweites, kleineres Blatt liegt versetzt dahinter (mehrere Dokumente offen).
+        hinten = doc_page(30, 13, 22, 32, 6, 3, 'M') + line('M36 23h10m-10 6h7', 'M', 1.6)
+        blatt = doc_page(12, 10, 32, 44, 9, 4, 'L') + line('M19 30h17m-17 7h17m-17 7h11', 'D', 2.0)
+        pfeil = p('M28 39v-11h-7L33 16l12 12h-7v11Z', 'B', 'I', 2.4)
+        return hinten + blatt + pfeil + line('M30 34v-8', 'H', 1.8)
+    if k == 'in-anderem-dokument-importieren':
+        # Dokumente-Bibliothek: drei gestapelte Blätter mit Auswahlrahmen, darüber ein
+        # leeres Ziel-Dokument. Der Pfeil zeigt in das gewählte andere Dokument.
+        stabel = (group(doc_page(9, 22, 20, 30, 6, 3, 'M'), 'rotate(-8 19 37)')
+                  + group(doc_page(10, 18, 20, 30, 6, 3, 'L'), 'rotate(-3 20 33)'))
+        ziel = doc_page(30, 12, 25, 36, 7, 3, 'L') + line('M36 26h13m-13 6h13m-13 6h8', 'D', 1.8)
+        pfeil = p('M21 29h6v-5l8 7-8 7v-5h-6Z', 'B', 'I', 2.2)
+        rahmen = p('M12 26q0-3 3-3h5m-8 8v-2M12 42v2q0 3 3 3h5', 'none', 'I', 2.0)
+        haken = c(47, 44, 8, 'B') + line('M43 44l3 3 6-6', 'H', 2.6)
+        return stabel + ziel + pfeil + rahmen + haken
+    if k == 'als-bild-einfuegen':
+        # Seite, auf der ein Bild-Rahmen mit Bergsilhouette und Sonne liegt; darunter ein
+        # zweites, kleineres Bild als Beleg für „als Bild".
+        seite = doc_page(12, 8, 35, 46, 10, 4, 'L')
+        bild = r(17, 16, 25, 20, 3, 'M') + c(35, 23, 3, 'A', 'I', 1.6) + p('M19 34l8-10 5 6 3-3 4 5Z', 'B', 'I', 1.7)
+        streifen = line('M21 42h18M21 48h12', 'D', 2.0)
+        return seite + bild + streifen + line('M19 18h6', 'H', 1.7)
+    if k == 'als-hintergrund-vorlage':
+        # Seite mit gezeichnetem Inhalt vorn, dahinter ein Vorlagenblatt mit Bildmotiv:
+        # Die Vorlage wird für den Seitenhintergrund übernommen.
+        vorlage = r(12, 10, 40, 44, 4, 'M') + p('M15 44l11-15 7 9 5-5 8 11Z', 'L', 'I', 2.0)
+        vorlage += c(42, 20, 3.4, 'A', 'I', 1.6)
+        seite = r(19, 20, 33, 36, 4, 'L') + line('M25 30h18m-18 6h18m-18 6h11', 'D', 2.0)
+        return vorlage + seite + line('M24 24h9', 'H', 1.8)
+    if k == 'ki-assistent':
+        # Runder Assistent mit freundlichem Gesicht und Funkeln: die KI als Gegenüber.
+        gesicht = c(30, 32, 20, 'B') + c(30, 32, 13.5, 'L', 'I', 2.0)
+        augen = c(24, 30, 2.4, 'I', 'none') + c(36, 30, 2.4, 'I', 'none')
+        mund = line('M24 38q6 6 12 0', 'I', 2.2)
+        funke = p('M52 10q1.5 6 7 7.5-5.5 1.5-7 7.5-1.5-6-7-7.5Q50.5 16 52 10Z', 'A', 'I', 1.8)
+        antenne = line('M30 12V7', 'I', 2.4) + c(30, 5.5, 2.6, 'A', 'I', 1.6)
+        return gesicht + antenne + augen + mund + funke + line('M17 24q2-5 7-6', 'H', 1.7)
     raise KeyError(k)
 
 # ── Gruppentabellen: (Gruppe, [(slug, Anzeigename, Palette, Stern-Code)]) ───
@@ -1067,6 +1114,24 @@ BETA_GROUPS = [
                       ('mond','Mond & Stern','fern','2'),('dokument','Dokument','fern','2'),
                       ('palette','Palette','fern','2'),('smiley','Smiley','fern','2'),
                       ('zirkel','Zirkel','fern','2'),('globus','Globus','fern','2')]),
+ ('Dokumente & KI', [('dokument-importieren','In diesem Dokument importieren','fern','1'),
+                     ('in-anderem-dokument-importieren','In anderem Dokument importieren','fern','1'),
+                     ('als-bild-einfuegen','Als Bild auf die Seite','fern','1'),
+                     ('als-hintergrund-vorlage','Als Vorlage für Seitenhintergrund','fern','1'),
+                     ('ki-assistent','KI Assistent','fern','1')]),
+ ('Special · Glas', [('agent--glas','Agent · direkte KI','glas','G'),
+                      ('anhang--glas','Anhang','glas','G'),
+                      ('nutzungslimit--glas','Nutzungslimit','glas','G'),
+                      ('absenden--glas','Absenden','glas','G'),
+                      ('kopieren--glas','Kopieren','glas','G'),
+                      ('haken--glas','Haken','glas','G'),
+                      ('menue--glas','Menü · alle Chats öffnen','glas','G'),
+                      ('pfeil-nach-unten--glas','Pfeil nach unten','glas','G'),
+                      ('ki-assistent--glas','KI Assistent','glas','G'),
+                      ('einstellungen--glas','Einstellungen','glas','G'),
+                      ('api-key--glas','API Key','glas','G'),
+                      ('zurueck--glas','Zurück','glas','G'),
+                      ('nach-unten--glas','Nach unten','glas','G')]),
 ]
 # *123 behält das ursprüngliche Grün; *3 nutzt eine eigenständige Farbpalette.
 NAVIGATION_FARBPALETTEN = {'seitenleiste': 'cobalt', 'suche': 'honey', 'weltkugel': 'cobalt',
@@ -1083,11 +1148,64 @@ AREAS = {
 HEADER = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'
 def paint(raw): return '<g stroke-linecap="round" stroke-linejoin="round">'+raw+'</g>'
 
+GLAS_QUELLEN = ROOT / 'Beta' / 'Glas-Quellen'
+GLAS_FEHLEND: list[str] = []
+
+def glas_quelle(k):
+    """Quellbild eines *G-Motivs laden (Dateiname = Slug vor dem ersten ‚--‘).
+
+    Fehlt die Quelle, wird das Motiv mit einer sichtbaren Lücke übersprungen und
+    der Lauf am Ende mit Hinweis beendet (die übrigen Bilder bleiben exportiert).
+    """
+    slug = k.split('--')[0]
+    pfad = GLAS_QUELLEN / f'{slug}.png'
+    if not pfad.exists():
+        GLAS_FEHLEND.append(slug)
+        return None
+    return Image.open(pfad).convert('RGBA')
+
+def build_glas(area, tag, k, label, v):
+    """Special *G: freigestelltes KI-Bild aus `Beta/Glas-Quellen/` exportieren.
+
+    Das 256-px-PNG ist die Quelle mit echter Transparenz; daraus entstehen alle
+    Größen. Das SVG ist eine Hülle mit eingebettetem PNG, damit die Vorschau
+    denselben Daten-URI-Weg nutzen kann wie alle anderen Motive.
+    """
+    root = ROOT / area
+    key = f'{tag.lower()}-{k}-{v}'
+    quelle = glas_quelle(k)
+    if quelle is None:
+        return ''
+    for size in GROESSEN:
+        d = root/'PNG'/str(size)/tag; d.mkdir(parents=True, exist_ok=True)
+        bild = quelle if size == 256 else quelle.resize((size, size), Image.Resampling.LANCZOS)
+        bild.save(d/(key+'.png'))
+    png = (root/'PNG'/'256'/tag/(key+'.png')).read_bytes()
+    svg = (HEADER.replace('width="64" height="64"', 'width="256" height="256"')
+           + f'<title>{html.escape(label)} · Glas</title>'
+           + '<image width="64" height="64" href="data:image/png;base64,'
+           + base64.b64encode(png).decode() + '"/></svg>')
+    (root/'SVG'/tag).mkdir(parents=True, exist_ok=True)
+    (root/'SVG'/tag/(key+'.svg')).write_text(svg)
+    asset = root/AREAS[area]['cat']/(key+'.imageset'); asset.mkdir(parents=True, exist_ok=True)
+    entries = []
+    for n in (1, 2, 3):
+        fname = f'{key}@{n}x.png'
+        (asset/fname).write_bytes((root/'PNG'/str(32*n)/tag/(key+'.png')).read_bytes())
+        entries.append(dict(idiom='universal', filename=fname, scale=f'{n}x'))
+    info = dict(version=1, author='xcode')
+    (asset/'Contents.json').write_text(json.dumps(dict(images=entries, info=info,
+        properties={'template-rendering-intent': 'original'}), indent=2))
+    (root/AREAS[area]['cat']/'Contents.json').write_text(json.dumps(dict(info=info)))
+    return 'data:image/png;base64,' + base64.b64encode(png).decode()
+
 def build(area, tag, glyph, k, label, palette, v):
     """Ein Export: schreibt SVG + PNG(32/64/96/256) + Asset, liefert Daten-URI."""
     global colors
     root = ROOT / area
     key = f'{tag.lower()}-{k}-{v}'
+    if v == 'glas':
+        return build_glas(area, tag, k, label, v)
     ism = v in ('schwarz', 'weiss')
     farbpalette = NAVIGATION_FARBPALETTEN.get(k, palette) if tag == 'G30' and area == 'Normal' and v == 'farbe' else palette
     colors = MONO.copy() if ism else dict(zip(KEYS, PAL[farbpalette]))
@@ -1198,6 +1316,8 @@ def main(which='beide'):
                     print(f'  Hinweis: {k} soll *1 (grün) sein, Palette ist aber {palette!r}')
                 if 'rot' in vs and palette != 'rot':
                     print(f'  Hinweis: {k} nutzt *S, Palette ist aber {palette!r}')
+                if 'glas' in vs and palette != 'glas':
+                    print(f'  Hinweis: {k} nutzt *G, Palette ist aber {palette!r}')
                 icons = {}
                 for v in vs:
                     # G17 behält seine Geometrien; ab G18 die freigegebenen Beta-Geometrien.
@@ -1205,6 +1325,8 @@ def main(which='beide'):
                            else bicon if area == 'Normal' and i >= 18 else glyph)
                     icons[v] = build(area, t, mot, k, label, palette, v)
                     keys.add(f'{t.lower()}-{k}-{v}'); n_exp += 1
+                if not icons:
+                    continue  # Glas-Quelle fehlt (siehe Hinweis am Ende)
                 out.append(dict(label=label, id=k, palette=palette, code=code, variants=vs, icons=icons))
             data.append(dict(name=name, items=out)); rows.append((t, data[-1]))
         (ROOT/area).mkdir(parents=True, exist_ok=True)
@@ -1212,6 +1334,9 @@ def main(which='beide'):
         vorschau(area, data, sum(len(g['items']) for g in data), n_exp)
         index(area, rows, sum(len(g['items']) for g in data), n_exp)
         print(f'{area}: {sum(len(g["items"]) for g in data)} Motive, {n_exp} Exporte')
+    if GLAS_FEHLEND:
+        print('Hinweis: Glas-Quellen fehlen für: ' + ', '.join(sorted(set(GLAS_FEHLEND)))
+              + ' — Vorlage nach glas-raw/ legen und tools/glas_verarbeitung.py ausführen.')
 
 if __name__ == '__main__':
     main(sys.argv[1].lower() if len(sys.argv) > 1 else 'beide')
