@@ -3,7 +3,7 @@
 > **Freigegeben.** Alle abgenommenen Motive. Neues kommt zuerst nach `Beta/`.
 > Regeln: [`AGENTS.md`](../AGENTS.md) · Stil: [`STILGUIDE.md`](../STILGUIDE.md)
 
-147 Motive · 287 Exporte · Gruppen G01–G38
+197 Motive · 372 Exporte · Gruppen G01–G45
 
 ## G01 · Werkzeugleiste
 
@@ -307,8 +307,8 @@
 | # | Slug | Anzeigename | Palette | Code | Exporte |
 |---|---|---|---|---|---|
 | 1 | `bewegen-in` | Bewegen in … | fern | `*1` | `gruen` |
-| 2 | `seite-oberhalb-einfuegen` | Seite oberhalb einfügen | fern | `*1` | `gruen` |
-| 3 | `seite-unterhalb-einfuegen` | Seite unterhalb einfügen | fern | `*1` | `gruen` |
+| 2 | `seite-oberhalb-einfuegen` | Seite oberhalb einfügen | fern | `*13` | `farbe` `gruen` |
+| 3 | `seite-unterhalb-einfuegen` | Seite unterhalb einfügen | fern | `*13` | `farbe` `gruen` |
 | 4 | `seite-zur-gliederung-hinzufuegen` | Seite zur Gliederung hinzufügen | fern | `*1` | `gruen` |
 | 5 | `exportieren` | Exportieren | fern | `*1` | `gruen` |
 | 6 | `in-neuem-fenster-oeffnen` | In neuem Fenster öffnen | fern | `*1` | `gruen` |
@@ -341,5 +341,90 @@
 |---|---|---|---|---|---|
 | 1 | `stundenplan` | Stundenplan | cobalt | `*23` | `farbe` `schwarz` `weiss` |
 | 2 | `chat` | Chat | iris | `*23` | `farbe` `schwarz` `weiss` |
+
+## G39 · Ansicht & Fenster
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `split-screen` | Split Screen | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 2 | `in-neuem-fenster-oeffnen` | In neuem Fenster öffnen | fern | `*1` | `gruen` |
+
+## G40 · Dateien & Favoriten
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `ordner-gruen` | Ordner · grün | fern | `*1` | `gruen` |
+| 2 | `ordner-inhalte-entnehmen` | Inhalte aus Ordner herausnehmen | fern | `*1` | `gruen` |
+| 3 | `lesezeichen-favorit-offen` | Favoritenstern · offen | fern | `*2` | `schwarz` `weiss` |
+| 4 | `lesezeichen-favorit-gelb` | Favoritenstern · Gelb | honey | `*3` | `farbe` |
+
+## G41 · Verschieben & Notizen
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `verschieben-links` | Verschieben nach links | fern | `*1` | `gruen` |
+| 2 | `verschieben-rechts` | Verschieben nach rechts | fern | `*1` | `gruen` |
+| 3 | `notizbuch-gruen` | Notizbuch · grün | fern | `*1` | `gruen` |
+
+## G42 · Weitere Aktionen
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `bewegen-anderes-buch` | Seite in anderes Buch bewegen | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 2 | `auswaehlen` | Auswählen | fern | `*12` | `gruen` `schwarz` `weiss` |
+| 3 | `lupe-suche` | Lupe · Suche | fern | `*12` | `gruen` `schwarz` `weiss` |
+
+## G43 · Wissen & Alltag
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `apfel` | Apfel | fern | `*2` | `schwarz` `weiss` |
+| 2 | `atom` | Atom | fern | `*2` | `schwarz` `weiss` |
+| 3 | `buch-offen` | Offenes Buch | fern | `*2` | `schwarz` `weiss` |
+| 4 | `aktentasche` | Aktentasche | fern | `*2` | `schwarz` `weiss` |
+| 5 | `taschenrechner` | Taschenrechner | fern | `*2` | `schwarz` `weiss` |
+| 6 | `balkendiagramm` | Balkendiagramm | fern | `*2` | `schwarz` `weiss` |
+| 7 | `code` | Code | fern | `*2` | `schwarz` `weiss` |
+| 8 | `zahnrad` | Zahnrad | fern | `*2` | `schwarz` `weiss` |
+| 9 | `gebaeude` | Gebäude | fern | `*2` | `schwarz` `weiss` |
+| 10 | `banknote` | Geldschein | fern | `*2` | `schwarz` `weiss` |
+| 11 | `reagenzglas` | Reagenzglas | fern | `*2` | `schwarz` `weiss` |
+| 12 | `doktorhut` | Doktorhut | fern | `*2` | `schwarz` `weiss` |
+| 13 | `waage` | Waage | fern | `*2` | `schwarz` `weiss` |
+| 14 | `noten` | Musiknoten | fern | `*2` | `schwarz` `weiss` |
+| 15 | `mond` | Mond & Stern | fern | `*2` | `schwarz` `weiss` |
+| 16 | `dokument` | Dokument | fern | `*2` | `schwarz` `weiss` |
+| 17 | `palette` | Palette | fern | `*2` | `schwarz` `weiss` |
+| 18 | `smiley` | Smiley | fern | `*2` | `schwarz` `weiss` |
+| 19 | `zirkel` | Zirkel | fern | `*2` | `schwarz` `weiss` |
+| 20 | `globus` | Globus | fern | `*2` | `schwarz` `weiss` |
+
+## G44 · Dokumente & KI
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `dokument-importieren` | In diesem Dokument importieren | fern | `*13` | `farbe` `gruen` |
+| 2 | `in-anderem-dokument-importieren` | In anderem Dokument importieren | fern | `*13` | `farbe` `gruen` |
+| 3 | `als-bild-einfuegen` | Als Bild auf die Seite | fern | `*13` | `farbe` `gruen` |
+| 4 | `als-hintergrund-vorlage` | Als Vorlage für Seitenhintergrund | fern | `*1` | `gruen` |
+| 5 | `ki-assistent` | KI Assistent | fern | `*13` | `farbe` `gruen` |
+
+## G45 · Special · Glas
+
+| # | Slug | Anzeigename | Palette | Code | Exporte |
+|---|---|---|---|---|---|
+| 1 | `agent--glas` | Agent · direkte KI | glas | `*G` | `glas` |
+| 2 | `anhang--glas` | Anhang | glas | `*G` | `glas` |
+| 3 | `nutzungslimit--glas` | Nutzungslimit | glas | `*G` | `glas` |
+| 4 | `absenden--glas` | Absenden | glas | `*G` | `glas` |
+| 5 | `kopieren--glas` | Kopieren | glas | `*G` | `glas` |
+| 6 | `haken--glas` | Haken | glas | `*G` | `glas` |
+| 7 | `menue--glas` | Menü · alle Chats öffnen | glas | `*G` | `glas` |
+| 8 | `pfeil-nach-unten--glas` | Pfeil nach unten | glas | `*G` | `glas` |
+| 9 | `ki-assistent--glas` | KI Assistent | glas | `*G` | `glas` |
+| 10 | `einstellungen--glas` | Einstellungen | glas | `*G` | `glas` |
+| 11 | `api-key--glas` | API Key | glas | `*G` | `glas` |
+| 12 | `zurueck--glas` | Zurück | glas | `*G` | `glas` |
+| 13 | `nach-unten--glas` | Nach unten | glas | `*G` | `glas` |
 
 Dateien je Export: `SVG/GXX/Gxx-slug-variante.svg`, `PNG/{32,64,96,256}/GXX/….png` und ein Imageset in `Blattwerk.xcassets/`.

@@ -2,7 +2,7 @@
 
 **Auftrag an den nächsten Agenten:** Erweitere diese iPad-Notizwerkzeuge durch geskriptete Vektorgeometrie, nicht durch generative Bilder, Emoji, Icon-Fonts oder nachgezeichnete Screenshots. Alle Icons sind freigestellte Piktogramme. Sie sind keine quadratischen App-Logos mit Hintergrundplatte. Die quadratische Fläche ist nur das Koordinatensystem.
 
-**Zwei Bereiche:** `Normal/` führt die freigegebenen Motive (Gruppen G01–G34), `Beta/` alles Neue
+**Zwei Bereiche:** `Normal/` führt die freigegebenen Motive (Gruppen G01–G45), `Beta/` alles Neue
 (Gruppen B01–…). Neue Motive werden **immer** in `Beta/` angelegt und nur auf ausdrückliche
 Anweisung des Owners nach `Normal/` übernommen. Welche Varianten ein Motiv bekommt, sagt sein
 **Stern-Code**: `*1` grün in mehreren Grüntönen, `*2` schwarz + weiß, `*3` farbenfroh, `*S`
@@ -37,19 +37,19 @@ Sonderfarbe (rot), Kombinationen wie `*12`. Regeln, Codes und Freigabe-Ablauf st
 
 ### Special: Glas (`*G`) — freigegebene Ausnahme
 
-Auf ausdrückliche Owner-Anweisung ist die Gruppe **B07 · Special · Glas** die einzige Ausnahme
-von der Vektorregel: Die Motive sind KI-Bilder im Glas-Cyberpunk-Stil (dunkle Rauchglasplatte,
-Neonkante von Cyan nach Magenta, leuchtendes Glas-Symbol). Sie werden über einen Green-Screen
-freigestellt und mit **echter Transparenz** ausgeliefert — keine eingebackene Platte, kein
+Auf ausdrückliche Owner-Anweisung wurden die früheren **B07 · Special · Glas**-Motive als
+Gruppe **G45** nach Normal übernommen. Sie sind die Ausnahme von der Vektorregel: KI-Bilder im
+Glas-Cyberpunk-Stil (dunkle Rauchglasplatte, Neonkante von Cyan nach Magenta, leuchtendes
+Glas-Symbol), freigestellt und mit **echter Transparenz** — keine eingebackene Platte, kein
 Schachbrett, PNG mit Alphakanal in 32/64/96/256 px plus Imageset.
 
-- Erzeugung: `tools/glas_verarbeitung.py` (Vorlagen in `glas-raw/`, nicht versioniert)
-  schreibt normierte 256-px-Quellen nach `Beta/Glas-Quellen/`; `generate.py` exportiert daraus
-  die Variante `glas` (`*G`).
+- Erzeugung: `tools/glas_verarbeitung.py` schreibt normierte 256-px-Quellen nach
+  `Beta/Glas-Quellen/`; `generate.py` exportiert daraus die G45-Variante `glas` (`*G`).
+  Drei noch fehlende Vorlagen (Haken, Menü und Pfeil nach unten) werden übersprungen.
 - Motivanteil 216/256 px (≈ 54/64 Einheiten), damit die Kachel neben den Vektor-Icons sitzt.
 - Kontrast: Die Platte ist dunkel und funktioniert auf hellem wie dunklem Grund; in der
   Vorschau liegt sie auf einem dunklen Feld (`.well .glas`).
-- Diese Ausnahme gilt **nur** für B07. Alle anderen Bereiche bleiben bei den Regeln oben
+- Diese Ausnahme gilt ausschließlich für die übernommenen Glas-Motive in G45. Alle anderen Bereiche bleiben bei den Regeln oben
   (keine Platte, keine Verläufe, kein Glow).
 
 Die Palette `pin` ist für die ausdrücklich rot gewünschte Stecknadel (`*23`) vorgesehen; sie ist eine reguläre Farbvariante und nicht die destruktive Sondervariante `*S`.
@@ -77,12 +77,10 @@ Die Palette `pin` ist für die ausdrücklich rot gewünschte Stecknadel (`*23`) 
 | G31 | Umwandeln | \*12 | gruen, schwarz, weiss |
 | G32 | Pfeile & Bedienelemente, jetzt mit Plus und Fenster-Greifer | \*2 | schwarz, weiss |
 | G33 | Lesezeichen: Band, zwei Konturvarianten und Löschen | \*1, \*2 bzw. \*S | gruen, schwarz, weiss bzw. rot |
-| G34 | Übernommene Beta-Motive: Seiten verschieben/einfügen, Gliederung, Export und Fenster | \*1 | gruen |
-| Ehemals B01–B03 | Seiten verschieben/einfügen, Gliederung/Export und Fenster (übernommen nach G34) | — | — |
-| B01–B04 | Notizen/Organisation, Dateien, Werkzeuge/Übersicht und Stundenplan/Kommunikation | \*12 oder \*23 | gruen + schwarz + weiss bzw. farbe + schwarz + weiss |
-| B05 | Wissen & Alltag | \*2 | schwarz, weiss |
-| B06 | Dokumente & KI: Import in dieses/anderes Dokument, als Bild, als Vorlage, KI-Assistent | \*1 | gruen |
-| B07 | Special · Glas: Agent, Anhang, Nutzungslimit, Absenden, Kopieren, Haken, Menü, Pfeile, KI-Assistent, Einstellungen, API Key, Zurück, Nach unten | \*G | glas |
+| G34 | Übernommene Beta-Motive: Seiten verschieben/einfügen, Gliederung, Export und Fenster | \*1 bzw. \*13 für Oberhalb/Unterhalb | gruen und ergänzend farbe |
+| G39–G45 | Übernommene Beta-Gruppen B01–B07: Ansicht/Fenster, Dateien, Aktionen, Wissen & Alltag, Dokumente & KI, Special · Glas | bestehende Codes; Dokumente/KI \*13 | laut Stern-Code |
+| Ehemals B07 / jetzt G45 | Special · Glas: Agent, Anhang, Nutzungslimit, Absenden, Kopieren, Haken, Menü, Pfeile, KI-Assistent, Einstellungen, API Key, Zurück, Nach unten | \*G | glas |
+| B01–B03 | Neue Beta-Icons: Wiederherstellen, neue Seite/Ende einfügen, YouTube, Web Mini Browser, Inhalt anzeigen | \*1, \*3 oder \*13 | gruen bzw. farbe |
 
 Bei G30 wird für die farbige Variante eine eigene Serienpalette aus
 `NAVIGATION_FARBPALETTEN` verwendet; Grün bleibt `fern`. Das gefüllte Lesezeichen (G33)

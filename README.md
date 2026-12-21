@@ -1,21 +1,22 @@
 # BlattwerkIcons
 
 Icon-Atlas für die iPad-Notizapp **Blattwerk**: freigestellte Vektor-Piktogramme,
-skriptbasiert erzeugt (kein generatives Bildmaterial), in zwei Bereichen organisiert.
+skriptbasiert erzeugt (kein generatives Bildmaterial), organisiert in freigegebene und neue Motive.
 
 | Ordner | Inhalt |
 |---|---|
-| [`Normal/`](Normal/) | freigegebene Motive, Gruppen G01–G34 — der Stand für die App |
-| [`Beta/`](Beta/) | neue Motive in Arbeit, Gruppen B01–… — **nicht freigegeben** |
+| [`Neue-Icons.html`](Neue-Icons.html) | kompakte, filterbare Schnellübersicht der zuletzt neuen/übernommenen Motive |
+| [`Normal/`](Normal/) | freigegebene Motive, Gruppen G01–G45 — Stand für die App |
+| [`Beta/`](Beta/) | neue Motive in Arbeit, Gruppen B01–B03 — **nicht freigegeben** |
 | [`STILGUIDE.md`](STILGUIDE.md) | visuelle Grammatik: Raster, Konturen, Paletten, Abnahme |
 | [`AGENTS.md`](AGENTS.md) | Arbeitsregeln: Stern-Codes (`*1 *2 *3 *S`), Beta-Policy, Freigabe-Ablauf |
 
 ## Kurzüberblick
 
-- **Stern-Codes** steuern die Varianten eines Motivs: `*1` grün (mehrere Grüntöne),
-  `*2` schwarz + weiß, `*3` farbenfroh, `*S` Sonderfarbe (rot). Kombinationen wie `*12`.
-- **Beta bleibt Beta:** Neues landet in `Beta/`; Übernahme nach `Normal/` nur auf
-  ausdrückliche Anweisung (siehe `AGENTS.md`).
+- **Stern-Codes** steuern die Varianten eines Motivs: `*1` grün, `*2` schwarz + weiß,
+  `*3` farbenfroh, `*S` Sonderfarbe (rot). Kombinationen wie `*13` exportieren beide genannten Stile.
+- **Beta bleibt Beta:** Neues landet in `Beta/`; Übernahme nach `Normal/` nur auf ausdrückliche
+  Anweisung (siehe `AGENTS.md`).
 - Alles wird aus [`generate.py`](generate.py) erzeugt:
 
   ```bash
@@ -26,51 +27,21 @@ skriptbasiert erzeugt (kein generatives Bildmaterial), in zwei Bereichen organis
 
   Ergebnis je Bereich: `SVG/`, `PNG/{32,64,96,256}/`, Xcode-Katalog, `Vorschau.html`, `INDEX.md`.
 
-## Vorschau
+## Vorschau und Tests
 
-`Normal/Vorschau.html` und `Beta/Vorschau.html` sind offline-fähige Atlanten
-(Icon-Daten als Daten-URIs eingebettet) mit Filter nach Variante.
+`Normal/Vorschau.html` und `Beta/Vorschau.html` sind offline-fähige Atlanten mit Filter nach Variante.
+Nach dem Erzeugen prüft `python -m unittest discover -s tests` Stern-Codes, Transfers, Geometrie,
+Transparenz und Monochrom-Masken.
 
-## Tests
+## Letzte Übernahme und neue Beta-Arbeiten
 
-Nach dem Erzeugen überprüft `python -m unittest discover -s tests` die Stern-Codes,
-Beta-Exporte, Transparenz und Monochrom-Masken. Sechs zuvor freigegebene Beta-Motive liegen in
-`Normal/G17`; die 19 zuletzt übernommenen Beta-Motive in `Normal/G18`. Bestehende Duplikate wie
-„Duplizieren“ und „Bild zuschneiden“ bleiben erhalten.
+Auf Owner-Anweisung wurden alle damaligen Beta-Gruppen B01–B07 nach Normal/G39–G45 übernommen.
+Das umfasst Ansicht/Fenster, Dateien/Favoriten, Verschieben/Notizen, weitere Aktionen, Wissen & Alltag,
+Dokumente & KI sowie die vorhandenen Special-Glas-Motive. Die drei Glas-Vorlagen, die noch fehlen
+(Haken, Menü und Pfeil nach unten), bleiben ohne Export, bis ihre Quelle vorhanden ist.
+Für Import in dieses/anderes Dokument, Als Bild einfügen und KI-Assistent gibt es nun zusätzlich
+`*3` neben den bisherigen grünen Varianten; die *3-Farben nutzen jeweils eine passende Serienpalette.
+Die Seitenaktionen „oberhalb“ und „unterhalb einfügen“ haben ebenfalls *3 zusätzlich zu *1.
 
-Die bisherigen Beta-Motive liegen jetzt in `Normal/G30` (Navigation & Teilen),
-`Normal/G31` (Umwandeln) und `Normal/G32` (Bedienelemente). Ihre bisherigen
-Varianten und Geometrien bleiben erhalten; die Dateipräfixe ändern sich.
-Auf ausdrückliche Anweisung wurden zuletzt die Lesezeichen nach `Normal/G33`
-übernommen (freistehendes Band `*1`, Rand und 25 % transparent gefüllt `*2`,
-durchgestrichenes rotes Lesezeichen `*S`); Plus und Fenster-Greifer (`*2`)
-sind in `Normal/G32` gewandert.
-
-Die sechs vorherigen Beta-Motive aus `B01`–`B03` wurden auf ausdrückliche Anweisung
-nach `Normal/G34` übernommen: Bewegen in …, Seite oberhalb/unterhalb einfügen,
-Seite zur Gliederung hinzufügen, Exportieren und In neuem Fenster öffnen.
-
-Aktuelle Beta-Arbeiten sind in `B01`–`B04` vorbereitet: Notizbuch, Ordner,
-Quicknote, Import, Plus Icon, Whiteboard, Filter, Stundenplan und Chat. Notizbuch,
-Ordner, Quicknote, Import, Whiteboard, Stundenplan und Chat nutzen `*23`
-(farbe + schwarz + weiss); Plus Icon und Filter nutzen `*12`
-(gruen + schwarz + weiss). Alle Icons bleiben bis zur Freigabe in `Beta/`.
-
-Neu in `Beta/B06 · Dokumente & KI` (alle `*1`, Palette fern): Import in dieses Dokument,
-Import in ein anderes Dokument (mit Auswahlrahmen), Als Bild auf die Seite, Als Vorlage für
-den Seitenhintergrund und KI-Assistent.
-
-Neu in `Beta/B07 · Special · Glas` (Stern-Code `*G`, Variante `glas`): 13 freigestellte
-KI-Bilder im Glas-Cyberpunk-Stil — Agent, Anhang, Nutzungslimit, Absenden, Kopieren, Haken,
-Menü, Pfeil nach unten, KI-Assistent, Einstellungen, API Key, Zurück und Nach unten. Das ist
-die einzige, ausdrücklich freigegebene Ausnahme von der Vektorregel (siehe `STILGUIDE.md`
-„Special: Glas“). Die Vorlagen liegen nicht im Repo (`glas-raw/` ist ignoriert); die
-freigestellten 256-px-Quellen unter `Beta/Glas-Quellen/` erzeugt
-`python tools/glas_verarbeitung.py`.
-
-Neu in `Beta/B05 · Wissen & Alltag`: 20 von Grund auf gezeichnete Kontur-Icons aus der
-Referenz (Apfel, Atom, offenes Buch, Aktentasche, Taschenrechner, Balkendiagramm, Code,
-Zahnrad, Gebäude, Geldschein, Reagenzglas, Doktorhut, Waage, Musiknoten, Mond & Stern,
-Dokument, Palette, Smiley, Zirkel und Globus). Alle haben `*2` (je eine schwarze und weiße
-Monoversion). Das rot gezeichnete, blau umrandete Schrägstrich-Symbol aus der Vorlage wurde
-wie gewünscht ausgelassen.
+Neu in Beta sind Wiederherstellen (`*1`), Als neue Seite einfügen (`*3`), Beim Ende des Dokuments
+einfügen (`*3`), YouTube (`*3`), Web Mini Browser (`*3`) und Inhalt anzeigen (`*13`, also *1 + *3).
