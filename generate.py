@@ -1022,6 +1022,49 @@ def bicon(k):
         funke = p('M52 10q1.5 6 7 7.5-5.5 1.5-7 7.5-1.5-6-7-7.5Q50.5 16 52 10Z', 'A', 'I', 1.8)
         antenne = line('M30 12V7', 'I', 2.4) + c(30, 5.5, 2.6, 'A', 'I', 1.6)
         return gesicht + antenne + augen + mund + funke + line('M17 24q2-5 7-6', 'H', 1.7)
+    if k == 'wiederherstellen':
+        # Gelöschtes Blatt wird sichtbar aus einem geöffneten Papierkorb zurückgeholt.
+        blatt = doc_page(19, 5, 26, 38, 7, 3, 'L') + line('M24 15h11m-11 5h9', 'D', 1.8)
+        korb = (p('M13 28H51L47 54q-.5 4-4 4H21q-4 0-4-4Z', 'B', 'I', 2.8)
+                + line('M11 28h42', 'I', 3.2)
+                + line('M25 21h14m-11-4h8', 'I', 2.5)
+                + line('M25 35v14m7-14v14m7-14v14', 'D', 1.8))
+        return blatt + korb
+    if k == 'als-neue-seite-einfuegen':
+        # Importiertes Blatt wird als eigenständige Seite hinter ein Seitenpaar gesetzt.
+        hinten = doc_page(7, 14, 27, 37, 8, 3, 'M')
+        vorn = doc_page(20, 8, 35, 48, 10, 4, 'L') + line('M27 24h17m-17 7h19m-19 7h13', 'D', 1.9)
+        badge = c(47, 48, 9, 'A') + line('M42 48h10m-5-5v10', 'H', 2.6)
+        return hinten + vorn + badge
+    if k == 'seite-am-dokumentende-einfuegen':
+        # Zwei Seiten untereinander; dieselbe Einfügenaht/Plus-Sprache wie „oberhalb/unterhalb“.
+        seam = 'stroke-dasharray="4 4"'
+        obere_seite = doc_page(18, 3, 28, 18, 5, 2, 'B') + line('M22 9h12m-12 4h16', 'H', 1.5)
+        untere_seite = doc_page(18, 25, 28, 18, 5, 2, 'L') + line('M22 31h13m-13 4h16', 'D', 1.5)
+        naht = p('M7 52h13M44 52h13', 'none', 'M', 2.2, seam)
+        badge = c(32, 52, 8.5, 'B') + line('M27 52h10m-5-5v10', 'H', 2.8)
+        return obere_seite + untere_seite + naht + badge
+    if k == 'youtube':
+        # Eigenständige Video-Plakette mit abgerundeter Form und deutlich lesbarem Play-Zeichen.
+        rahmen = r(7, 15, 50, 34, 9, 'B')
+        display = p('M28 23 42 32 28 41Z', 'L', 'I', 1.8)
+        return rahmen + display + line('M14 20h7', 'H', 1.5)
+    if k == 'web-mini-browser':
+        # Kompaktes Mini-Fenster mit Browser-Chrome und kleiner Weltkugel als Web-Signal.
+        fenster = r(7, 10, 50, 44, 5, 'L') + p('M7 20q0-10 10-10h30q10 0 10 10v4H7Z', 'B')
+        punkte = c(14, 17, 1.3, 'A', 'I', 1.1) + c(19, 17, 1.3, 'L', 'I', 1.1)
+        kugel = c(32, 39, 11, 'B', 'I', 2) + p('M32 28c-6 5-6 17 0 22m0-22c6 5 6 17 0 22', 'none', 'L', 1.6)
+        return fenster + punkte + kugel + line('M22 39h20m-10-11v22', 'I', 1.5)
+    if k == 'inhalt-anzeigen':
+        # Inhaltsvorschau als gestaltete Seite mit Bildfeld und kompakten Textzeilen,
+        # bewusst ohne Augenmotiv (damit keine Nähe zum Nur-Lesemodus entsteht).
+        seite = doc_page(10, 5, 44, 54, 10, 4, 'L')
+        titel = line('M17 17h24', 'B', 2.7) + line('M17 21h16', 'D', 1.7)
+        bild = (r(17, 27, 13, 12, 2, 'A', 'I', 1.8)
+                + p('M18.5 37 22.5 32l2.5 2.5 2-2 3 4.5Z', 'L', 'I', 1.1))
+        text = line('M34 29h13m-13 5h11m-30 11h30m-30 5h25', 'D', 1.9)
+        marker = c(19, 55, 1.5, 'B', 'none') + c(25, 55, 1.5, 'A', 'none') + c(31, 55, 1.5, 'B', 'none')
+        return seite + titel + bild + text + marker
     raise KeyError(k)
 
 # ── Gruppentabellen: (Gruppe, [(slug, Anzeigename, Palette, Stern-Code)]) ───
@@ -1086,8 +1129,8 @@ GROUPS += [
                   ('lesezeichen-gefuellt','Lesezeichen · gefüllt (25 % transparent)','fern','2'),
                   ('lesezeichen-loeschen','Lesezeichen · löschen','rot','S')]),
  ('Seiten & Fenster', [('bewegen-in','Bewegen in …','fern','1'),
-                       ('seite-oberhalb-einfuegen','Seite oberhalb einfügen','fern','1'),
-                       ('seite-unterhalb-einfuegen','Seite unterhalb einfügen','fern','1'),
+                       ('seite-oberhalb-einfuegen','Seite oberhalb einfügen','fern','13'),
+                       ('seite-unterhalb-einfuegen','Seite unterhalb einfügen','fern','13'),
                        ('seite-zur-gliederung-hinzufuegen','Seite zur Gliederung hinzufügen','fern','1'),
                        ('exportieren','Exportieren','fern','1'),
                        ('in-neuem-fenster-oeffnen','In neuem Fenster öffnen','fern','1')]),
@@ -1099,7 +1142,8 @@ GROUPS += [
  ('Werkzeuge & Übersicht', [('plus-icon','Plus Icon','fern','12'),('whiteboard','Whiteboard','sea','23'),('filter','Filter','fern','12')]),
  ('Stundenplan & Kommunikation', [('stundenplan','Stundenplan','cobalt','23'),('chat','Chat','iris','23')]),
 ]
-BETA_GROUPS = [
+# Die bisherigen Beta-Motive wurden auf Owner-Anweisung vollständig nach Normal/G39–G45 übernommen.
+GROUPS += [
  ('Ansicht & Fenster', [('split-screen','Split Screen','fern','12'),('in-neuem-fenster-oeffnen','In neuem Fenster öffnen','fern','1')]),
  ('Dateien & Favoriten', [('ordner-gruen','Ordner · grün','fern','1'),('ordner-inhalte-entnehmen','Inhalte aus Ordner herausnehmen','fern','1'),('lesezeichen-favorit-offen','Favoritenstern · offen','fern','2'),('lesezeichen-favorit-gelb','Favoritenstern · Gelb','honey','3')]),
  ('Verschieben & Notizen', [('verschieben-links','Verschieben nach links','fern','1'),('verschieben-rechts','Verschieben nach rechts','fern','1'),('notizbuch-gruen','Notizbuch · grün','fern','1')]),
@@ -1114,11 +1158,11 @@ BETA_GROUPS = [
                       ('mond','Mond & Stern','fern','2'),('dokument','Dokument','fern','2'),
                       ('palette','Palette','fern','2'),('smiley','Smiley','fern','2'),
                       ('zirkel','Zirkel','fern','2'),('globus','Globus','fern','2')]),
- ('Dokumente & KI', [('dokument-importieren','In diesem Dokument importieren','fern','1'),
-                     ('in-anderem-dokument-importieren','In anderem Dokument importieren','fern','1'),
-                     ('als-bild-einfuegen','Als Bild auf die Seite','fern','1'),
+ ('Dokumente & KI', [('dokument-importieren','In diesem Dokument importieren','fern','13'),
+                     ('in-anderem-dokument-importieren','In anderem Dokument importieren','fern','13'),
+                     ('als-bild-einfuegen','Als Bild auf die Seite','fern','13'),
                      ('als-hintergrund-vorlage','Als Vorlage für Seitenhintergrund','fern','1'),
-                     ('ki-assistent','KI Assistent','fern','1')]),
+                     ('ki-assistent','KI Assistent','fern','13')]),
  ('Special · Glas', [('agent--glas','Agent · direkte KI','glas','G'),
                       ('anhang--glas','Anhang','glas','G'),
                       ('nutzungslimit--glas','Nutzungslimit','glas','G'),
@@ -1133,10 +1177,23 @@ BETA_GROUPS = [
                       ('zurueck--glas','Zurück','glas','G'),
                       ('nach-unten--glas','Nach unten','glas','G')]),
 ]
-# *123 behält das ursprüngliche Grün; *3 nutzt eine eigenständige Farbpalette.
-NAVIGATION_FARBPALETTEN = {'seitenleiste': 'cobalt', 'suche': 'honey', 'weltkugel': 'cobalt',
+# Neue Motive und zusätzliche farbige Varianten bleiben bis zur Abnahme in Beta/.
+BETA_GROUPS = [
+ ('Wiederherstellen', [('wiederherstellen','Wiederherstellen','fern','1')]),
+ ('Dokumente & Einfügen', [('als-neue-seite-einfuegen','Als neue Seite einfügen','cobalt','3'),
+                            ('seite-am-dokumentende-einfuegen','Beim Ende des Dokuments einfügen','honey','3')]),
+ ('Web & Inhalt', [('youtube','YouTube','coral','3'),
+                   ('web-mini-browser','Web Mini Browser','cobalt','3'),
+                   ('inhalt-anzeigen','Inhalt anzeigen','fern','13')]),
+]
+# *1 bleibt in fern; zusätzliche *3-Exporte erhalten je Motiv ihre eigene Serienpalette.
+MOTIV_FARBPALETTEN = {'seitenleiste': 'cobalt', 'suche': 'honey', 'weltkugel': 'cobalt',
                      'lesemodus': 'iris', 'seite-hinzufuegen': 'sea',
-                     'teilen': 'cobalt', 'mehr': 'iris'}
+                     'teilen': 'cobalt', 'mehr': 'iris',
+                     'dokument-importieren': 'cobalt', 'in-anderem-dokument-importieren': 'sea',
+                     'als-bild-einfuegen': 'coral', 'ki-assistent': 'iris',
+                     'seite-oberhalb-einfuegen': 'cobalt', 'seite-unterhalb-einfuegen': 'sea',
+                     'inhalt-anzeigen': 'cobalt'}
 
 AREAS = {
  'Normal': dict(tag='G', groups=GROUPS, glyph=icon, cat='Blattwerk.xcassets',
@@ -1207,7 +1264,7 @@ def build(area, tag, glyph, k, label, palette, v):
     if v == 'glas':
         return build_glas(area, tag, k, label, v)
     ism = v in ('schwarz', 'weiss')
-    farbpalette = NAVIGATION_FARBPALETTEN.get(k, palette) if tag == 'G30' and area == 'Normal' and v == 'farbe' else palette
+    farbpalette = MOTIV_FARBPALETTEN.get(k, palette) if v == 'farbe' else palette
     colors = MONO.copy() if ism else dict(zip(KEYS, PAL[farbpalette]))
     colors['F'] = 'black' if ism else colors['I']
     layers = paint(glyph(k))
@@ -1299,6 +1356,145 @@ def index(area, rows, n_motive, n_exporte):
              % (tag, tag, tag, cat))
     (ROOT/area/'INDEX.md').write_text(kopf)
 
+def quickview():
+    """Kompakter, eigenständiger Überblick über die zuletzt übernommenen/neuen Motive."""
+    targets = []
+    for i, (name, items) in enumerate(GROUPS, 1):
+        if i >= 39:
+            targets.extend(('Normal', i, name, item, 'uebernommen') for item in items)
+        elif i == 34:
+            for item in items:
+                if item[0] in {'seite-oberhalb-einfuegen', 'seite-unterhalb-einfuegen'}:
+                    targets.append(('Normal', i, name, item, 'variante'))
+    for i, (name, items) in enumerate(BETA_GROUPS, 1):
+        targets.extend(('Beta', i, name, item, 'beta') for item in items)
+
+    labels = {'farbe': 'Farbe', 'gruen': 'Grün', 'rot': 'Rot',
+              'schwarz': 'Schwarz', 'weiss': 'Weiß', 'glas': 'Glas'}
+    cards = []
+    for area, group_number, group_name, (slug, label, palette, code), category in targets:
+        tag = AREAS[area]['tag'] + f'{group_number:02}'
+        available = []
+        for variant in varianten(code):
+            key = f'{tag.lower()}-{slug}-{variant}'
+            path = ROOT / area / 'SVG' / tag / f'{key}.svg'
+            if path.exists():
+                uri = 'data:image/svg+xml;base64,' + base64.b64encode(path.read_bytes()).decode()
+                available.append((variant, uri, f'{area}/SVG/{tag}/{key}.svg'))
+        caption = {'beta': 'Neu in Beta', 'uebernommen': 'Nach Normal übernommen',
+                   'variante': 'Neue *3-Variante'}[category]
+        badge_class = {'beta': 'beta', 'uebernommen': 'normal', 'variante': 'variant'}[category]
+        search = html.escape(' '.join((label, slug, group_name, tag, code)), quote=True)
+        if available:
+            initial = next((x for x in available if x[0] == 'farbe'),
+                           next((x for x in available if x[0] == 'gruen'), available[0]))
+            variant_options = ''.join(
+                f'<option value="{variant}" data-src="{uri}" data-path="{html.escape(path, quote=True)}"'
+                f'{" selected" if variant == initial[0] else ""}>{labels[variant]}</option>'
+                for variant, uri, path in available)
+            image = (f'<div class="preview {initial[0]}"><img loading="lazy" src="{initial[1]}" '
+                     f'alt="{html.escape(label, quote=True)} · {labels[initial[0]]}"></div>')
+            chooser = f'<select aria-label="Variante für {html.escape(label, quote=True)}">{variant_options}</select>'
+            link = f'<a class="asset" href="{html.escape(initial[2], quote=True)}">SVG öffnen ↗</a>'
+        else:
+            image = '<div class="preview unavailable"><span>Quelle fehlt</span></div>'
+            chooser = '<span class="missing">Noch kein Export</span>'
+            link = '<span class="asset">Glas-Quelle nicht vorhanden</span>'
+        cards.append(
+            f'<article class="card" data-category="{category}" data-search="{search}">'
+            f'<div class="card-head"><span class="badge {badge_class}">{caption}</span>'
+            f'<span class="group">{tag} · {html.escape(group_name)}</span></div>'
+            f'{image}<div class="name">{html.escape(label)}</div>'
+            f'<div class="meta"><code>{html.escape(slug)}</code><b>*{html.escape(code)}</b></div>'
+            f'<div class="controls">{chooser}{link}</div></article>')
+
+    page = """<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neue Blattwerk-Icons · Schnellübersicht</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f4;--card:#fff;--ink:#173c34;--muted:#60716c;--line:#dce6e1;--green:#248469;--blue:#315d94;--amber:#9b6918}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:2;padding:16px max(18px,calc((100vw - 1500px)/2));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+h1{font-size:24px;margin:0 0 3px}header p{margin:0 0 12px;color:var(--muted)}.tools{display:flex;gap:9px;flex-wrap:wrap}.tools input,.tools select{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:9px 12px;font:inherit}.tools input{flex:1;min-width:220px}.count{margin-left:auto;align-self:center;color:var(--muted);font-size:13px}
+main{max-width:1540px;margin:18px auto;padding:0 18px 40px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:13px}.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;box-shadow:0 2px 8px #173c3409}.card[hidden]{display:none}.card-head{height:28px;display:flex;justify-content:space-between;gap:6px;align-items:center}.badge{font-size:10px;line-height:1;padding:5px 7px;border-radius:99px;font-weight:700;white-space:nowrap}.badge.beta{background:#e8f0ff;color:#315d94}.badge.normal{background:#e5f4ec;color:#1d735b}.badge.variant{background:#fff0d7;color:#82530c}.group{font-size:10px;color:var(--muted);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.preview{height:106px;border-radius:10px;margin:7px 0 8px;display:grid;place-items:center;background-color:#edf3ef;background-image:linear-gradient(45deg,#dce6e1 25%,transparent 25%),linear-gradient(-45deg,#dce6e1 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dce6e1 75%),linear-gradient(-45deg,transparent 75%,#dce6e1 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}.preview img{width:76px;height:76px;object-fit:contain}.preview.schwarz{background:#fff}.preview.weiss,.preview.glas{background:#24332e}.preview.unavailable{background:#f7f2e9;color:#835f29;font-size:13px;font-weight:700}.name{font-weight:700;min-height:42px;line-height:1.25}.meta{display:flex;justify-content:space-between;gap:6px;align-items:center;color:var(--muted);font-size:11px;margin:4px 0 8px}.meta code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.meta b{color:var(--ink);font-size:10px}.controls{display:flex;align-items:center;justify-content:space-between;gap:7px}.controls select{min-width:0;max-width:120px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);padding:5px;font-size:11px}.asset{font-size:10px;color:var(--muted);text-decoration:none;white-space:nowrap}.asset:hover{color:var(--green);text-decoration:underline}.missing{font-size:10px;color:var(--amber)}.empty{display:none;text-align:center;color:var(--muted);padding:50px}.foot{padding:20px 2px;color:var(--muted);font-size:12px}
+@media(max-width:600px){header{position:static}.count{width:100%;margin:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:8px}.group{max-width:95px}.preview{height:92px}}
+</style></head><body>
+<header><h1>Neue Blattwerk-Icons</h1><p>Neue Beta-Motive, zuletzt übernommene Icons und ergänzte *3-Varianten — kompakt an einem Ort.</p>
+<div class="tools"><input id="search" type="search" placeholder="Icon oder Gruppe suchen …" aria-label="Icons suchen">
+<select id="filter" aria-label="Bereich filtern"><option value="all">Alle Bereiche</option><option value="beta">Neu in Beta</option><option value="uebernommen">Nach Normal übernommen</option><option value="variante">Neue *3-Varianten</option></select><span class="count" id="count"></span></div></header>
+<main><section class="grid" id="grid">__CARDS__</section><div class="empty" id="empty">Keine passenden Icons gefunden.</div>
+<div class="foot">Die Vorschau ist eigenständig und offline nutzbar. Für die drei Glas-Motive ohne Quelle (Haken, Menü, Pfeil nach unten) wird hier ein Platzhalter angezeigt.</div></main>
+<script>
+const cards=[...document.querySelectorAll('.card')],search=document.querySelector('#search'),filter=document.querySelector('#filter');
+function update(){let shown=0;const q=search.value.trim().toLowerCase();for(const card of cards){const ok=(filter.value==='all'||card.dataset.category===filter.value)&&card.dataset.search.toLowerCase().includes(q);card.hidden=!ok;if(ok)shown++;}document.querySelector('#count').textContent=`${shown} von ${cards.length} Motiven`;document.querySelector('#empty').style.display=shown?'none':'block'}
+search.addEventListener('input',update);filter.addEventListener('change',update);
+for(const select of document.querySelectorAll('.controls select'))select.addEventListener('change',()=>{const option=select.selectedOptions[0],card=select.closest('.card'),img=card.querySelector('.preview img'),preview=card.querySelector('.preview');img.src=option.dataset.src;img.alt=`${card.querySelector('.name').textContent} · ${option.textContent}`;preview.className=`preview ${option.value}`;card.querySelector('.asset').href=option.dataset.path});update();
+</script></body></html>""".replace('__CARDS__', '\n'.join(cards))
+    (ROOT / 'Neue-Icons.html').write_text(page)
+
+def quickview_contact_sheet():
+    """Bildbasierter Kontaktbogen, damit die Icons direkt in der Dateiansicht sichtbar sind."""
+    targets = []
+    for i, (name, items) in enumerate(GROUPS, 1):
+        if i >= 39:
+            targets.extend(('Normal', i, name, item, 'Übernommen') for item in items)
+        elif i == 34:
+            targets.extend(('Normal', i, name, item, 'Neue *3-Variante') for item in items
+                           if item[0] in {'seite-oberhalb-einfuegen', 'seite-unterhalb-einfuegen'})
+    for i, (name, items) in enumerate(BETA_GROUPS, 1):
+        targets.extend(('Beta', i, name, item, 'Neu in Beta') for item in items)
+
+    columns, tile_w, tile_h, top_h = 6, 260, 205, 104
+    rows = math.ceil(len(targets) / columns)
+    sheet = Image.new('RGB', (columns * tile_w, top_h + rows * tile_h), '#f2f6f3')
+    draw = __import__('PIL.ImageDraw', fromlist=['ImageDraw']).Draw(sheet)
+    try:
+        font = __import__('PIL.ImageFont', fromlist=['ImageFont']).truetype(
+            '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 15)
+        small = __import__('PIL.ImageFont', fromlist=['ImageFont']).truetype(
+            '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 11)
+        title_font = __import__('PIL.ImageFont', fromlist=['ImageFont']).truetype(
+            '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 28)
+    except OSError:
+        font = small = title_font = __import__('PIL.ImageFont', fromlist=['ImageFont']).load_default()
+    draw.text((30, 22), 'Neue Blattwerk-Icons', fill='#173c34', font=title_font)
+    draw.text((32, 64), f'{len(targets)} Motive · neue Beta · Übernahmen · ergänzte *3-Varianten',
+              fill='#60716c', font=font)
+    colors = {'Neu in Beta': '#315d94', 'Übernommen': '#1d735b', 'Neue *3-Variante': '#82530c'}
+    labels = {'farbe': 'Farbe', 'gruen': 'Grün', 'rot': 'Rot', 'schwarz': 'Schwarz', 'weiss': 'Weiß', 'glas': 'Glas'}
+    for n, (area, group_number, group_name, (slug, label, palette, code), category) in enumerate(targets):
+        x, y = (n % columns) * tile_w, top_h + (n // columns) * tile_h
+        draw.rounded_rectangle((x + 8, y + 7, x + tile_w - 8, y + tile_h - 7),
+                               radius=13, fill='white', outline='#dce6e1', width=2)
+        tag = AREAS[area]['tag'] + f'{group_number:02}'
+        available = []
+        for variant in varianten(code):
+            key = f'{tag.lower()}-{slug}-{variant}'
+            path = ROOT / area / 'PNG' / '256' / tag / f'{key}.png'
+            if path.exists():
+                available.append((variant, path))
+        priority = ('farbe', 'gruen', 'schwarz', 'glas', 'weiss', 'rot')
+        found = next((item for candidate in priority for item in available if item[0] == candidate), None)
+        if found:
+            variant, path = found
+            icon = Image.open(path).convert('RGBA')
+            icon.thumbnail((112, 112), Image.Resampling.LANCZOS)
+            bx, by = x + (tile_w - 112) // 2, y + 22
+            draw.rounded_rectangle((bx, by, bx + 112, by + 112), radius=12, fill='#edf3ef')
+            sheet.paste(icon, (bx + (112 - icon.width)//2, by + (112 - icon.height)//2), icon)
+            variant_text = labels[variant]
+        else:
+            draw.rounded_rectangle((x + 74, y + 24, x + tile_w - 74, y + 130),
+                                   radius=12, fill='#f7f2e9')
+            draw.text((x + 86, y + 65), 'Quelle fehlt', fill='#835f29', font=font)
+            variant_text = 'kein Export'
+        draw.text((x + 18, y + 139), label[:31], fill='#173c34', font=font)
+        draw.text((x + 18, y + 163), f'{tag} · *{code} · {variant_text}', fill='#60716c', font=small)
+        draw.rounded_rectangle((x + tile_w - 94, y + 14, x + tile_w - 18, y + 36),
+                               radius=9, fill=colors[category])
+        draw.text((x + tile_w - 89, y + 18), category, fill='white', font=small)
+    sheet.save(ROOT / 'Neue-Icons-Kontaktbogen.png', optimize=True)
+
 def main(which='beide'):
     tmpl_ok = (ROOT/'vorschau.template').exists()
     if not tmpl_ok: sys.exit('vorschau.template fehlt neben generate.py')
@@ -1334,6 +1530,8 @@ def main(which='beide'):
         vorschau(area, data, sum(len(g['items']) for g in data), n_exp)
         index(area, rows, sum(len(g['items']) for g in data), n_exp)
         print(f'{area}: {sum(len(g["items"]) for g in data)} Motive, {n_exp} Exporte')
+    quickview()
+    quickview_contact_sheet()
     if GLAS_FEHLEND:
         print('Hinweis: Glas-Quellen fehlen für: ' + ', '.join(sorted(set(GLAS_FEHLEND)))
               + ' — Vorlage nach glas-raw/ legen und tools/glas_verarbeitung.py ausführen.')

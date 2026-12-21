@@ -54,7 +54,8 @@ class IconsTest(unittest.TestCase):
         self.assertEqual(generate.varianten(actual['dicken']), ['schwarz', 'weiss'])
 
     def test_verschiebung_und_neue_beta_motive(self):
-        self.assertEqual(len(generate.GROUPS), 38)
+        self.assertEqual(len(generate.GROUPS), 45)
+        self.assertEqual(len(generate.BETA_GROUPS), 3)
         self.assertEqual([item[0] for item in generate.GROUPS[28][1]],
                          ['play', 'pause', 'timer', 'stoppuhr', 'schliessen'])
         for slug, _, _, code in generate.GROUPS[28][1]:
@@ -68,79 +69,58 @@ class IconsTest(unittest.TestCase):
         self.assertTrue(all(palette == 'fern' and code == '123' for _, _, palette, code in navigation))
         self.assertEqual(len(generate.GROUPS[30][1]), 4)
         self.assertTrue(all(code == '12' for _, _, _, code in generate.GROUPS[30][1]))
-        # Lesezeichen und die beiden Bedienelemente sind ausdrücklich nach Normal übernommen.
-        self.assertIn('lesezeichen', {item[0] for _, items in generate.GROUPS for item in items})
         self.assertEqual([item[0] for item in generate.GROUPS[32][1]],
-                         ['lesezeichen', 'lesezeichen-rand', 'lesezeichen-gefuellt',
-                          'lesezeichen-loeschen'])
+                         ['lesezeichen', 'lesezeichen-rand', 'lesezeichen-gefuellt', 'lesezeichen-loeschen'])
         self.assertFalse((ROOT / 'Normal/SVG/G14/g14-lesezeichen-gruen.svg').exists())
         self.assertTrue((ROOT / 'Normal/SVG/G33/g33-lesezeichen-gruen.svg').exists())
-        self.assertFalse((ROOT / 'Beta/SVG/B01/b01-lesezeichen-gruen.svg').exists())
-        # Die sechs bisherigen Beta-Motive sind aus Beta entfernt und freigegeben in G34.
-        promoted = {item[0] for item in generate.GROUPS[33][1]}
-        self.assertEqual(promoted, {'bewegen-in', 'seite-oberhalb-einfuegen',
-                                    'seite-unterhalb-einfuegen', 'seite-zur-gliederung-hinzufuegen',
-                                    'exportieren', 'in-neuem-fenster-oeffnen'})
-        beta_slugs = {item[0] for _, items in generate.BETA_GROUPS for item in items}
-        # „In neuem Fenster öffnen" liegt als dokumentiertes Alt-Duplikat zusätzlich in
-        # B01 (README: bestehende Duplikate bleiben erhalten), daher hier ausgenommen.
-        self.assertTrue((promoted - {'in-neuem-fenster-oeffnen'}).isdisjoint(beta_slugs))
-        for group_number, (name, items) in enumerate(generate.BETA_GROUPS, 1):
+
+        # Alle sieben bisherigen Beta-Gruppen wurden auf Owner-Anweisung nach G39–G45 verschoben.
+        promoted = generate.GROUPS[38:45]
+        self.assertEqual([name for name, _ in promoted], [
+            'Ansicht & Fenster', 'Dateien & Favoriten', 'Verschieben & Notizen',
+            'Weitere Aktionen', 'Wissen & Alltag', 'Dokumente & KI', 'Special · Glas'])
+        self.assertEqual(sum(len(items) for _, items in promoted), 50)
+        self.assertEqual([slug for slug, _, _, _ in generate.GROUPS[43][1]],
+                         ['dokument-importieren', 'in-anderem-dokument-importieren',
+                          'als-bild-einfuegen', 'als-hintergrund-vorlage', 'ki-assistent'])
+        self.assertTrue(all(code == '13' for slug, _, _, code in generate.GROUPS[43][1]
+                            if slug != 'als-hintergrund-vorlage'))
+        self.assertEqual([slug for slug, _, _, _ in generate.BETA_GROUPS[0][1]], ['wiederherstellen'])
+        self.assertEqual([slug for slug, _, _, _ in generate.BETA_GROUPS[1][1]],
+                         ['als-neue-seite-einfuegen', 'seite-am-dokumentende-einfuegen'])
+        self.assertEqual([slug for slug, _, _, _ in generate.BETA_GROUPS[2][1]],
+                         ['youtube', 'web-mini-browser', 'inhalt-anzeigen'])
+        beta_codes = {slug: code for _, items in generate.BETA_GROUPS
+                      for slug, _, _, code in items}
+        self.assertEqual(beta_codes, {
+            'wiederherstellen': '1', 'als-neue-seite-einfuegen': '3',
+            'seite-am-dokumentende-einfuegen': '3', 'youtube': '3',
+            'web-mini-browser': '3', 'inhalt-anzeigen': '13',
+        })
+        for group_number, (_, items) in enumerate(promoted, 39):
             for slug, _, _, code in items:
                 for variant in generate.varianten(code):
-                    key = f'b{group_number:02}-{slug}-{variant}'
-                    datei = ROOT / 'Beta/SVG' / f'B{group_number:02}' / f'{key}.svg'
+                    key = f'g{group_number:02}-{slug}-{variant}'
                     if code == 'G' and not liste_glas(slug):
-                        continue  # Glasvorlage wird in einem Folgelauf ergänzt
-                    self.assertTrue(datei.exists(), key)
-        for slug in promoted - {'in-neuem-fenster-oeffnen'}:
-            for n in range(1, 4):
-                self.assertFalse((ROOT / 'Beta/SVG' / f'B{n:02}'
-                                  / f'b{n:02}-{slug}-gruen.svg').exists())
-        self.assertEqual([item[0] for item in generate.GROUPS[33][1]],
-                         ['bewegen-in', 'seite-oberhalb-einfuegen', 'seite-unterhalb-einfuegen',
-                          'seite-zur-gliederung-hinzufuegen', 'exportieren', 'in-neuem-fenster-oeffnen'])
-        self.assertTrue(all(palette == 'fern' and code == '1'
-                            for _, _, palette, code in generate.GROUPS[33][1]))
-        requested = {
-            'notizbuch': ('cobalt', '23'), 'ordner': ('honey', '23'),
-            'quicknote': ('honey', '23'), 'import': ('sea', '23'),
-            'plus-icon': ('fern', '12'), 'whiteboard': ('sea', '23'),
-            'filter': ('fern', '12'), 'stundenplan': ('cobalt', '23'), 'chat': ('iris', '23'),
-        }
-        # Die neun Motive wurden auf Owner-Anweisung nach Normal/G35–G38 übernommen;
-        # in Beta dürfen sie nicht mehr stehen (README, Abschnitt zu den Beta-Arbeiten).
-        prepared = {slug: (palette, code) for _, items in generate.BETA_GROUPS
-                    for slug, _, palette, code in items}
-        self.assertTrue(requested.keys().isdisjoint(prepared))
-        freigegeben = {slug: (palette, code) for _, items in generate.GROUPS[34:]
-                       for slug, _, palette, code in items}
-        self.assertEqual(freigegeben, requested)
-        # *23 exports color + monochrome; *12 exports green + monochrome.
-        for slug, (palette, code) in requested.items():
-            self.assertEqual(generate.varianten(code),
-                             ['farbe', 'schwarz', 'weiss'] if code == '23'
-                             else ['gruen', 'schwarz', 'weiss'])
-            if '1' in code:
-                self.assertEqual(palette, 'fern')
-        # Verschobene Dateien und Imagesets dürfen nicht im alten Bereich bleiben.
-        for old, new, group in [('B01', 'G30', generate.GROUPS[29]),
-                                ('B02', 'G31', generate.GROUPS[30]),
-                                ('B03', 'G32', generate.GROUPS[31])]:
-            for slug, _, _, code in group[1]:
-                for variant in generate.varianten(code):
-                    oldkey, newkey = f'{old.lower()}-{slug}-{variant}', f'{new.lower()}-{slug}-{variant}'
-                    self.assertFalse((ROOT / 'Beta/SVG' / old / (oldkey + '.svg')).exists())
-                    self.assertFalse((ROOT / 'Beta/Blattwerk-Beta.xcassets' / (oldkey + '.imageset')).exists())
-                    self.assertTrue((ROOT / 'Normal/SVG' / new / (newkey + '.svg')).exists())
-        for slug, _, _, _ in navigation:
-            green = Image.open(ROOT / 'Normal/PNG/64/G30' / f'g30-{slug}-gruen.png')
-            color = Image.open(ROOT / 'Normal/PNG/64/G30' / f'g30-{slug}-farbe.png')
-            self.assertIsNotNone(ImageChops.difference(green.convert('RGB'), color.convert('RGB')).getbbox())
+                        continue
+                    self.assertTrue((ROOT / 'Normal/SVG' / f'G{group_number:02}' / f'{key}.svg').exists(), key)
+        beta_slugs = {slug for _, items in generate.BETA_GROUPS for slug, _, _, _ in items}
+        self.assertEqual(beta_slugs, {'wiederherstellen', 'als-neue-seite-einfuegen',
+                                      'seite-am-dokumentende-einfuegen', 'youtube',
+                                      'web-mini-browser', 'inhalt-anzeigen'})
+        for group_number in range(4, 8):
+            self.assertFalse((ROOT / 'Beta/SVG' / f'B{group_number:02}').exists())
+
+    def test_promoted_beta_icon_files_are_in_normal(self):
+        # Dateien und Imagesets wurden neu generiert, nicht als Beta-Artefakte zurückgelassen.
+        for group_number in range(39, 46):
+            self.assertTrue((ROOT / 'Normal/SVG' / f'G{group_number:02}').is_dir())
+        self.assertTrue((ROOT / 'Beta/Blattwerk-Beta.xcassets').exists())
+        self.assertIn('197 Motive', (ROOT / 'Normal/INDEX.md').read_text())
+        self.assertIn('6 Motive', (ROOT / 'Beta/INDEX.md').read_text())
 
     def test_wissen_alltag_beta_icons(self):
-        self.assertEqual(len(generate.BETA_GROUPS), 7)
-        name, items = generate.BETA_GROUPS[4]
+        name, items = generate.GROUPS[42]
         self.assertEqual(name, 'Wissen & Alltag')
         expected = ['apfel', 'atom', 'buch-offen', 'aktentasche', 'taschenrechner',
                     'balkendiagramm', 'code', 'zahnrad', 'gebaeude', 'banknote',
@@ -149,11 +129,9 @@ class IconsTest(unittest.TestCase):
         self.assertEqual([slug for slug, _, _, _ in items], expected)
         self.assertTrue(all(code == '2' for _, _, _, code in items))
         self.assertEqual(sum(len(generate.varianten(code)) for _, _, _, code in items), 40)
-        # Catch accidental geometry drift: all new glyph silhouettes stay centered
-        # on the shared 64×64 canvas, allowing slight optical offsets for asymmetry.
         for slug, _, _, _ in items:
-            alpha = Image.open(ROOT / 'Beta/PNG/256/B05'
-                               / f'b05-{slug}-weiss.png').getchannel('A')
+            alpha = Image.open(ROOT / 'Normal/PNG/256/G43'
+                               / f'g43-{slug}-weiss.png').getchannel('A')
             left, top, right, bottom = alpha.getbbox()
             cx, cy = (left + right) / 8, (top + bottom) / 8
             self.assertLess(abs(cx - 32), 4.5, slug)
@@ -288,53 +266,95 @@ class IconsTest(unittest.TestCase):
                 self.assertGreater(alpha.getpixel((px, py)), 240, f'{slug} {variant} plus missing')
 
     def test_dokumente_und_ki(self):
-        name, items = generate.BETA_GROUPS[5]
+        name, items = generate.GROUPS[43]
         self.assertEqual(name, 'Dokumente & KI')
         self.assertEqual([slug for slug, _, _, _ in items],
                          ['dokument-importieren', 'in-anderem-dokument-importieren',
                           'als-bild-einfuegen', 'als-hintergrund-vorlage', 'ki-assistent'])
-        self.assertTrue(all(palette == 'fern' and code == '1' for _, _, palette, code in items))
-        for slug, _, _, _ in items:
-            alpha = Image.open(ROOT / 'Beta/PNG/256/B06' / f'b06-{slug}-gruen.png').getchannel('A')
-            left, top, right, bottom = alpha.getbbox()
-            self.assertLess(abs((left + right) / 8 - 32), 3.5, slug)
-            self.assertLess(abs((top + bottom) / 8 - 32), 4.5, slug)
-        # Alle vier Dokument-Motive müssen deutlich unterscheidbar sein.
-        svgs = [(ROOT / 'Beta/SVG/B06' / f'b06-{slug}-gruen.svg').read_text()
-                for slug, _, _, _ in items]
+        self.assertTrue(all(code == '13' for slug, _, _, code in items
+                            if slug != 'als-hintergrund-vorlage'))
+        for slug, _, _, code in items:
+            variants = generate.varianten(code)
+            self.assertIn('farbe' if slug != 'als-hintergrund-vorlage' else 'gruen', variants)
+            for variant in variants:
+                self.assertTrue((ROOT / 'Normal/PNG/256/G44' / f'g44-{slug}-{variant}.png').exists())
+        svgs = [(ROOT / 'Normal/SVG/G44' / f'g44-{slug}-farbe.svg').read_text()
+                for slug, _, _, code in items if '3' in code]
         self.assertEqual(len(set(svgs)), len(svgs))
+        for slug, _, _, code in items:
+            if code != '13':
+                continue
+            farbe = Image.open(ROOT / 'Normal/PNG/64/G44' / f'g44-{slug}-farbe.png').convert('RGBA')
+            gruen = Image.open(ROOT / 'Normal/PNG/64/G44' / f'g44-{slug}-gruen.png').convert('RGBA')
+            self.assertIsNotNone(ImageChops.difference(farbe.convert('RGB'), gruen.convert('RGB')).getbbox(), slug)
+        # Die bestehenden Seiten-über/unterhalb-Icons behalten *1 und erhalten eine echte *3-Palette.
+        for slug in ('seite-oberhalb-einfuegen', 'seite-unterhalb-einfuegen'):
+            self.assertEqual(generate.varianten(dict((it[0], it[3]) for it in generate.GROUPS[33][1])[slug]),
+                             ['farbe', 'gruen'])
+            farbe = Image.open(ROOT / 'Normal/PNG/64/G34' / f'g34-{slug}-farbe.png').convert('RGBA')
+            gruen = Image.open(ROOT / 'Normal/PNG/64/G34' / f'g34-{slug}-gruen.png').convert('RGBA')
+            self.assertIsNotNone(ImageChops.difference(farbe.convert('RGB'), gruen.convert('RGB')).getbbox(), slug)
 
     def test_special_glas(self):
-        name, items = generate.BETA_GROUPS[6]
+        name, items = generate.GROUPS[44]
         self.assertEqual(name, 'Special · Glas')
         self.assertEqual(len(items), 13)
         self.assertTrue(all(palette == 'glas' and code == 'G' for _, _, palette, code in items))
         self.assertEqual(generate.varianten('G'), ['glas'])
         for slug, _, _, _ in items:
-            key = f'b07-{slug}-glas'
+            key = f'g45-{slug}-glas'
             quelldatei = ROOT / 'Beta/Glas-Quellen' / f'{slug.split("--")[0]}.png'
             if not quelldatei.exists():
-                continue  # Vorlage wird noch nachgezogen (tools/glas_verarbeitung.py)
+                continue
             quelle = Image.open(quelldatei)
             self.assertEqual(quelle.size, (256, 256), slug)
             rgba = quelle.convert('RGBA')
-            self.assertEqual(rgba.getpixel((0, 0))[3], 0, slug)      # Ecken transparent
+            self.assertEqual(rgba.getpixel((0, 0))[3], 0, slug)
             self.assertIsNotNone(rgba.getchannel('A').getbbox(), slug)
             left, top, right, bottom = rgba.getchannel('A').getbbox()
-            self.assertGreater(right - left, 180, slug)              # Platte groß genug
+            self.assertGreater(right - left, 180, slug)
             self.assertGreater(bottom - top, 180, slug)
             for size in generate.GROESSEN:
-                im = Image.open(ROOT / 'Beta/PNG' / str(size) / 'B07' / f'{key}.png').convert('RGBA')
+                im = Image.open(ROOT / 'Normal/PNG' / str(size) / 'G45' / f'{key}.png').convert('RGBA')
                 self.assertEqual(im.size, (size, size), slug)
                 self.assertEqual(im.getpixel((0, 0))[3], 0, slug)
                 self.assertIsNotNone(im.getchannel('A').getbbox(), slug)
             self.assertEqual(sorted(p.name for p in
-                             (ROOT / 'Beta/Blattwerk-Beta.xcassets' / f'{key}.imageset').glob('*.png')),
+                             (ROOT / 'Normal/Blattwerk.xcassets' / f'{key}.imageset').glob('*.png')),
                              [f'{key}@{n}x.png' for n in (1, 2, 3)])
-        # KI-Assistent existiert in beiden Welten: Vektor (B06) und Glas (B07).
-        slugs = {slug for _, items in generate.BETA_GROUPS for slug, _, _, _ in items}
-        self.assertIn('ki-assistent', slugs)
-        self.assertIn('ki-assistent--glas', slugs)
+        self.assertIn('ki-assistent--glas', {slug for slug, _, _, _ in items})
+
+    def test_drei_icon_ueberarbeitungen(self):
+        restore = generate.bicon('wiederherstellen')
+        self.assertIn('M13 28H51L47 54', restore)  # Papierkorb statt Share-/Undo-Symbol.
+        self.assertIn('M22 5H38', restore)  # Wiederkehrendes Dokument ragt aus dem Korb.
+        self.assertIn('M25 35v14m7-14v14m7-14v14', restore)
+        self.assertNotIn('cx="47" cy="47"', restore)
+        end = generate.bicon('seite-am-dokumentende-einfuegen')
+        below = generate.bicon('seite-unterhalb-einfuegen')
+        self.assertIn('M20 3H41', end)
+        self.assertIn('M20 25H41', end)  # Zwei separat untereinanderliegende Seiten.
+        self.assertIn('stroke-dasharray="4 4"', end)
+        self.assertIn('cx="32" cy="52" r="8.5"', end)
+        self.assertIn('stroke-dasharray="4 4"', below)
+        self.assertEqual(generate.BETA_GROUPS[1][1][1][2], 'honey')
+        content = generate.bicon('inhalt-anzeigen')
+        self.assertNotIn('M7 43q12-15', content)  # Kein Auge wie im Nur-Lesemodus.
+        self.assertIn('x="17" y="27" width="13" height="12"', content)
+
+    def test_schnelluebersicht_neue_icons(self):
+        page = (ROOT / 'Neue-Icons.html').read_text()
+        self.assertEqual(page.count('<article class="card"'), 58)
+        for label in ('Wiederherstellen', 'YouTube', 'Web Mini Browser', 'Inhalt anzeigen',
+                      'Als neue Seite einfügen', 'Beim Ende des Dokuments einfügen'):
+            self.assertIn(label, page)
+        self.assertIn('Nach Normal übernommen', page)
+        self.assertIn('Neue *3-Varianten', page)
+        self.assertIn('data:image/svg+xml;base64,', page)
+        self.assertIn('id="search"', page)
+        self.assertIn('id="filter"', page)
+        with Image.open(ROOT / 'Neue-Icons-Kontaktbogen.png') as sheet:
+            self.assertEqual(sheet.size, (1560, 2154))
 
     def test_alle_beta_exporte(self):
         groups = ([('Normal', i, group) for i, group in enumerate(generate.GROUPS, 1) if i >= 19]

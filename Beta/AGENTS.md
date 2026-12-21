@@ -9,9 +9,9 @@ Alles in diesem Ordner ist **Beta**: neue Motive, die noch keine Freigabe haben.
 - Nichts hier ist stabil: Slugs, Gruppen, Varianten und Dateien dürfen sich jederzeit ändern.
 - `Blattwerk-Beta.xcassets` dient nur Vorschau/Test, nicht dem App-Target.
 - Erzeugt wird alles über `python generate.py beta` im Wurzelordner des Repos.
-- **Special · Glas (B07, `*G`):** Die Motive sind KI-Bilder mit echter Transparenz. Vorlagen in
-  `../glas-raw/` ablegen (nicht versioniert), dann `python tools/glas_verarbeitung.py` (schreibt
-  `Glas-Quellen/`), danach `python generate.py beta`. Ohne Quelle überspringt der Generator das
-  Motiv und meldet es am Ende — die übrigen Exporte bleiben unberührt.
+- **Special · Glas (historisch B07, jetzt Normal/G45):** Diese bereits übernommenen Motive
+  verwenden `*G` und echte Transparenz. Quellen unter `Glas-Quellen/` werden weiterhin mit
+  `python tools/glas_verarbeitung.py` vorbereitet; `python generate.py` aktualisiert die G45-Assets.
+  Für neue Motive ist `*G` nicht vorgesehen.
 - Historisches Redesign-Briefing zu früheren Motiven (nicht als aktuelle Beta-Inventarliste lesen):
   [`../REDESIGN-PROMPT.md`](../REDESIGN-PROMPT.md).
